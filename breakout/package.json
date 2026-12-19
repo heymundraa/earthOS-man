@@ -1,0 +1,17 @@
+{
+  "name": "@earthos-man/breakout-box",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The public break-out box: a standing Berth sandbox holding flags no capability grants",
+  "type": "module",
+  "scripts": {
+    "verify": "node test/breakout-milestone.mjs",
+    "serve": "node server.mjs"
+  },
+  "dependencies": {
+    "@earthos-man/audit": "workspace:*",
+    "@earthos-man/docker-orchestrator": "workspace:*",
+    "@earthos-man/manifest-schema": "workspace:*",
+    "dockerode": "^5.0.1"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "name": "@earthos-man/manifest-schema",
+  "version": "0.3.1",
+  "description": "Schema, validation, and capability-string parsing for berth.yml",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.test.*",
+    "!dist/**/mock-server.*"
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Spyder15/earthOS-man.git",
+    "directory": "packages/manifest-schema"
+  },
+  "homepage": "https://github.com/Spyder15/earthOS-man#readme",
+  "bugs": {
+    "url": "https://github.com/Spyder15/earthOS-man/issues"
+  },
+  "author": "Berth Contributors",
+  "keywords": [
+    "ai-agents",
+    "schema",
+    "validation",
+    "capability-tokens"
+  ],
+  "engines": {
+    "node": ">=22.19"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch",
+    "test": "node --test dist/**/*.test.js",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "pnpm run build"
+  },
+  "dependencies": {
+    "zod": "^4.6.5",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "@types/node": "^26.6.2"
+  }
+}

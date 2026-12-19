@@ -1,0 +1,53 @@
+{
+  "name": "@earthos-man/audit",
+  "version": "0.3.1",
+  "description": "Structured audit records with a verifiable actor, a hash-chained file sink, and payload redaction",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.test.*"
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Spyder15/earthOS-man.git",
+    "directory": "packages/audit"
+  },
+  "homepage": "https://github.com/Spyder15/earthOS-man#readme",
+  "bugs": {
+    "url": "https://github.com/Spyder15/earthOS-man/issues"
+  },
+  "author": "Berth Contributors",
+  "keywords": [
+    "ai-agents",
+    "audit",
+    "observability",
+    "compliance"
+  ],
+  "engines": {
+    "node": ">=22.19"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch",
+    "test": "node --test dist/**/*.test.js",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "pnpm run build"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "@types/node": "^26.6.2"
+  }
+}

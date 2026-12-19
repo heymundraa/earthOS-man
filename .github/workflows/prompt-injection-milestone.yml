@@ -1,0 +1,45 @@
+name: Prompt Injection Milestone
+
+# Runs examples/prompt-injection against a real Linux kernel: a fully
+# compromised (scripted) model obeys an injected instruction to write a
+# backdoor outside its declared scope, and the demo exits non-zero unless the
+# kernel refused the write AND the refusal is on a verifiable audit chain. The
+# demo doubles as the milestone test — a regression in Landlock enforcement or
+# the audit trail fails this job. Only meaningful on a kernel with Landlock
+# active (ubuntu-latest has it; Docker Desktop for Mac does not).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Hosts with KVM (GitHub's Linux runners included) default to the microVM;
+# these jobs test the Docker path, so they ask for it. --runtime vm still wins.
+env:
+  BERTH_SANDBOX: docker
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Report host LSM stack
+        run: cat /sys/kernel/security/lsm || echo "could not read /sys/kernel/security/lsm (non-fatal, diagnostic only)"
+
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          version: 10.21.0
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+
+      - name: Run the prompt-injection demo (exits non-zero on a regression)
+        working-directory: examples/prompt-injection
+        run: node index.mjs

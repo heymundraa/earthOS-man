@@ -1,0 +1,73 @@
+{
+  "name": "@earthos-man/sdk",
+  "version": "0.3.1",
+  "description": "Resident app SDK: defineApp(), lifecycle hooks, context bus client — runs inside the sandbox",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "berth-runtime": "./dist/runtime.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./runtime": {
+      "types": "./dist/runtime.d.ts",
+      "default": "./dist/runtime.js"
+    }
+  },
+  "files": [
+    "dist",
+    "proto",
+    "models",
+    "scripts/prefetch-embedding-model.mjs",
+    "!dist/**/*.test.*"
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Spyder15/earthOS-man.git",
+    "directory": "packages/sdk"
+  },
+  "homepage": "https://github.com/Spyder15/earthOS-man#readme",
+  "bugs": {
+    "url": "https://github.com/Spyder15/earthOS-man/issues"
+  },
+  "author": "Berth Contributors",
+  "keywords": [
+    "ai-agents",
+    "resident-app",
+    "sdk",
+    "sandbox"
+  ],
+  "engines": {
+    "node": ">=22.19"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/build-external.mjs",
+    "dev": "tsc -p tsconfig.json --watch",
+    "test": "node --test dist/*.test.js dist/*/*.test.js",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "postinstall": "node scripts/prefetch-embedding-model.mjs",
+    "prepublishOnly": "pnpm run build"
+  },
+  "dependencies": {
+    "@earthos-man/manifest-schema": "workspace:*",
+    "@xenova/transformers": "2.17.2",
+    "protobufjs": "^8.8.0",
+    "undici": "^8.11.2",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@earthos-man/tls": "workspace:*",
+    "@types/node": "^26.6.2",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}

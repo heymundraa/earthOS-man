@@ -1,0 +1,136 @@
+name: Build, Lint, Test
+
+# Fast baseline: plain TypeScript compile + tsc --noEmit + each package's own
+# unit tests. No Docker, no containers — turbo run test only runs
+# *.test.ts-derived unit tests, never the Docker-based milestone scripts
+# under packages/docker-orchestrator/test/ (those have their own workflows).
+# Also runs experimental/agents-python's pytest suite — same "fast, no Docker"
+# posture, just a second language turbo doesn't orchestrate.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Hosts with KVM (GitHub's Linux runners included) default to the microVM;
+# these jobs test the Docker path, so they ask for it. --runtime vm still wins.
+env:
+  BERTH_SANDBOX: docker
+
+jobs:
+  build-lint-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          version: 10.21.0
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: pnpm
+
+      # Supply-chain gate: fails on any workflow action not
+      # pinned to a commit SHA or any registry base image without a digest.
+      - run: ./scripts/lint-workflows.sh
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm lint
+      - run: pnpm test
+
+      # The Rust crates are Linux-only (Landlock, /dev/fuse, wg0) and are
+      # normally only ever compiled inside base.Dockerfile's builder stages,
+      # which means their unit tests never ran anywhere. agent-init's tests
+      # assert things a Docker-based enforcement test structurally cannot on a
+      # developer's Mac — Docker Desktop's linuxkit kernel has Landlock absent
+      # from its LSM stack, so capability-enforcement.mjs degrades every denial
+      # check to informational there. This runner is Linux, so they run.
+      #
+      # context-bus-daemon needs protoc for its build.rs (base.Dockerfile's
+      # builder stage installs it there). It used to be skipped here for that
+      # reason; it is in now because its peer-identity rules — which decide
+      # whether an app can publish under another app's name — have unit tests, and a security rule whose tests never run
+      # anywhere is not tested.
+      - name: Install protoc
+        run: sudo apt-get update && sudo apt-get install -y protobuf-compiler
+
+      - name: Test the Rust crates
+        run: |
+          cargo test --manifest-path packages/agent-init/Cargo.toml
+          cargo test --manifest-path packages/mesh-daemon/Cargo.toml
+          cargo test --manifest-path packages/context-bus-daemon/Cargo.toml
+
+      # The positive control for `berth doctor`. Every enforcement check in this
+      # repo can only be *disproved* on a developer's Mac: Docker Desktop's
+      # linuxkit kernel has no Landlock, so doctor's `enforcing` verdict is
+      # unreachable there and its unit tests have to inject a fake probe to
+      # cover that branch. This runner's kernel does have Landlock, so this is
+      # the one place the real probe can be seen returning `enforcing` against a
+      # real kernel through a real container.
+      #
+      # Asserted on `enforcementActive`, not on the exit code alone, so a doctor
+      # that started reporting UNKNOWN (a probe that silently stopped running)
+      # fails here instead of looking like a pass.
+      - name: berth doctor reports ACTIVE on a Landlock kernel
+        run: |
+          docker pull -q python:3.12-alpine
+          node packages/cli/bin/berth.js doctor --image python:3.12-alpine --json > doctor.json || true
+          cat doctor.json
+          node -e '
+            const r = JSON.parse(require("node:fs").readFileSync("doctor.json", "utf8"));
+            const landlock = r.checks.find((c) => c.id === "landlock");
+            if (!r.enforcementDetermined) throw new Error("doctor could not determine enforcement: " + landlock.detail);
+            if (!r.enforcementActive) throw new Error("expected ACTIVE on this runner, got: " + r.verdict);
+            if (landlock.status !== "ok") throw new Error("landlock check was " + landlock.status);
+            console.log("OK —", r.verdict, "|", landlock.detail);
+          '
+
+      # Same reasoning as the Rust crates above, and the same gap: semantic-fs
+      # is Linux-only (bazil.org/fuse doesn't build on darwin at all), so its
+      # tests could never run on a developer's Mac and nothing ran them here
+      # either. This runner is Linux and non-root, which is exactly what the
+      # ownership tests need — they chown to a group the process is already in,
+      # since chowning to an arbitrary gid needs privilege.
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: packages/semantic-fs-daemon/go.mod
+          cache-dependency-path: packages/semantic-fs-daemon/go.sum
+      - name: Test semantic-fs-daemon
+        working-directory: packages/semantic-fs-daemon
+        run: go test ./...
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+
+      - name: Test experimental/agents-python
+        working-directory: experimental/agents-python
+        run: |
+          pip install -e ".[dev]"
+          pytest
+
+      # The policy parity test runs the TypeScript compiler from `pnpm build`
+      # above; required here, so a missing build is a failure, not a skip.
+      - name: Test packages/sdk-python
+        working-directory: packages/sdk-python
+        env:
+          BERTH_POLICY_PARITY_REQUIRED: "1"
+        run: |
+          pip install -e ".[dev]"
+          pytest
+
+      # Gated at high+ (not "any finding"): moderate/low advisories often
+      # have no available fix yet, or apply to a call path this project
+      # never exercises — gating on those would make this step chronically
+      # red for issues no one can act on, which erodes trust in the gate
+      # faster than it catches anything. high/critical is the threshold most
+      # security-conscious CI setups actually block on. As of the commit
+      # that added this step, `pnpm audit` was clean (0 findings) — the
+      # protobufjs/uuid transitive vulnerabilities found at the time (via
+      # @xenova/transformers and dockerode respectively) were fixed with
+      # pnpm.overrides in package.json, not by ignoring them here.
+      - run: pnpm audit --audit-level=high

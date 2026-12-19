@@ -1,0 +1,48 @@
+name: Mesh Milestone
+
+# Real, running verification of the WireGuard mesh — see
+# packages/docker-orchestrator/test/mesh-milestone.mjs. Boots three
+# independently-started containers (no shared Docker network passed to any
+# of them) and proves: two with mutually-matching network:peer:<name>
+# capabilities reach each other over a real WireGuard tunnel by a
+# mesh-coordinator-assigned mesh IP; a third that wants everyone but whom
+# nobody names back is excluded from both; and the resident app's own
+# process never inherits the container-level NET_ADMIN grant made for
+# mesh-daemon's benefit (the capability bounding-set drop in agent-init).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Hosts with KVM (GitHub's Linux runners included) default to the microVM;
+# these jobs test the Docker path, so they ask for it. --runtime vm still wins.
+env:
+  BERTH_SANDBOX: docker
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          version: 10.21.0
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+
+      - name: Run mesh-milestone.mjs
+        working-directory: packages/docker-orchestrator
+        run: node test/mesh-milestone.mjs
+
+      - name: Run mesh-coordinator-resilience-milestone.mjs
+        working-directory: packages/docker-orchestrator
+        run: node test/mesh-coordinator-resilience-milestone.mjs

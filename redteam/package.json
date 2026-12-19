@@ -1,0 +1,14 @@
+{
+  "name": "@earthos-man/redteam",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Red-team mutation suite",
+  "type": "module",
+  "scripts": {
+    "redteam": "node redteam.mjs"
+  },
+  "dependencies": {
+    "@earthos-man/breakout-box": "workspace:*",
+    "@earthos-man/docker-orchestrator": "workspace:*"
+  }
+}

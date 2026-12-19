@@ -1,0 +1,103 @@
+{
+  "name": "@earthos-man/cli",
+  "version": "0.3.1",
+  "description": "The berth CLI — init, dev, test, doctor, mcp, attest, os, snapshot, publish, deploy",
+  "type": "module",
+  "bin": {
+    "berth": "./bin/berth.js"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "src/templates",
+    "!dist/**/*.test.*"
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Spyder15/earthOS-man.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/Spyder15/earthOS-man#readme",
+  "bugs": {
+    "url": "https://github.com/Spyder15/earthOS-man/issues"
+  },
+  "author": "Berth Contributors",
+  "keywords": [
+    "cli",
+    "ai-agents",
+    "agent-framework",
+    "sandbox"
+  ],
+  "engines": {
+    "node": ">=22.19"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "oclif": {
+    "bin": "berth",
+    "dirname": "berth",
+    "commands": "./dist/commands",
+    "topicSeparator": " ",
+    "additionalHelpFlags": [
+      "-h"
+    ],
+    "additionalVersionFlags": [
+      "-v"
+    ]
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch",
+    "test": "node --test dist/**/*.test.js",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "pnpm run build"
+  },
+  "dependencies": {
+    "@earthos-man/audit": "workspace:*",
+    "@earthos-man/docker-orchestrator": "workspace:*",
+    "@earthos-man/manifest-schema": "workspace:*",
+    "@earthos-man/sdk": "workspace:*",
+    "@earthos-man/tls": "workspace:*",
+    "@inquirer/prompts": "^8.7.2",
+    "@modelcontextprotocol/sdk": "^1.30.1",
+    "@oclif/core": "^5.0.1",
+    "dockerode": "^5.0.1",
+    "esbuild": "^0.28.2",
+    "tar-fs": "^3.0.6",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.5",
+    "zod-to-json-schema": "^3.24.1"
+  },
+  "devDependencies": {
+    "@earthos-man/adapter-core": "workspace:*",
+    "@earthos-man/adapter-daytona": "workspace:*",
+    "@earthos-man/adapter-e2b": "workspace:*",
+    "@earthos-man/adapter-k8s": "workspace:*",
+    "@earthos-man/agents": "workspace:*",
+    "@earthos-man/registry-server": "workspace:*",
+    "@types/dockerode": "^4.0.1",
+    "@types/node": "^26.6.2",
+    "@types/tar-fs": "^2.0.4",
+    "oclif": "^6.0.1",
+    "typescript": "^7.0.2"
+  },
+  "peerDependencies": {
+    "@earthos-man/adapter-daytona": "workspace:^",
+    "@earthos-man/adapter-e2b": "workspace:^",
+    "@earthos-man/adapter-k8s": "workspace:^"
+  },
+  "peerDependenciesMeta": {
+    "@earthos-man/adapter-daytona": {
+      "optional": true
+    },
+    "@earthos-man/adapter-e2b": {
+      "optional": true
+    },
+    "@earthos-man/adapter-k8s": {
+      "optional": true
+    }
+  }
+}

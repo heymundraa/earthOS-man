@@ -1,0 +1,27 @@
+packages:
+  - "packages/*"
+  # The agent framework and what is built on it: a frozen reference consumer
+  # of the sandbox, not part of it. Still built and tested. See
+  # experimental/README.md.
+  - "experimental/*"
+  - "packages/adapters/*"
+  - "apps/*"
+  - "examples/resident-apps/*"
+  - "examples/agents/*"
+  # The hero demo, deliberately not under agents/: it has no agent and no LLM in it.
+  - "examples/kernel-says-no"
+  # Standalone capability demos, each proving one boundary. See examples/README.md.
+  - "examples/prompt-injection"
+  - "examples/no-egress"
+  - "examples/audit-trail"
+  - "packages/docker-orchestrator/test/fixtures/*"
+  - "experimental/agents/test/fixtures/*"
+  - "bench"
+  - "bench/fixtures/*"
+  - "breakout"
+  - "breakout/apps/*"
+  - "redteam"
+  # The standalone spec + its conformance suite; versioned independently (spec/capability-manifest/VERSION).
+  - "spec/capability-manifest"
+  # Same, for the attestation record (spec/attestation-record/VERSION).
+  - "spec/attestation-record"

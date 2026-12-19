@@ -1,0 +1,16 @@
+{
+  "name": "@earthos-man/bench",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The containment benchmark: one probe, several sandboxes, a generated scorecard",
+  "type": "module",
+  "scripts": {
+    "bench": "node run.mjs",
+    "bench:local": "node run.mjs --harness docker,berth,berth-weakened"
+  },
+  "dependencies": {
+    "@earthos-man/docker-orchestrator": "workspace:*",
+    "@earthos-man/manifest-schema": "workspace:*",
+    "dockerode": "^5.0.1"
+  }
+}

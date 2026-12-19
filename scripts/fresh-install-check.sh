@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Fresh-install verification: prove the published packages work on a
+# machine that has never seen this repo. Run inside an empty container:
+#   docker run --rm node:22-alpine sh -c "apk add --no-cache bash && bash -" < scripts/fresh-install-check.sh
+set -euxo pipefail
+npm install -g @earthos-man/cli
+berth --version
+berth doctor || true   # doctor may report NOT_ENFORCED inside this container — that's a finding, not a failure
+echo "fresh-install-check: OK"

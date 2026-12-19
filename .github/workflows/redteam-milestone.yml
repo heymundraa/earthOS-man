@@ -1,0 +1,41 @@
+name: Red-team
+
+# Keeps the enforcement story honest over time:
+#
+#   redteam.mjs — every kernel-tier denial it asserts must FLIP to allowed when
+#     the enforcing mechanism is removed. A denial that does not flip is
+#     vacuous and fails the suite. This is the "a deliberately introduced hole
+#     fails it" clause of the done-when, made structural: every row carries its
+#     own hole.
+#
+# ubuntu-latest has Landlock in its active LSM stack, so the mutation suite
+# runs as assertions here (it refuses to report vacuous passes on a
+# non-enforcing host).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Hosts with KVM (GitHub's Linux runners included) default to the microVM;
+# these jobs test the Docker path, so they ask for it. --runtime vm still wins.
+env:
+  BERTH_SANDBOX: docker
+
+jobs:
+  redteam:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          version: 10.21.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Run the red-team mutation suite
+        run: node redteam/redteam.mjs

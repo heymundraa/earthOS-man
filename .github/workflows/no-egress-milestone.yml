@@ -1,0 +1,45 @@
+name: No Egress Milestone
+
+# Runs examples/no-egress against a real Linux kernel: apps/code-interpreter
+# runs attacker-chosen code that tries to exfiltrate a secret three ways (TCP
+# connect, DNS over UDP, and curl), and the demo exits non-zero unless every
+# outbound path was refused — because berth.yml declared no network capability.
+# The demo doubles as the milestone test: a regression in the Landlock net
+# scoping or the seccomp UDP filter fails this job. Only meaningful on a kernel
+# with Landlock active (ubuntu-latest has it; Docker Desktop for Mac does not).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Hosts with KVM (GitHub's Linux runners included) default to the microVM;
+# these jobs test the Docker path, so they ask for it. --runtime vm still wins.
+env:
+  BERTH_SANDBOX: docker
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Report host LSM stack
+        run: cat /sys/kernel/security/lsm || echo "could not read /sys/kernel/security/lsm (non-fatal, diagnostic only)"
+
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          version: 10.21.0
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+
+      - name: Run the no-egress demo (exits non-zero on a regression)
+        working-directory: examples/no-egress
+        run: node index.mjs
