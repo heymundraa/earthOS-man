@@ -8,7 +8,7 @@
   },
   "dependencies": {
     "@teraa/agents": "workspace:*",
-    "@ai-sdk/openai": "^4.0.74",
-    "ai": "^7.0.113"
+    "@ai-sdk/openai": "^4.0.136",
+    "ai": "^7.1.7"
   }
 }
