@@ -71,7 +71,7 @@
 <rect x="420" y="60" width="260" height="125" rx="10" fill="#438dd5" stroke="#3c7fc0" stroke-width="1.5"/>
 <text x="550" y="97" text-anchor="middle" dominant-baseline="middle" fill="#ffffff">
 <tspan x="550" font-size="15.5" font-weight="700">Policy compiler</tspan>
-<tspan x="550" dy="17" font-size="11.5" opacity="0.85">[Container: Node.js, @earthos-man/sdk]</tspan>
+<tspan x="550" dy="17" font-size="11.5" opacity="0.85">[Container: Node.js, @teraa/sdk]</tspan>
 <tspan x="550" dy="20" font-size="12.5">generate-capability-policy: reads</tspan>
 <tspan x="550" dy="17" font-size="12.5">berth.yml</tspan>
 </text>

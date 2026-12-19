@@ -7,6 +7,6 @@
     "start": "node index.mjs"
   },
   "dependencies": {
-    "@earthos-man/agents": "workspace:*"
+    "@teraa/agents": "workspace:*"
   }
 }

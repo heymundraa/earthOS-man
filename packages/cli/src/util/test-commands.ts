@@ -1,6 +1,6 @@
 import { access } from "node:fs/promises";
 import { join } from "node:path";
-import type { BerthManifest } from "@earthos-man/manifest-schema";
+import type { TeraaManifest } from "@teraa/manifest-schema";
 
 // The commands `berth test` runs inside an app's production image, by the
 // app's `runtime:`. Split out of commands/test.ts so they can be tested
@@ -14,10 +14,10 @@ import type { BerthManifest } from "@earthos-man/manifest-schema";
 const PYTHON_SDK_ENV = "PYTHONPATH=/opt/berth/sdk-python";
 
 /** What checks an app's export contracts inside the image, by runtime. */
-export function exportCheckCommand(runtime: BerthManifest["runtime"]): string[] {
+export function exportCheckCommand(runtime: TeraaManifest["runtime"]): string[] {
   return runtime === "python"
     ? ["env", PYTHON_SDK_ENV, "python3", "-m", "berth_sdk.check_exports"]
-    : ["node", "node_modules/@earthos-man/sdk/dist/check-exports.js"];
+    : ["node", "node_modules/@teraa/sdk/dist/check-exports.js"];
 }
 
 /**

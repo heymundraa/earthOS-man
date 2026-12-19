@@ -1,6 +1,6 @@
 # Local boot baseline (Docker on Colima)
 
-What `berth dev` and `berth mcp` cost on a Mac today: how long it takes from the command to the first call that works, where that time goes, and what the stack holds on to. It is the baseline for replacing the Docker-based local stack with a Berth-owned microVM.
+What `berth dev` and `berth mcp` cost on a Mac today: how long it takes from the command to the first call that works, where that time goes, and what the stack holds on to. It is the baseline for replacing the Docker-based local stack with a Teraa-owned microVM.
 
 To reproduce, run [`scripts/bench/local-boot.mjs`](../../scripts/bench/local-boot.mjs). Its header documents every flag.
 
@@ -39,7 +39,7 @@ Kernel enforcement was active in every boot measured: agent-init reported `rules
 | Node | v22.14.0 |
 | Repo | `perf/local-boot-baseline`, branched from `main` at c165593 |
 
-**Other load on the same VM.** A long-lived `openbox-local` stack (Keycloak, Postgres, Redis, SeaweedFS, Mailpit) was running the whole time. It used about 935 MiB (Keycloak alone 668 MiB), which left about 700 MiB available. Another agent was also running Berth's milestone tests (`berth-resource-limits-milestone-*`, `berth-cgroup-single-*`, `berth-python-multi-app-milestone-*`) against the same daemon. The script waits before each run until the VM's 1-minute load average is below 1.0 and none of those short-lived containers are running, and it records any contention per run. None of the runs reported below overlapped a foreign container. The earliest ones predate that check, but the other agent's containers first appeared after them.
+**Other load on the same VM.** A long-lived `openbox-local` stack (Keycloak, Postgres, Redis, SeaweedFS, Mailpit) was running the whole time. It used about 935 MiB (Keycloak alone 668 MiB), which left about 700 MiB available. Another agent was also running Teraa's milestone tests (`berth-resource-limits-milestone-*`, `berth-cgroup-single-*`, `berth-python-multi-app-milestone-*`) against the same daemon. The script waits before each run until the VM's 1-minute load average is below 1.0 and none of those short-lived containers are running, and it records any contention per run. None of the runs reported below overlapped a foreign container. The earliest ones predate that check, but the other agent's containers first appeared after them.
 
 ## Containers
 
@@ -51,7 +51,7 @@ A boot splits into phases on the host (CLI startup, staging the build context, `
 
 ### Where the time goes, and what a microVM path would remove
 
-**Cold (about 250 s).** Nearly all of it is compiling five daemons and installing a desktop-grade Alpine userland on the user's machine, inside a 2 vCPU VM, the first time and after every daemon or Dockerfile change. A Berth-owned microVM booting a prebuilt, versioned root filesystem turns this into a download. The same saving is available without a microVM by publishing the base image, so this part of the win is about shipping artifacts, not about the VM. What the microVM itself adds is that there is no general-purpose Docker daemon whose memory limit (2 GiB here, shared with whatever else runs there) decides whether the build finishes at all.
+**Cold (about 250 s).** Nearly all of it is compiling five daemons and installing a desktop-grade Alpine userland on the user's machine, inside a 2 vCPU VM, the first time and after every daemon or Dockerfile change. A Teraa-owned microVM booting a prebuilt, versioned root filesystem turns this into a download. The same saving is available without a microVM by publishing the base image, so this part of the win is about shipping artifacts, not about the VM. What the microVM itself adds is that there is no general-purpose Docker daemon whose memory limit (2 GiB here, shared with whatever else runs there) decides whether the build finishes at all.
 
 **Warm (about 1.3 s).** Roughly:
 
@@ -63,7 +63,7 @@ A boot splits into phases on the host (CLI startup, staging the build context, `
 
 **Resources.** Today the local stack costs a standing 2 GiB, 2 vCPU VM (about 700 MB of it resident on the Mac even at idle), a dockerd plus containerd (about 120 to 150 MB), and a second container per sandbox. Build layers accumulate: about 3 GB per cold build, and the VM's disk image grows on the host without shrinking. A microVM sized per sandbox, with no daemon and no per-boot build layers, removes the daemon and the build cache, and ties memory to running sandboxes rather than to a VM that is always up.
 
-**Isolation of the measurement itself.** Because the daemon is shared, Berth's build cache is shared with every other build of the same Dockerfile on that daemon (other agents' tests made "cold" builds 25 to 75 s), and the VM's memory and disk are shared with unrelated containers. A Berth-owned VM gets its own budget.
+**Isolation of the measurement itself.** Because the daemon is shared, Teraa's build cache is shared with every other build of the same Dockerfile on that daemon (other agents' tests made "cold" builds 25 to 75 s), and the VM's memory and disk are shared with unrelated containers. A Teraa-owned VM gets its own budget.
 
 ## Code
 

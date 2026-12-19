@@ -2,7 +2,7 @@ import * as readline from "node:readline";
 import * as net from "node:net";
 import { chmodSync, readdirSync, unlinkSync } from "node:fs";
 import { dirname, join } from "node:path";
-import type { BerthApp } from "./app.js";
+import type { TeraaApp } from "./app.js";
 import { evaluateAction } from "./governance-gate.js";
 
 export interface RpcRequest {
@@ -37,7 +37,7 @@ export type RpcResponse = { id: string; result: unknown } | { id: string; error:
  * reachable from *other* containers on a shared Docker network rather than
  * only from the host. Nothing in the product sets it — see envNetworkPort().
  */
-export function startRpcServer(app: BerthApp, options?: { socketPath?: string; networkPort?: number }): void {
+export function startRpcServer(app: TeraaApp, options?: { socketPath?: string; networkPort?: number }): void {
   const rl = readline.createInterface({ input: process.stdin, terminal: false });
 
   rl.on("line", (line) => {
@@ -60,7 +60,7 @@ export function startRpcServer(app: BerthApp, options?: { socketPath?: string; n
 
 /**
  * The TCP listener is opt-in and, today, opted into by hand: nothing in
- * @earthos-man/agents or the orchestrator sets either of these variables —
+ * @teraa/agents or the orchestrator sets either of these variables —
  * `Crew.networked()` reaches a remote peer over the authenticated HTTP RPC
  * bridge (`startHttpRpcServer`) instead. So this is a door an app author
  * opens deliberately, which is exactly why the governance gate has to sit on
@@ -90,7 +90,7 @@ export function envNetworkPort(): number | undefined {
  * says it is — see startPeerSocketServers(). `undefined` means a channel where
  * only root and this app itself can reach us (stdio, the relay's socket).
  */
-function connectionHandler(app: BerthApp, peer?: string, channel = "host"): (socket: net.Socket) => void {
+function connectionHandler(app: TeraaApp, peer?: string, channel = "host"): (socket: net.Socket) => void {
   return (socket) => {
     let buffer = "";
     socket.on("data", (chunk: Buffer) => {
@@ -105,7 +105,7 @@ function connectionHandler(app: BerthApp, peer?: string, channel = "host"): (soc
   };
 }
 
-function startSocketServer(app: BerthApp, socketPath: string): void {
+function startSocketServer(app: TeraaApp, socketPath: string): void {
   try {
     unlinkSync(socketPath);
   } catch {
@@ -156,7 +156,7 @@ function startSocketServer(app: BerthApp, socketPath: string): void {
  * caller's group without this process — which is not root — having to chown
  * anything.
  */
-function startPeerSocketServers(app: BerthApp, socketPath: string): void {
+function startPeerSocketServers(app: TeraaApp, socketPath: string): void {
   const peersDir = join(dirname(socketPath), "peers");
   let callers: string[];
   try {
@@ -189,7 +189,7 @@ function startPeerSocketServers(app: BerthApp, socketPath: string): void {
   }
 }
 
-function startTcpServer(app: BerthApp, port: number): void {
+function startTcpServer(app: TeraaApp, port: number): void {
   // "tcp" rather than "host": this listener is reachable from *other
   // containers* on a shared Docker network, which is a materially different
   // caller from the root-only relay socket, and a governor should be able to
@@ -208,7 +208,7 @@ function startTcpServer(app: BerthApp, port: number): void {
   });
 }
 
-async function handleFramedLine(app: BerthApp, line: string, write: (encodedResponse: string) => void, peer?: string, channel = "host"): Promise<void> {
+async function handleFramedLine(app: TeraaApp, line: string, write: (encodedResponse: string) => void, peer?: string, channel = "host"): Promise<void> {
   let request: RpcRequest;
   try {
     request = JSON.parse(line);
@@ -241,7 +241,7 @@ async function handleFramedLine(app: BerthApp, line: string, write: (encodedResp
  * any embedder calling this directly) keeps working — those are not a
  * transport into the container, which is what 1.13 is about.
  */
-export async function invokeExport(app: BerthApp, request: RpcRequest, caller = "host"): Promise<RpcResponse> {
+export async function invokeExport(app: TeraaApp, request: RpcRequest, caller = "host"): Promise<RpcResponse> {
   const exportDef = app._exports.get(request.export);
   if (!exportDef) {
     return { id: request.id, error: `no such export "${request.export}"` };

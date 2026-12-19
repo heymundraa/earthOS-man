@@ -1,5 +1,5 @@
 {
-  "name": "@earthos-man/registry-server",
+  "name": "@teraa/registry-server",
   "version": "0.3.1",
   "description": "Local app registry: publish/discover/install resident apps (Phase 5)",
   "type": "module",
@@ -22,14 +22,14 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Spyder15/earthOS-man.git",
+    "url": "https://github.com/Spyder15/teraa.git",
     "directory": "packages/registry-server"
   },
-  "homepage": "https://github.com/Spyder15/earthOS-man#readme",
+  "homepage": "https://github.com/Spyder15/teraa#readme",
   "bugs": {
-    "url": "https://github.com/Spyder15/earthOS-man/issues"
+    "url": "https://github.com/Spyder15/teraa/issues"
   },
-  "author": "Berth Contributors",
+  "author": "Teraa Contributors",
   "keywords": [
     "app-registry",
     "ai-agents",
@@ -50,8 +50,8 @@
     "prepublishOnly": "pnpm run build"
   },
   "dependencies": {
-    "@earthos-man/tls": "workspace:*",
-    "@earthos-man/manifest-schema": "workspace:*",
+    "@teraa/tls": "workspace:*",
+    "@teraa/manifest-schema": "workspace:*",
     "@fastify/multipart": "^10.1.2",
     "fastify": "^5.12.5",
     "yaml": "^2.9.1"

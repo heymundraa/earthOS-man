@@ -1,12 +1,12 @@
 import * as http from "node:http";
 import * as https from "node:https";
 import { timingSafeEqual } from "node:crypto";
-import type { BerthApp } from "./app.js";
+import type { TeraaApp } from "./app.js";
 import { invokeExport, type RpcRequest } from "./rpc.js";
 
 /**
  * The RPC bridge for a resident app deployed to a remote fleet (E2B, Daytona,
- * K8s) — see @earthos-man/agents's bootNetworkedAgent({fleet}). None of those
+ * K8s) — see @teraa/agents's bootNetworkedAgent({fleet}). None of those
  * providers expose anything like docker-orchestrator's invokeAppExport
  * (container.exec/attach), but they do give a real, publicly reachable HTTPS
  * URL for an exposed port (E2B's getHost, Daytona's getPreviewLink, or a
@@ -29,7 +29,7 @@ import { invokeExport, type RpcRequest } from "./rpc.js";
  * this option is a sidecar terminator the deploy adapters do not set up.
  */
 export function startHttpRpcServer(
-  app: BerthApp,
+  app: TeraaApp,
   options: { port: number; authToken: string; tls?: { cert: string; key: string } },
 ): http.Server {
   const expectedToken = Buffer.from(options.authToken, "utf-8");
@@ -86,7 +86,7 @@ function isAuthorized(header: string | undefined, expectedToken: Buffer): boolea
   return timingSafeEqual(provided, expectedToken);
 }
 
-async function handleRequest(app: BerthApp, body: string, res: http.ServerResponse): Promise<void> {
+async function handleRequest(app: TeraaApp, body: string, res: http.ServerResponse): Promise<void> {
   let request: RpcRequest;
   try {
     request = JSON.parse(body);

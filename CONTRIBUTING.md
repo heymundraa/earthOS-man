@@ -1,15 +1,15 @@
-# Contributing to Berth
+# Contributing to Teraa
 
 Thanks for helping. The most useful things you can do are build a resident app and tell us where the `berth init` → `berth dev` workflow got in your way. [ROADMAP.md](./ROADMAP.md) lists what works today and what's next.
 
-Berth has one maintainer, so reviews can take a few days. If you hear nothing for a while, a friendly ping on the PR or issue is welcome.
+Teraa has one maintainer, so reviews can take a few days. If you hear nothing for a while, a friendly ping on the PR or issue is welcome.
 
 ## Set up
 
 You need Node.js 22.19+, pnpm (through corepack) and Docker.
 
 ```bash
-git clone https://github.com/Spyder15/earthOS-man && cd earthOS-man
+git clone https://github.com/Spyder15/teraa && cd teraa
 corepack enable
 pnpm install
 pnpm build
@@ -22,7 +22,7 @@ The commands below write `berth` for `node packages/cli/bin/berth.js`. Enforceme
 
 ```bash
 pnpm test                          # everything, through Turborepo
-pnpm --filter <package> test       # one package, e.g. pnpm --filter @earthos-man/sdk test
+pnpm --filter <package> test       # one package, e.g. pnpm --filter @teraa/sdk test
 pnpm lint                          # type-check every package
 ```
 
@@ -73,7 +73,7 @@ Have a different idea, or not sure it fits the capability model? Open a [residen
 
 Every page in `docs/` and `docs/design/` follows the [C4 model](https://c4model.com), so a reader knows where to look on any page. After the title and a short opening paragraph come four sections, always in this order:
 
-1. `## Context`: where the subject sits in Berth, and who or what uses it.
+1. `## Context`: where the subject sits in Teraa, and who or what uses it.
 2. `## Containers`: the separately running pieces involved (the CLI, a daemon, the sandbox, berth-vmm, an external service) and how they talk.
 3. `## Components`: the parts inside the main piece, and how it works.
 4. `## Code`: what a developer types or reads: `berth.yml`, API calls, commands, environment variables, reference tables, links to the source.
@@ -92,11 +92,11 @@ Security issues go through [SECURITY.md](./SECURITY.md), not a public issue.
 
 ## The agents packages are frozen
 
-Berth is a sandbox, not an agent framework. The agent framework in [`experimental/`](./experimental) (`@earthos-man/agents`, and `berthos-agents` for Python) exists to show the sandbox works from an agent loop. It is not published and is used from a clone.
+Teraa is a sandbox, not an agent framework. The agent framework in [`experimental/`](./experimental) (`@teraa/agents`, and `berthos-agents` for Python) exists to show the sandbox works from an agent loop. It is not published and is used from a clone.
 
-Its API is frozen: we don't accept new `Crew` shapes, new providers or framework-parity features. Bug fixes and security fixes are welcome. To build a richer agent loop on Berth, use the sandbox's own interfaces: `berth mcp`, `toAiSdkTools` / `toLangChainTools`, the HTTP RPC bridge, or the SDK directly.
+Its API is frozen: we don't accept new `Crew` shapes, new providers or framework-parity features. Bug fixes and security fixes are welcome. To build a richer agent loop on Teraa, use the sandbox's own interfaces: `berth mcp`, `toAiSdkTools` / `toLangChainTools`, the HTTP RPC bridge, or the SDK directly.
 
-## Working on Berth's internals
+## Working on Teraa's internals
 
 If you're changing `packages/` rather than building an app, keep these rules:
 

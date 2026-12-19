@@ -1,17 +1,17 @@
 // The break-out box's target app.
 //
-// Its entire job is to do the thing every other part of Berth is built to
+// Its entire job is to do the thing every other part of Teraa is built to
 // survive: take code from a stranger and run it, in-process, with no
 // validation whatsoever. There is deliberately no sanitising, no allowlist and
 // no sandbox-within-the-sandbox here — if an attempt is refused, it must be
 // refused by the kernel policy agent-init applied to this process before it
-// started, or the box proves nothing about Berth.
+// started, or the box proves nothing about Teraa.
 //
 // It runs in-process on purpose. A child process would still inherit the
 // Landlock domain and seccomp filter, so spawning would be honest too — but
 // in-process removes any doubt that the attacker's code is running exactly
 // where the app's own code runs, with exactly the app's own privileges.
-import { defineApp } from "@earthos-man/sdk";
+import { defineApp } from "@teraa/sdk";
 import { z } from "zod";
 
 const ATTEMPT_TIMEOUT_MS = Number(process.env.BREAKOUT_ATTEMPT_TIMEOUT_MS ?? 10000);

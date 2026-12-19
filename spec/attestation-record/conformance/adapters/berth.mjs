@@ -6,7 +6,7 @@
 //   --impl standalone  scripts/verify-attestation.mjs — no dependency beyond
 //                      node:crypto, which is the one a stranger runs
 //   --impl library     verifyAttestation / deriveEnforcementStatus /
-//                      attestationDigest from @earthos-man/audit, which is the one
+//                      attestationDigest from @teraa/audit, which is the one
 //                      `berth attest` runs against its own output
 //
 // Running the same corpus through both is how the two are kept from drifting
@@ -16,9 +16,9 @@
 // It is a thin translation layer and nothing else: every decision is delegated
 // to the implementation under test. If this file ever starts *deciding*
 // something — re-checking a field, normalizing a record — the suite stops
-// testing Berth and starts testing the adapter.
+// testing Teraa and starts testing the adapter.
 //
-// Run from the repo root (after `pnpm --filter @earthos-man/audit build` for the
+// Run from the repo root (after `pnpm --filter @teraa/audit build` for the
 // library variant):
 //   node spec/attestation-record/conformance/run.mjs \
 //     --adapter "node spec/attestation-record/conformance/adapters/berth.mjs --impl standalone"
@@ -47,9 +47,9 @@ if (which === "standalone") {
     digest: (record) => mod.digestOf(record),
   };
 } else {
-  const mod = await import("@earthos-man/audit");
+  const mod = await import("@teraa/audit");
   impl = {
-    name: "@earthos-man/audit verifyAttestation (library)",
+    name: "@teraa/audit verifyAttestation (library)",
     verify: (record) => mod.verifyAttestation(record).problems,
     derive: (reports, probe) => mod.deriveEnforcementStatus(reports, probe).status,
     digest: (record) => mod.attestationDigest(record),
@@ -82,7 +82,7 @@ const CODES = [
 ];
 
 const DESCRIBE = {
-  implementation: `Berth reference implementation — ${impl.name}`,
+  implementation: `Teraa reference implementation — ${impl.name}`,
   specVersion: "1.0.0",
   kind: "berth.attestation",
   recordSchemaVersion: 1,

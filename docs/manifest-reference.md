@@ -1,6 +1,6 @@
 # berth.yml reference
 
-Every resident app has a `berth.yml` at its root. It names the app, lists what the app may touch, and declares the functions it exports. Berth validates it with `@earthos-man/manifest-schema` before anything builds or boots, and compiles its capabilities into the kernel policy the app runs under.
+Every resident app has a `berth.yml` at its root. It names the app, lists what the app may touch, and declares the functions it exports. Teraa validates it with `@teraa/manifest-schema` before anything builds or boots, and compiles its capabilities into the kernel policy the app runs under.
 
 The format is also published as a standalone, versioned spec with a conformance suite: [spec/capability-manifest](../spec/capability-manifest). Where this page and the spec disagree about what a field means, the spec wins.
 
@@ -31,7 +31,7 @@ on_install:
 
 ## Context
 
-You write `berth.yml`. The Berth CLI reads it (`berth init`, `berth dev`, `berth test`, `berth publish`, `berth deploy`), the [app registry](./app-registry-reference.md) shows its description and capabilities to anyone installing your app, and the sandbox turns its capabilities into what the app may and may not touch. For how this sits among the rest of Berth, see the [README](../README.md#level-4-code).
+You write `berth.yml`. The Teraa CLI reads it (`berth init`, `berth dev`, `berth test`, `berth publish`, `berth deploy`), the [app registry](./app-registry-reference.md) shows its description and capabilities to anyone installing your app, and the sandbox turns its capabilities into what the app may and may not touch. For how this sits among the rest of Teraa, see the [README](../README.md#level-4-code).
 
 ## Containers
 
@@ -43,7 +43,7 @@ You write `berth.yml`. The Berth CLI reads it (`berth init`, `berth dev`, `berth
 
 ## Components
 
-Inside `@earthos-man/manifest-schema`: migrations ([`migrations.ts`](../packages/manifest-schema/src/migrations.ts)) bring an older file up to the current format, the schema ([`schema.ts`](../packages/manifest-schema/src/schema.ts)) and the capability checks ([`capability.ts`](../packages/manifest-schema/src/capability.ts)) validate it, and [`validate.ts`](../packages/manifest-schema/src/validate.ts) reports each problem with its file, line and field.
+Inside `@teraa/manifest-schema`: migrations ([`migrations.ts`](../packages/manifest-schema/src/migrations.ts)) bring an older file up to the current format, the schema ([`schema.ts`](../packages/manifest-schema/src/schema.ts)) and the capability checks ([`capability.ts`](../packages/manifest-schema/src/capability.ts)) validate it, and [`validate.ts`](../packages/manifest-schema/src/validate.ts) reports each problem with its file, line and field.
 
 ### Schema versions
 
@@ -53,7 +53,7 @@ Inside `@earthos-man/manifest-schema`: migrations ([`migrations.ts`](../packages
 |---|---|
 | omitted | Treated as current |
 | older than current | Migrated forward one version at a time, then validated. Fails with a clear error if a migration step is missing. |
-| newer than your `@earthos-man/manifest-schema` | Fails with an error telling you to upgrade `@earthos-man/manifest-schema` |
+| newer than your `@teraa/manifest-schema` | Fails with an error telling you to upgrade `@teraa/manifest-schema` |
 | not a non-negative integer | Fails |
 
 New optional fields with defaults don't change the version. Renaming a field, changing its type, or making it required does, and ships with a migration.
@@ -81,7 +81,7 @@ New optional fields with defaults don't change the version. Renaming a field, ch
 
 #### `name` (required)
 
-Lowercase letters, digits and dashes. Berth uses it as the image name (`berth/<name>:<version>` for `berth publish` and `berth deploy`; `berth/<name>:dev-<hash>` for `berth dev` and `berth/<name>:<version>-<hash>` for `berth test`, where `<hash>` is 8 hex digits derived from the app directory's path, so two checkouts of an app with the same name don't share an image), the app's identity on the context bus, and the name other apps use in `app:invoke:<name>`.
+Lowercase letters, digits and dashes. Teraa uses it as the image name (`berth/<name>:<version>` for `berth publish` and `berth deploy`; `berth/<name>:dev-<hash>` for `berth dev` and `berth/<name>:<version>-<hash>` for `berth test`, where `<hash>` is 8 hex digits derived from the app directory's path, so two checkouts of an app with the same name don't share an image), the app's identity on the context bus, and the name other apps use in `app:invoke:<name>`.
 
 #### `version` (required)
 
@@ -101,20 +101,20 @@ The language the app's code is written in: `node` (the [TypeScript SDK](./sdk-re
 
 #### `capabilities` (default: `[]`)
 
-A list of `namespace:action:scope` strings. Anything not declared is denied. The forms Berth acts on, and what each one grants, are in [Capabilities](#capabilities) below.
+A list of `namespace:action:scope` strings. Anything not declared is denied. The forms Teraa acts on, and what each one grants, are in [Capabilities](#capabilities) below.
 
 Declare only what the app needs. The kernel policy is built from this list, and the app registry shows it to anyone installing your app.
 
 #### `secrets` (default: `[]`)
 
-Names of environment variables this app needs as credentials. Names only, never values: the values come from the environment Berth is booted with.
+Names of environment variables this app needs as credentials. Names only, never values: the values come from the environment Teraa is booted with.
 
 ```yaml
 secrets:
   - GITHUB_TOKEN
 ```
 
-A name declared by any app in the sandbox is removed from the shared secrets file and delivered only to the apps that declared it, each through its own `0600` file. If a declared name has no value at boot, Berth warns (by name, never by value) and the app boots without it. Each entry must be a valid env var name (`^[A-Za-z_][A-Za-z0-9_]*$`). See the [secrets reference](./secrets-reference.md).
+A name declared by any app in the sandbox is removed from the shared secrets file and delivered only to the apps that declared it, each through its own `0600` file. If a declared name has no value at boot, Teraa warns (by name, never by value) and the app boots without it. Each entry must be a valid env var name (`^[A-Za-z_][A-Za-z0-9_]*$`). See the [secrets reference](./secrets-reference.md).
 
 #### `exports` (default: `[]`)
 
@@ -179,7 +179,7 @@ expose:
 
 #### `governs` (default: `false`)
 
-Makes this app the governance authority for the apps it shares a sandbox with. Before any other app's export runs, Berth asks this app's `evaluate_action` export, and a denial stops the call. If the governor can't be reached, the call is refused.
+Makes this app the governance authority for the apps it shares a sandbox with. Before any other app's export runs, Teraa asks this app's `evaluate_action` export, and a denial stops the call. If the governor can't be reached, the call is refused.
 
 `governs: true` requires an `evaluate_action` entry in `exports`, or the manifest fails validation. Load at most one governing app per sandbox. See the [governance reference](./governance-reference.md) for the `evaluate_action` contract.
 
@@ -206,7 +206,7 @@ All four keys are optional positive numbers, and each is a limit on this app, no
 
 | Where it runs | What happens |
 |---|---|
-| `berth dev`, `berth test` (local Docker) | Each app runs in its own cgroup: `cpu` becomes `cpu.max`, `memory_mb` becomes `memory.max` (with no swap, so an app past it is OOM-killed), and `pids` becomes `pids.max` (1024 if unset). The container is capped at the sum of its apps plus a reserve for the Berth daemons. Per-app cgroups need a host that can delegate them (cgroup v2 with `nsdelegate`, Docker 28+), and `berth doctor` says whether yours can. Elsewhere `berth dev` warns and applies only the container-level caps, and a production image (`berth test`, `Computer.boot()`) refuses to boot. See [resource limits](./resource-limits.md). `gpu` requests NVIDIA GPUs for the whole container (the largest count any app asks for), which needs the NVIDIA Container Toolkit on the host. |
+| `berth dev`, `berth test` (local Docker) | Each app runs in its own cgroup: `cpu` becomes `cpu.max`, `memory_mb` becomes `memory.max` (with no swap, so an app past it is OOM-killed), and `pids` becomes `pids.max` (1024 if unset). The container is capped at the sum of its apps plus a reserve for the Teraa daemons. Per-app cgroups need a host that can delegate them (cgroup v2 with `nsdelegate`, Docker 28+), and `berth doctor` says whether yours can. Elsewhere `berth dev` warns and applies only the container-level caps, and a production image (`berth test`, `Computer.boot()`) refuses to boot. See [resource limits](./resource-limits.md). `gpu` requests NVIDIA GPUs for the whole container (the largest count any app asks for), which needs the NVIDIA Container Toolkit on the host. |
 | `berth deploy --fleet=k8s` | Each declared key becomes both the Pod's request and its limit (`cpu`, `${memory_mb}Mi`, `nvidia.com/gpu`), giving Guaranteed QoS. `gpu` needs the NVIDIA device plugin on the cluster. `pids` is ignored: a Pod's task limit is kubelet configuration, not a Pod field. |
 | `berth deploy --fleet=e2b` or `daytona` | Ignored. Sizing comes from the provider's template or plan. |
 
@@ -242,7 +242,7 @@ A `filesystem:read:` or `filesystem:write:` scope must be:
 
 A `filesystem:write:` scope also can't name a path inside a `node_modules` directory: that is an app's dependencies, and a directory created there for an app would let it put a module where Node looks before the real one. Reading there is fine.
 
-`filesystem:write:/` is refused. Berth creates each declared write path at boot, before enforcement starts, which is why the scope can't be an arbitrary string. Under `berth dev` your project folder is mounted read-only, so a declared path that doesn't exist there is skipped with a warning; declare paths that exist.
+`filesystem:write:/` is refused. Teraa creates each declared write path at boot, before enforcement starts, which is why the scope can't be an arbitrary string. Under `berth dev` your project folder is mounted read-only, so a declared path that doesn't exist there is skipped with a warning; declare paths that exist.
 
 #### Proxied network access
 
@@ -274,4 +274,4 @@ invalid berth.yml:
 berth.yml:6 capabilities.0: filesystem path must be /workspace, /context, /tmp, /app or a path beneath one of them, got "/etc"
 ```
 
-From code, `loadManifest(path)` reads and validates a file, and `validateManifest(obj)` validates an object you've already parsed. Both are in `@earthos-man/manifest-schema` and throw `ManifestValidationError`, whose `issues` list carries each `message`, `path`, `line` and `column`.
+From code, `loadManifest(path)` reads and validates a file, and `validateManifest(obj)` validates an object you've already parsed. Both are in `@teraa/manifest-schema` and throw `ManifestValidationError`, whose `issues` list carries each `message`, `path`, `line` and `column`.

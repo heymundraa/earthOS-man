@@ -2,17 +2,17 @@
   "name": "berth",
   "private": true,
   "version": "0.3.1",
-  "description": "Berth — the runtime and framework for AI agent workers",
+  "description": "Teraa — the runtime and framework for AI agent workers",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Spyder15/earthOS-man.git"
+    "url": "https://github.com/Spyder15/teraa.git"
   },
-  "homepage": "https://github.com/Spyder15/earthOS-man#readme",
+  "homepage": "https://github.com/Spyder15/teraa#readme",
   "bugs": {
-    "url": "https://github.com/Spyder15/earthOS-man/issues"
+    "url": "https://github.com/Spyder15/teraa/issues"
   },
-  "author": "Berth Contributors",
+  "author": "Teraa Contributors",
   "packageManager": "pnpm@10.21.0",
   "engines": {
     "node": ">=22.19"

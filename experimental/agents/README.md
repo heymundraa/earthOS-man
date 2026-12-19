@@ -1,15 +1,15 @@
-# @earthos-man/agents
+# @teraa/agents
 
-An agent framework built on Berth. It boots a sandbox (a `Computer`) loaded with resident apps, turns their exports into tools, and runs single agents or multi-agent crews against any LLM provider.
+An agent framework built on Teraa. It boots a sandbox (a `Computer`) loaded with resident apps, turns their exports into tools, and runs single agents or multi-agent crews against any LLM provider.
 
-Experimental and frozen: bug and security fixes only. It isn't published to npm; releases ship the sandbox only. Use it from a clone of the [Berth repo](https://github.com/Spyder15/earthOS-man), where it is a workspace package:
+Experimental and frozen: bug and security fixes only. It isn't published to npm; releases ship the sandbox only. Use it from a clone of the [Teraa repo](https://github.com/Spyder15/teraa), where it is a workspace package:
 
 ```json
-{ "dependencies": { "@earthos-man/agents": "workspace:*" } }
+{ "dependencies": { "@teraa/agents": "workspace:*" } }
 ```
 
 ```ts
-import { runAgent } from "@earthos-man/agents";
+import { runAgent } from "@teraa/agents";
 
 const result = await runAgent({
   apps: "apps/filesystem",
@@ -19,7 +19,7 @@ const result = await runAgent({
 
 ## Docs
 
-- [Building with `@earthos-man/agents`](https://github.com/Spyder15/earthOS-man/blob/main/docs/berth-agents-guide.md): the guide
-- [Agents reference](https://github.com/Spyder15/earthOS-man/blob/main/docs/agents-reference.md): the full API
+- [Building with `@teraa/agents`](https://github.com/Spyder15/teraa/blob/main/docs/berth-agents-guide.md): the guide
+- [Agents reference](https://github.com/Spyder15/teraa/blob/main/docs/agents-reference.md): the full API
 - [Examples](./examples/README.md)
-- [Why it's frozen](https://github.com/Spyder15/earthOS-man/blob/main/CONTRIBUTING.md#the-agents-packages-are-frozen)
+- [Why it's frozen](https://github.com/Spyder15/teraa/blob/main/CONTRIBUTING.md#the-agents-packages-are-frozen)

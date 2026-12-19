@@ -6,7 +6,7 @@ The egress broker is a small HTTP proxy inside the sandbox that lets an app reac
 
 An app that declares `network:host:<pattern>` (or `browser:navigate:<pattern>`, the same capability under a browser's name) reaches the internet only through the broker. The kernel holds the other half: the broker's port is the app's only outbound grant, so traffic can't go around it. Anything that isn't a declared host, and any internal address, is refused.
 
-For the GitHub API, a separate [GitHub proxy](./github-api-scoping-reference.md) enforces methods and paths, not just the host. For how this sits among the rest of Berth, see the [README](../README.md#level-3-components-inside-a-sandbox).
+For the GitHub API, a separate [GitHub proxy](./github-api-scoping-reference.md) enforces methods and paths, not just the host. For how this sits among the rest of Teraa, see the [README](../README.md#level-3-components-inside-a-sandbox).
 
 ## Containers
 
@@ -68,7 +68,7 @@ capabilities:
 Then route the app's `fetch()` through the broker, once, at module load:
 
 ```ts
-import { configureEgressProxy } from "@earthos-man/sdk";
+import { configureEgressProxy } from "@teraa/sdk";
 
 configureEgressProxy();   // no-op when no host capability is declared
 const res = await fetch("https://example.com/");

@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
-import { withTimeout, DEPLOY_CREATE_TIMEOUT_MS, DEPLOY_READ_TIMEOUT_MS } from "@earthos-man/adapter-core";
-import type { DeployAdapter, DeployHandle, DeployStatus, DeployTarget } from "@earthos-man/adapter-core";
-import type { BerthManifest } from "@earthos-man/manifest-schema";
+import { withTimeout, DEPLOY_CREATE_TIMEOUT_MS, DEPLOY_READ_TIMEOUT_MS } from "@teraa/adapter-core";
+import type { DeployAdapter, DeployHandle, DeployStatus, DeployTarget } from "@teraa/adapter-core";
+import type { TeraaManifest } from "@teraa/manifest-schema";
 
 /**
  * `@kubernetes/client-node` is an optional peer dependency, mirroring
@@ -13,7 +13,7 @@ async function loadK8s(): Promise<any> {
     return await import("@kubernetes/client-node");
   } catch {
     throw new Error(
-      '@earthos-man/adapter-k8s requires the "@kubernetes/client-node" package. Install it with `pnpm add @kubernetes/client-node` to deploy to Kubernetes.',
+      '@teraa/adapter-k8s requires the "@kubernetes/client-node" package. Install it with `pnpm add @kubernetes/client-node` to deploy to Kubernetes.',
     );
   }
 }
@@ -36,7 +36,7 @@ function namespace(): string {
 }
 
 /**
- * Every Berth image runs semantic-fs-daemon, which needs to mount FUSE at
+ * Every Teraa image runs semantic-fs-daemon, which needs to mount FUSE at
  * /context — the container-level equivalent of docker-orchestrator's own
  * `--device /dev/fuse --cap-add SYS_ADMIN`. Pod specs have no `Devices`
  * field; the closest equivalent is a hostPath volume for /dev/fuse plus an
@@ -61,11 +61,11 @@ function namespace(): string {
  * requests/limits are REQUIRED to be equal for any Kubernetes extended
  * resource, not just a stylistic choice like it is for cpu/memory.
  */
-function resourcesFor(manifest: BerthManifest): { requests: Record<string, string>; limits: Record<string, string> } | undefined {
+function resourcesFor(manifest: TeraaManifest): { requests: Record<string, string>; limits: Record<string, string> } | undefined {
   // `?? {}` guards a manifest built by hand (e.g. this package's own test
-  // fixtures cast a plain object to BerthManifest, bypassing the schema's
+  // fixtures cast a plain object to TeraaManifest, bypassing the schema's
   // real `.default({})`) rather than loaded through validateManifest()/
-  // BerthManifestSchema.parse(), which always populates this.
+  // TeraaManifestSchema.parse(), which always populates this.
   const { cpu, memory_mb: memoryMb, gpu } = manifest.resources ?? {};
   if (cpu === undefined && memoryMb === undefined && gpu === undefined) return undefined;
 
@@ -87,7 +87,7 @@ function resourcesFor(manifest: BerthManifest): { requests: Record<string, strin
  */
 const POD_DEFAULT_ENV: Record<string, string> = { BERTH_REQUIRE_APP_CGROUPS: "0" };
 
-function podSpecFor(manifest: BerthManifest, image: string, instanceId: string, env?: Record<string, string>, region?: string): Record<string, unknown> {
+function podSpecFor(manifest: TeraaManifest, image: string, instanceId: string, env?: Record<string, string>, region?: string): Record<string, unknown> {
   const name = manifest.name;
   const resources = resourcesFor(manifest);
   return {
@@ -109,7 +109,7 @@ function podSpecFor(manifest: BerthManifest, image: string, instanceId: string, 
       ],
       volumes: [{ name: "dev-fuse", hostPath: { path: "/dev/fuse", type: "CharDevice" } }],
       // A real, standard Kubernetes topology label most managed clusters
-      // (EKS/GKE/AKS) set on every node — not a Berth invention. Omitted
+      // (EKS/GKE/AKS) set on every node — not a Teraa invention. Omitted
       // (the default), the scheduler picks any node as it always has. A
       // cluster whose nodes don't carry this label (e.g. a bare kind
       // cluster) leaves the Pod genuinely unschedulable when set — the

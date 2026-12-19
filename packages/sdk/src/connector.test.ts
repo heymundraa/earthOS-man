@@ -2,10 +2,10 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { defineConnectorApp, type ConnectorConfig } from "./connector.js";
 import type { ContextBusClient } from "./context-bus/client.js";
-import type { BerthManifest } from "@earthos-man/manifest-schema";
+import type { TeraaManifest } from "@teraa/manifest-schema";
 
-function fakeManifest(name: string): BerthManifest {
-  return { name } as unknown as BerthManifest;
+function fakeManifest(name: string): TeraaManifest {
+  return { name } as unknown as TeraaManifest;
 }
 
 /** Swaps globalThis.fetch for the duration of one test, capturing every call — restored even if the test throws. */

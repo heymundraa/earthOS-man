@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The red-team mutation suite.
 //
-// The milestone suite proves Berth refuses an attack. This proves those
+// The milestone suite proves Teraa refuses an attack. This proves those
 // refusals are not vacuous: for each attack class it runs the attack twice —
 // once against the shipped configuration (must be DENIED) and once against a
 // configuration with the enforcing mechanism deliberately removed (must then

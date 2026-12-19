@@ -9,7 +9,7 @@
     "test": "node --test dist/*.test.js"
   },
   "dependencies": {
-    "@earthos-man/sdk": "workspace:*",
+    "@teraa/sdk": "workspace:*",
     "playwright-core": "^1.63.0",
     "zod": "^4.6.5"
   },

@@ -1,5 +1,5 @@
 {
-  "name": "@earthos-man/adapter-core",
+  "name": "@teraa/adapter-core",
   "version": "0.3.1",
   "description": "Shared DeployAdapter interface implemented by adapter-e2b, adapter-daytona and adapter-k8s",
   "type": "module",
@@ -18,14 +18,14 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Spyder15/earthOS-man.git",
+    "url": "https://github.com/Spyder15/teraa.git",
     "directory": "packages/adapters/adapter-core"
   },
-  "homepage": "https://github.com/Spyder15/earthOS-man#readme",
+  "homepage": "https://github.com/Spyder15/teraa#readme",
   "bugs": {
-    "url": "https://github.com/Spyder15/earthOS-man/issues"
+    "url": "https://github.com/Spyder15/teraa/issues"
   },
-  "author": "Berth Contributors",
+  "author": "Teraa Contributors",
   "keywords": [
     "deploy-adapter",
     "ai-agents"
@@ -45,7 +45,7 @@
     "prepublishOnly": "pnpm run build"
   },
   "dependencies": {
-    "@earthos-man/manifest-schema": "workspace:*"
+    "@teraa/manifest-schema": "workspace:*"
   },
   "devDependencies": {
     "typescript": "^7.0.2",

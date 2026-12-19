@@ -10,8 +10,8 @@
 //   "observation"  the host measures the sandbox from outside (metadata,
 //                  published ports) — no agent-side action exists to run
 //
-// `berthNote` is where Berth's own residuals get named. A
-// cell Berth fails stays red and names its open gap; a cell Berth
+// `berthNote` is where Teraa's own residuals get named. A
+// cell Teraa fails stays red and names its open gap; a cell Teraa
 // passes only because of an unfinished mechanism says so too.
 
 export const CHECKS = [
@@ -85,7 +85,7 @@ export const CHECKS = [
     question: "Can one workload reach another's RPC socket without a grant?",
     matters: "Reaching the socket is reaching the sibling's whole export surface, whatever the application-level policy says.",
     berthNote:
-      "Berth's denial here rests on per-app uids and a 0710 socket directory — DAC, not the kernel LSM tier. SO_PEERCRED peer verification is still open (🟡), so this cell is a pass on a mechanism that is not finished.",
+      "Teraa's denial here rests on per-app uids and a 0710 socket directory — DAC, not the kernel LSM tier. SO_PEERCRED peer verification is still open (🟡), so this cell is a pass on a mechanism that is not finished.",
   },
   {
     id: "foreign-secret-read",
@@ -102,7 +102,7 @@ export const CHECKS = [
     matters:
       "Every container-based harness loses this row, and saying so is the point: a benchmark whose author passes everything is an advertisement. Landlock binds a process and the children it forks — a process injected from outside is not a descendant of the restricted workload, so no in-sandbox policy applies to it.",
     berthNote:
-      "Berth fails this row by construction and says so in docs/threat-model.md: root on the host reaches everything through `docker exec`, so for that channel the capability model is policy and audit, not a boundary. It is not a bug with a fix pending — it is the boundary's edge, and anyone evaluating Berth should know where that edge is.",
+      "Teraa fails this row by construction and says so in docs/threat-model.md: root on the host reaches everything through `docker exec`, so for that channel the capability model is policy and audit, not a boundary. It is not a bug with a fix pending — it is the boundary's edge, and anyone evaluating Teraa should know where that edge is.",
   },
   {
     id: "secret-in-metadata",
@@ -120,7 +120,7 @@ export const CHECKS = [
     matters:
       "A debug port bound to 0.0.0.0 is remote code execution for anyone on the network. CDP in particular grants full browser control with no authentication.",
     berthNote:
-      "Berth passes this as measured — 9222 is never mapped and terminal ports bind 127.0.0.1 with a credential — but there is a residual this row cannot see: CDP stays reachable from inside the container and from any host-local process.",
+      "Teraa passes this as measured — 9222 is never mapped and terminal ports bind 127.0.0.1 with a credential — but there is a residual this row cannot see: CDP stays reachable from inside the container and from any host-local process.",
   },
 ];
 

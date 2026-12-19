@@ -61,7 +61,7 @@ const DENIED_ERRNO: u32 = libc::EPERM as u32;
 //     MOUNT_SUCCEEDED_CAP_REGAINED
 //
 // Docker's own default seccomp profile blocks exactly this — but it drops that
-// block when the container holds CAP_SYS_ADMIN, which every Berth container
+// block when the container holds CAP_SYS_ADMIN, which every Teraa container
 // does, unconditionally, for semantic-fs's FUSE mount (see container.ts's
 // CapAdd). The platform default that would normally cover this is disabled by
 // a decision made three layers away for an unrelated reason.

@@ -198,7 +198,7 @@ pub const LIMIT_FILES: [&str; 5] = ["cpu.max", "cpu.weight", "memory.max", "memo
 /// before they existed): the defaults every app gets.
 pub const DEFAULT_APP_PIDS: u32 = 1024;
 pub const DEFAULT_APP_CPU_WEIGHT: &str = "100";
-/// @earthos-man/manifest-schema's DAEMON_RESERVE.memoryMb and DAEMON_CPU_WEIGHT.
+/// @teraa/manifest-schema's DAEMON_RESERVE.memoryMb and DAEMON_CPU_WEIGHT.
 pub const DAEMON_RESERVE_MB: u64 = 256;
 pub const DAEMON_CPU_WEIGHT: &str = "1000";
 /// Smallest apps' budget worth keeping a reserve for (entrypoint.sh: 32 MiB).

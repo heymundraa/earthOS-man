@@ -1,5 +1,5 @@
-import { defineApp } from "@earthos-man/sdk";
-import { loadManifest } from "@earthos-man/manifest-schema";
+import { defineApp } from "@teraa/sdk";
+import { loadManifest } from "@teraa/manifest-schema";
 import { z } from "zod";
 import pg from "pg";
 import Cursor from "pg-cursor";

@@ -1,8 +1,8 @@
 /**
- * Berth as a substrate, not a framework.
+ * Teraa as a substrate, not a framework.
  *
  * There is no `Agent`, no `createAgent`, no `runAgent` in this file. The loop
- * is the Vercel AI SDK's `generateText`. The only thing Berth contributes is
+ * is the Vercel AI SDK's `generateText`. The only thing Teraa contributes is
  * what the tools are made of: a real filesystem inside a sandboxed container
  * whose write scope is a line in `apps/filesystem/berth.yml`
  * (`filesystem:write:/workspace`) compiled into a Landlock policy that
@@ -24,7 +24,7 @@
 
 import { openai } from "@ai-sdk/openai";
 import { generateText, stepCountIs } from "ai";
-import { Computer, toAiSdkTools } from "@earthos-man/agents";
+import { Computer, toAiSdkTools } from "@teraa/agents";
 
 const computer = await Computer.boot({ apps: ["apps/filesystem"] });
 

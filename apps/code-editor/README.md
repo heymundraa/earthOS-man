@@ -10,7 +10,7 @@ berth dev
 berth test
 ```
 
-`berth` is the CLI: `npm install -g @earthos-man/cli`, or `node ../../packages/cli/bin/berth.js` from a clone.
+`berth` is the CLI: `npm install -g @teraa/cli`, or `node ../../packages/cli/bin/berth.js` from a clone.
 
 To see the reactive path, run it with [`filesystem`](../filesystem) in the same sandbox and write a file:
 

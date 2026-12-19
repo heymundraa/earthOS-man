@@ -1,10 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import type { BerthManifest } from "@earthos-man/manifest-schema";
+import type { TeraaManifest } from "@teraa/manifest-schema";
 import type { ComputerAppSpec } from "./resolve-apps.js";
 import type { Tool } from "./types.js";
 import { applyGovernanceGate, resolveGovernanceGate, GovernanceDeniedError, GovernanceUnavailableError } from "./governance.js";
-import { agentActor, createMemoryAuditSink } from "@earthos-man/audit";
+import { agentActor, createMemoryAuditSink } from "@teraa/audit";
 
 function appSpec(name: string, opts: { governs?: boolean; exempt?: boolean; exports?: string[] } = {}): ComputerAppSpec {
   const exportNames = opts.exports ?? [`${name}_export`];
@@ -16,7 +16,7 @@ function appSpec(name: string, opts: { governs?: boolean; exempt?: boolean; expo
       exports: exportNames.map((n) => ({ name: n })),
       governs: opts.governs ?? false,
       governance: { exempt: opts.exempt ?? false },
-    } as unknown as BerthManifest,
+    } as unknown as TeraaManifest,
   };
 }
 

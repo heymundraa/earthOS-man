@@ -1,4 +1,4 @@
-import { defineApp } from "@earthos-man/sdk";
+import { defineApp } from "@teraa/sdk";
 import { z } from "zod";
 
 // governance-gate-milestone.mjs's fixture governance app: denies write_file

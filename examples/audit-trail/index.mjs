@@ -2,7 +2,7 @@
 /**
  * The audit trail catches an edit — and admits what it can't catch.
  *
- * The third leg of IAM, after "declare" and "enforce", is "prove". Berth's
+ * The third leg of IAM, after "declare" and "enforce", is "prove". Teraa's
  * audit trail is a hash-chained JSONL file: each record commits to the one
  * before it, so changing any past record breaks every hash after it, and a
  * third party can recompute the whole chain without trusting the process that
@@ -31,7 +31,7 @@ import {
   operatorActor,
   agentActor,
   appActor,
-} from "@earthos-man/audit";
+} from "@teraa/audit";
 
 const auditPath = join(mkdtempSync(join(tmpdir(), "berth-audit-")), "audit.jsonl");
 const sink = createFileAuditSink({ path: auditPath });

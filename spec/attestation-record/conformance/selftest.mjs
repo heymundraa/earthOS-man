@@ -2,14 +2,14 @@
 // The suite's own control (SPEC 8.5). Three runs, three required outcomes:
 //
 //   standalone verifier  MUST pass  — scripts/verify-attestation.mjs conforms
-//   library verifier     MUST pass  — @earthos-man/audit conforms, and by running the
+//   library verifier     MUST pass  — @teraa/audit conforms, and by running the
 //                                     same corpus through both, the two
 //                                     reference implementations are shown not
 //                                     to have drifted apart
 //   broken adapter       MUST fail  — the suite can actually fail something
 //
 // Any expectation unmet exits non-zero. The last one is the one that matters:
-// it is what keeps "Berth passes its own conformance suite" from being a
+// it is what keeps "Teraa passes its own conformance suite" from being a
 // sentence about a suite that passes everything.
 
 import { spawnSync } from "node:child_process";
@@ -38,7 +38,7 @@ for (const [label, args] of [
   if (result.code === 0) {
     console.log(`\nOK   ${label} passes the suite\n`);
   } else {
-    console.log(`\nFAIL ${label} did not pass (exit ${result.code}) — Berth does not conform to its own spec\n`);
+    console.log(`\nFAIL ${label} did not pass (exit ${result.code}) — Teraa does not conform to its own spec\n`);
     failures++;
   }
 }

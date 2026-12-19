@@ -1,5 +1,5 @@
 export {
-  BerthManifestSchema,
+  TeraaManifestSchema,
   CapabilityString,
   ExportSpec,
   ExposeSpec,
@@ -7,7 +7,7 @@ export {
   ResourcesSpec,
   IOSpec,
   JsonPrimitiveType,
-  type BerthManifest,
+  type TeraaManifest,
   type ExportSpecType,
   type JsonPrimitiveTypeName,
   type ExposeSpecType,

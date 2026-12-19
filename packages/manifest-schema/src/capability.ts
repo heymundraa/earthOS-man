@@ -44,8 +44,8 @@ export function parseCapability(capability: string): ParsedCapability {
  * there, and companions live under `/workspace/<rel>`; see
  * packages/cli/src/util/workspace.ts).
  *
- * Kept here in @earthos-man/manifest-schema rather than in the compiler so the
- * manifest schema, @earthos-man/sdk's generate-capability-policy.ts, and anything
+ * Kept here in @teraa/manifest-schema rather than in the compiler so the
+ * manifest schema, @teraa/sdk's generate-capability-policy.ts, and anything
  * else that inspects capabilities all reject the same set — agent-init
  * re-checks its write paths independently in Rust, deliberately duplicating
  * this list, because it is the process actually doing the mkdir as root.
@@ -98,7 +98,7 @@ export function filesystemScopeIssue(scope: string): string | undefined {
  * it. A declared write path that doesn't exist yet is created as root and
  * handed to the app before enforcement (precreate_declared_paths in
  * entrypoint.sh, and agent-init), so a grant on, say,
- * `/app/apps/x/node_modules/@earthos-man/sdk/dist/node_modules` gave the app a
+ * `/app/apps/x/node_modules/@teraa/sdk/dist/node_modules` gave the app a
  * directory Node searches before the real one, inside code the sandbox's own
  * tools once ran as root. Those tools no longer load from there; this is the
  * other half, so nothing the sandbox runs can have a module slipped in

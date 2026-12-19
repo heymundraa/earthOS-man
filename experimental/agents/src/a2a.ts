@@ -16,7 +16,7 @@ import type { Agent } from "./agent.js";
 import type { Tool } from "./types.js";
 
 /**
- * `Crew.networked()` is Berth's own wire protocol over a Docker network —
+ * `Crew.networked()` is Teraa's own wire protocol over a Docker network —
  * real, but not what ADK/Microsoft Agent Framework/LangGraph speak when
  * they interop with an *external* agent (gap #24). A2A (Agent2Agent) is
  * that open protocol: an Agent Card (a JSON manifest) plus JSON-RPC
@@ -146,7 +146,7 @@ export interface A2aServerOptions {
 }
 
 function buildAgentCard(agent: Agent, url: string, options: A2aServerOptions): AgentCard {
-  const description = options.description ?? `A Berth Agent ("${agent.name}"), exposed over the A2A protocol.`;
+  const description = options.description ?? `A Teraa Agent ("${agent.name}"), exposed over the A2A protocol.`;
   return {
     name: agent.name,
     description,
@@ -262,7 +262,7 @@ export interface A2aClientToolOptions {
 
 /**
  * Connects to a remote A2A agent (any implementation, not just another
- * Berth agent — ADK, LangGraph, Microsoft Agent Framework, or the official
+ * Teraa agent — ADK, LangGraph, Microsoft Agent Framework, or the official
  * SDK's own samples all work, since this only ever speaks the standard
  * protocol) and wraps it as a Tool: `{task: string}` in, its text answer
  * out — the same `asTool()`-shaped delegation pattern

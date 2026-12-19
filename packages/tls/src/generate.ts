@@ -20,7 +20,7 @@ export interface GenerateOptions {
 }
 
 /**
- * Mints a local CA and a leaf certificate for a Berth server, by shelling out
+ * Mints a local CA and a leaf certificate for a Teraa server, by shelling out
  * to `openssl` — the same approach `docker/github-api-broker.cjs` already
  * uses, rather than pulling in a certificate library for a dev-only path.
  *
@@ -56,7 +56,7 @@ export function generateSelfSignedCerts(options: GenerateOptions): GeneratedCert
   requireOpenssl();
 
   run(["genrsa", "-out", caKey, "2048"]);
-  run(["req", "-x509", "-new", "-key", caKey, "-sha256", "-days", String(days), "-out", caCert, "-subj", "/CN=Berth Local CA"]);
+  run(["req", "-x509", "-new", "-key", caKey, "-sha256", "-days", String(days), "-out", caCert, "-subj", "/CN=Teraa Local CA"]);
 
   run(["genrsa", "-out", key, "2048"]);
   run(["req", "-new", "-key", key, "-out", csr, "-subj", `/CN=${hosts[0]}`]);

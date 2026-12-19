@@ -48,7 +48,7 @@ capabilities:
 Start a coordinator, then run each app against it:
 
 ```bash
-BERTH_MESH_COORDINATOR_HOST=0.0.0.0 npx -p @earthos-man/mesh-coordinator berth-mesh-coordinator   # listens on 4875
+BERTH_MESH_COORDINATOR_HOST=0.0.0.0 npx -p @teraa/mesh-coordinator berth-mesh-coordinator   # listens on 4875
 
 berth dev --mesh-coordinator=http://host.docker.internal:4875
 ```

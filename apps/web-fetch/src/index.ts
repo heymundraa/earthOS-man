@@ -1,4 +1,4 @@
-import { defineApp } from "@earthos-man/sdk";
+import { defineApp } from "@teraa/sdk";
 import { z } from "zod";
 import { isIPv6 } from "node:net";
 import { fetch, ProxyAgent, type Dispatcher } from "undici";

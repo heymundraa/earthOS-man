@@ -1,9 +1,9 @@
 import { Args, Command } from "@oclif/core";
 import Docker from "dockerode";
-import { readOsState, removeImageKeepingCache, removeOsState, stopContainer } from "@earthos-man/docker-orchestrator";
+import { readOsState, removeImageKeepingCache, removeOsState, stopContainer } from "@teraa/docker-orchestrator";
 
 export default class OsDown extends Command {
-  static override description = "Tear down a Berth OS instance started with `berth os up`";
+  static override description = "Tear down a Teraa OS instance started with `berth os up`";
 
   static override args = {
     name: Args.string({ required: true, description: "name passed to `berth os up`" }),

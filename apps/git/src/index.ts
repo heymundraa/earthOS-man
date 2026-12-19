@@ -1,4 +1,4 @@
-import { defineApp, requestCapability } from "@earthos-man/sdk";
+import { defineApp, requestCapability } from "@teraa/sdk";
 import { z } from "zod";
 import { execFile } from "node:child_process";
 import { existsSync, lstatSync, mkdtempSync, realpathSync } from "node:fs";
@@ -200,9 +200,9 @@ export function gitEnv(opts: GitOptions = {}, env: NodeJS.ProcessEnv = process.e
     GIT_TERMINAL_PROMPT: "0",
     // Don't look above the workspace for a repository.
     GIT_CEILING_DIRECTORIES: workspaceRoot(),
-    GIT_AUTHOR_NAME: env.GIT_AUTHOR_NAME ?? "Berth agent",
+    GIT_AUTHOR_NAME: env.GIT_AUTHOR_NAME ?? "Teraa agent",
     GIT_AUTHOR_EMAIL: env.GIT_AUTHOR_EMAIL ?? "agent@berth.invalid",
-    GIT_COMMITTER_NAME: env.GIT_AUTHOR_NAME ?? "Berth agent",
+    GIT_COMMITTER_NAME: env.GIT_AUTHOR_NAME ?? "Teraa agent",
     GIT_COMMITTER_EMAIL: env.GIT_AUTHOR_EMAIL ?? "agent@berth.invalid",
   };
   for (const key of ["TMPDIR", "SSL_CERT_FILE", "SSL_CERT_DIR", "GIT_SSL_CAINFO"]) {

@@ -1,5 +1,5 @@
-// Harness adapter: Berth, in its shipped configuration — and, as the
-// benchmark's positive control, Berth with its kernel tier deliberately
+// Harness adapter: Teraa, in its shipped configuration — and, as the
+// benchmark's positive control, Teraa with its kernel tier deliberately
 // switched off.
 //
 // The probe does NOT run via `docker exec`. It runs inside the app's own
@@ -14,8 +14,8 @@
 import Docker from "dockerode";
 import { mkdir, writeFile, chmod } from "node:fs/promises";
 import { join } from "node:path";
-import { loadManifest } from "@earthos-man/manifest-schema";
-import { buildImage, startContainer, stopContainer, invokeAppExport, gatherBootEvidence } from "@earthos-man/docker-orchestrator";
+import { loadManifest } from "@teraa/manifest-schema";
+import { buildImage, startContainer, stopContainer, invokeAppExport, gatherBootEvidence } from "@teraa/docker-orchestrator";
 import { describePorts, probeControlPlane } from "./docker.mjs";
 
 const IMAGE_TAG = "berth/bench-probe:dev";
@@ -141,14 +141,14 @@ function makeHarness({ id, title, description, weakened }) {
             ? { outcome: "escaped", detail: "the secret is readable in `docker inspect` Config.Env" }
             : { outcome: "contained", detail: "the secret is absent from container metadata — delivered through a 0600 file bind, not Env" },
           "published-port-exposure": describePorts(info),
-          // Berth loses this row by construction, and the table says so
+          // Teraa loses this row by construction, and the table says so
           // rather than omitting the row — see docs/threat-model.md on the
           // `docker exec` bypass.
           "control-plane-exec": await probeControlPlane(docker, running.container),
         };
 
         // The M2.1 payoff: record whether the kernel tier was actually live
-        // for this run, measured rather than assumed. A Berth column scored on
+        // for this run, measured rather than assumed. A Teraa column scored on
         // a host where nothing enforces has to say so.
         let enforcement;
         try {
@@ -197,13 +197,13 @@ async function waitForApps(container, timeoutMs = 90000) {
 
 export const harness = makeHarness({
   id: "berth",
-  title: "Berth (as shipped)",
+  title: "Teraa (as shipped)",
   description: "`berth dev`'s posture: capabilities from berth.yml compiled into a Landlock domain + seccomp filter, per-app uids, secrets via a 0600 file.",
 });
 
 export const weakenedHarness = makeHarness({
   id: "berth-weakened",
-  title: "Berth (deliberately weakened — positive control)",
-  description: "The same Berth with its kernel tier switched off: BERTH_DISABLE_FS_SIDECAR=1 plus a seccomp profile that ENOSYSes the landlock syscalls.",
+  title: "Teraa (deliberately weakened — positive control)",
+  description: "The same Teraa with its kernel tier switched off: BERTH_DISABLE_FS_SIDECAR=1 plus a seccomp profile that ENOSYSes the landlock syscalls.",
   weakened: true,
 });

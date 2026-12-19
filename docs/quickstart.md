@@ -1,10 +1,10 @@
 # Quickstart
 
-Install Berth, watch the kernel refuse a write, run and scaffold a resident app, and find every CLI command. If you only want to use Berth from an agent you already run, [the MCP quickstart](./mcp-quickstart.md) is shorter: one entry in your MCP client's config, no code.
+Install Teraa, watch the kernel refuse a write, run and scaffold a resident app, and find every CLI command. If you only want to use Teraa from an agent you already run, [the MCP quickstart](./mcp-quickstart.md) is shorter: one entry in your MCP client's config, no code.
 
 ## Context
 
-You, on your own machine, install the `berth` CLI and use it to run resident apps: tools defined by a `berth.yml` whose capabilities the Linux kernel enforces. On an Apple silicon Mac or Linux with KVM, each sandbox is a [microVM](./local-vm.md) that boots Berth's own kernel, so there is nothing else to install. Elsewhere the CLI uses Docker, on a kernel with Landlock. An agent you already run reaches the same apps over MCP ([the MCP quickstart](./mcp-quickstart.md)); the experimental agent framework calls Anthropic or OpenAI with your API key. `berth deploy` ships an app to a remote provider (E2B, Daytona or Kubernetes), and releases publish to npm and PyPI from GitHub Actions. For the whole picture, see the [README](../README.md#level-1-system-context).
+You, on your own machine, install the `berth` CLI and use it to run resident apps: tools defined by a `berth.yml` whose capabilities the Linux kernel enforces. On an Apple silicon Mac or Linux with KVM, each sandbox is a [microVM](./local-vm.md) that boots Teraa's own kernel, so there is nothing else to install. Elsewhere the CLI uses Docker, on a kernel with Landlock. An agent you already run reaches the same apps over MCP ([the MCP quickstart](./mcp-quickstart.md)); the experimental agent framework calls Anthropic or OpenAI with your API key. `berth deploy` ships an app to a remote provider (E2B, Daytona or Kubernetes), and releases publish to npm and PyPI from GitHub Actions. For the whole picture, see the [README](../README.md#level-1-system-context).
 
 ## Containers
 
@@ -24,11 +24,11 @@ The repository's packages, apps and examples, and what each holds:
 packages/
   manifest-schema/     berth.yml schema, validation, and capability parsing
   sdk/                 resident app SDK: defineApp(), lifecycle hooks, context bus client
-  sdk-python/          Python resident app SDK, wire-compatible with @earthos-man/sdk
+  sdk-python/          Python resident app SDK, wire-compatible with @teraa/sdk
   cli/                 the `berth` CLI
-  docker-orchestrator/ container lifecycle for a Berth OS, and the doctor checks
+  docker-orchestrator/ container lifecycle for a Teraa OS, and the doctor checks
   agent-init/          Rust binary that applies the Landlock and seccomp policy before starting the app
-  context-bus-daemon/  Rust daemon for shared memory between apps in one Berth OS
+  context-bus-daemon/  Rust daemon for shared memory between apps in one Teraa OS
   semantic-fs-daemon/  Go/FUSE filesystem searchable by file tags, backed by SQLite
   registry-server/     local app registry for publish, discover, install (Fastify + SQLite)
   mesh-coordinator/    WireGuard mesh coordination: allocates IPs, exchanges keys, matches peers
@@ -37,9 +37,9 @@ packages/
   audit/               the hash-chained audit trail and the attestation record
   tls/                 certificates for the registry and mesh coordinator
 experimental/          the agent framework: experimental, unpublished (see experimental/README.md)
-  agents/              Computer, Agent, Crew: boots a Berth OS and drives it with any LLM provider
+  agents/              Computer, Agent, Crew: boots a Teraa OS and drives it with any LLM provider
   agents-python/       Python Agent/Crew, plus Computer.connect() over `berth os up --http-rpc`
-  seam-*/              Berth tools for the Claude Agent SDK and OpenAI Agents
+  seam-*/              Teraa tools for the Claude Agent SDK and OpenAI Agents
 apps/
   filesystem/          read and write /workspace; publishes fs.file_created
   code-editor/         reacts to fs.file_created over the context bus
@@ -53,7 +53,7 @@ apps/
 examples/
   kernel-says-no/      one app, two writes, one EACCES from the kernel; no LLM, no API key
   resident-apps/       apps to run with `berth dev` (hello-world, http-fetch, generic-connector)
-  agents/              agent examples using @earthos-man/agents (simple-agent, agent-server, with-vercel-ai-sdk)
+  agents/              agent examples using @teraa/agents (simple-agent, agent-server, with-vercel-ai-sdk)
 ```
 
 ## Code
@@ -66,15 +66,15 @@ Follow these steps in order: prerequisites, install, a first enforcement demo, t
 - An Apple silicon Mac or Linux with KVM, for the [microVM](./local-vm.md); anywhere else, or for `berth test` and `berth deploy`, Docker running locally
 - `corepack enable` (ships with Node 22 and manages pnpm)
 
-Kernel enforcement needs Landlock (Linux 6.7+). Docker Desktop's VM on macOS and Windows doesn't have it. The microVM boots Berth's own kernel, which always has it. Run `berth doctor` to check your machine (`berth doctor --sandbox vm` for the microVM); see [enforcement by platform](./kernel-enforcement.md#kernel-enforcement-by-platform).
+Kernel enforcement needs Landlock (Linux 6.7+). Docker Desktop's VM on macOS and Windows doesn't have it. The microVM boots Teraa's own kernel, which always has it. Run `berth doctor` to check your machine (`berth doctor --sandbox vm` for the microVM); see [enforcement by platform](./kernel-enforcement.md#kernel-enforcement-by-platform).
 
 ### Install and build
 
-The CLI installs on its own with `npm install -g @earthos-man/cli`. The demos and first-party apps live in the repository, so to run them, clone and build:
+The CLI installs on its own with `npm install -g @teraa/cli`. The demos and first-party apps live in the repository, so to run them, clone and build:
 
 ```bash
-git clone https://github.com/Spyder15/earthOS-man
-cd earthOS-man
+git clone https://github.com/Spyder15/teraa
+cd teraa
 corepack enable
 pnpm install
 pnpm build
@@ -99,7 +99,7 @@ More demos are in the [examples catalog](../examples/README.md): `prompt-injecti
 
 ### Run an agent
 
-The agent framework (`@earthos-man/agents`) is experimental and not published, so this works from a clone only. [`examples/agents/simple-agent`](../examples/agents/simple-agent) boots a Berth OS from `apps/filesystem` and runs one task against it, picking Anthropic or OpenAI from whichever key you set:
+The agent framework (`@teraa/agents`) is experimental and not published, so this works from a clone only. [`examples/agents/simple-agent`](../examples/agents/simple-agent) boots a Teraa OS from `apps/filesystem` and runs one task against it, picking Anthropic or OpenAI from whichever key you set:
 
 ```bash
 cd examples/agents/simple-agent
@@ -107,7 +107,7 @@ export ANTHROPIC_API_KEY=sk-ant-...   # or OPENAI_API_KEY
 pnpm start
 ```
 
-On macOS or Windows without an enforcing VM, prefix `pnpm start` with `BERTH_ALLOW_UNENFORCED=1`. The apps then run unrestricted, with a warning. Under the hood this is `runAgent({ apps: "apps/filesystem", task: "..." })`; the full API is in [Building a Berth Agent](./berth-agents-guide.md#building-a-berth-agent).
+On macOS or Windows without an enforcing VM, prefix `pnpm start` with `BERTH_ALLOW_UNENFORCED=1`. The apps then run unrestricted, with a warning. Under the hood this is `runAgent({ apps: "apps/filesystem", task: "..." })`; the full API is in [Building a Teraa Agent](./berth-agents-guide.md#building-a-berth-agent).
 
 ### Run a resident app directly
 
@@ -192,7 +192,7 @@ berth deploy --fleet=e2b          # or --fleet=daytona, --fleet=k8s, or an alias
 | `berth publish --registry=<url> [--token=<value>]` | Build and publish the app to an app registry. `--token` is required to publish a new version of a name someone already published |
 | `berth snapshot create\|list\|restore [--fleet=<name>]` | Checkpoint and restore a container plus its semantic-fs data. With `--fleet`, pauses and resumes (E2B) or snapshots (Daytona) a remote instance |
 | `berth snapshot fork <app> --fleet=<name>` | Clone a running remote instance (Daytona only) |
-| `berth os up\|down\|status` | Boot a long-lived Berth OS once and reconnect to it instead of rebuilding each time. See [Berth OS](./berth-os-reference.md) |
+| `berth os up\|down\|status` | Boot a long-lived Teraa OS once and reconnect to it instead of rebuilding each time. See [Teraa OS](./berth-os-reference.md) |
 | `berth tls init` | Create a CA and certificate for the registry and mesh coordinator. See [TLS](./tls-reference.md) |
 | `berth agent run <file.yml> <task>` | Run a task against an Agent defined in YAML. Clone only |
 | `berth crew run <file.yml> <task>` | Run a task against a `sequential`, `parallel` or `withManager` Crew defined in YAML. Clone only |
@@ -200,23 +200,23 @@ berth deploy --fleet=e2b          # or --fleet=daytona, --fleet=k8s, or an alias
 
 Run `berth <command> --help` for every flag. More detail: [MCP bridge](./mcp-bridge-reference.md), [app registry](./app-registry-reference.md), [snapshots](./computer-snapshots-reference.md), [capability enforcement](./capability-tokens-reference.md), [K8s adapter](./k8s-adapter-reference.md).
 
-`berth agent run`, `berth crew run` and `berth eval` need the experimental agent framework, which `@earthos-man/cli` doesn't depend on and which isn't published. They work from a clone, where the framework is built alongside the CLI. From an installed CLI they print a message saying so.
+`berth agent run`, `berth crew run` and `berth eval` need the experimental agent framework, which `@teraa/cli` doesn't depend on and which isn't published. They work from a clone, where the framework is built alongside the CLI. From an installed CLI they print a message saying so.
 
 ### Releasing
 
 Releases run from GitHub: **Actions → Release → Run workflow**, enter a version (`x.y.z`), and leave *dry run* ticked to rehearse. The workflow, `.github/workflows/release.yml`, must run on `main`.
 
-1. It sets the version on the 12 public `@earthos-man/*` npm packages and the `earthos-sdk` Python package together (`scripts/set-version.mjs`), runs the same build, lint and test gate as every PR, and packs the exact files to publish. A dry run stops here.
+1. It sets the version on the 12 public `@teraa/*` npm packages and the `teraa-sdk` Python package together (`scripts/set-version.mjs`), runs the same build, lint and test gate as every PR, and packs the exact files to publish. A dry run stops here.
 2. A real run pushes a `chore(release): vx.y.z` commit and a `vx.y.z` tag to `main`.
 3. The `npm` and `pypi` jobs wait for a maintainer to approve the GitHub environments of those names. One approval on the run page covers both.
 4. It publishes the packed files to npm (with provenance) and PyPI (trusted publishing), then creates a GitHub Release with generated notes and an SBOM.
 
 If a publish step fails after the tag is pushed, use **Re-run failed jobs** on the same run. Both registries skip versions already published.
 
-After a release, **Actions → Fresh install → Run workflow** checks the published version the way a new user meets it: it installs the CLI from npm with pnpm 10 and pnpm 11, runs `berth doctor`, scaffolds and tests an app, boots it with `berth mcp`, and imports `earthos-sdk` from PyPI.
+After a release, **Actions → Fresh install → Run workflow** checks the published version the way a new user meets it: it installs the CLI from npm with pnpm 10 and pnpm 11, runs `berth doctor`, scaffolds and tests an app, boots it with `berth mcp`, and imports `teraa-sdk` from PyPI.
 
-To retire a broken version, **Actions → Deprecate npm versions** takes a version range and a message, waits for approval on the `npm` environment, and marks that range on every `@earthos-man/*` package, so installing one prints a warning. It refuses a range that includes a current release. On PyPI the equivalent is yanking a release (pip skips a yanked release unless it's pinned exactly). PyPI has no API for that, so it's done on pypi.org: `earthos-sdk` → **Manage** → **Releases** → **Options** → **Yank**.
+To retire a broken version, **Actions → Deprecate npm versions** takes a version range and a message, waits for approval on the `npm` environment, and marks that range on every `@teraa/*` package, so installing one prints a warning. It refuses a range that includes a current release. On PyPI the equivalent is yanking a release (pip skips a yanked release unless it's pinned exactly). PyPI has no API for that, so it's done on pypi.org: `teraa-sdk` → **Manage** → **Releases** → **Options** → **Yank**.
 
-The workflow relies on one-time repository settings: GitHub environments `npm` and `pypi`, each limited to `main` with a required reviewer; an `NPM_TOKEN` secret with publish rights to the `@earthos-man` scope; and a PyPI trusted publisher on `earthos-sdk` pointing at `release.yml` and the `pypi` environment. The top of the workflow file describes each.
+The workflow relies on one-time repository settings: GitHub environments `npm` and `pypi`, each limited to `main` with a required reviewer; an `NPM_TOKEN` secret with publish rights to the `@teraa` scope; and a PyPI trusted publisher on `teraa-sdk` pointing at `release.yml` and the `pypi` environment. The top of the workflow file describes each.
 
 The agent framework under `experimental/` is not released.

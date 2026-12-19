@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { berthSandboxBackend, berthSandboxTools, type BerthComputerLike, type BerthTool } from "./index.js";
+import { berthSandboxBackend, berthSandboxTools, type TeraaComputerLike, type TeraaTool } from "./index.js";
 
 /**
  * Run against the real `@anthropic-ai/claude-agent-sdk` (a devDependency), not
@@ -12,11 +12,11 @@ import { berthSandboxBackend, berthSandboxTools, type BerthComputerLike, type Be
 
 type Recorder = { calls: { tool: string; input: unknown }[] };
 
-function fakeComputer(names: string[], behaviour: Record<string, (input: never) => unknown> = {}): BerthComputerLike & Recorder {
+function fakeComputer(names: string[], behaviour: Record<string, (input: never) => unknown> = {}): TeraaComputerLike & Recorder {
   const calls: { tool: string; input: unknown }[] = [];
-  const tools: BerthTool[] = names.map((name) => ({
+  const tools: TeraaTool[] = names.map((name) => ({
     name,
-    description: `Berth resident app export "${name}"`,
+    description: `Teraa resident app export "${name}"`,
     inputSchema: { type: "object", properties: {} },
     async invoke(input: unknown) {
       calls.push({ tool: name, input });
@@ -102,7 +102,7 @@ describe("berthSandboxBackend tool handlers", () => {
    * shape, and a test pinned to it would break on an SDK refactor that changed
    * nothing about this seam.
    */
-  async function handlers(computer: BerthComputerLike) {
+  async function handlers(computer: TeraaComputerLike) {
     const tools = (await berthSandboxTools(computer)) as unknown as {
       name: string;
       handler: (args: unknown, extra: unknown) => Promise<{ content: { text: string }[]; isError?: boolean }>;
@@ -120,7 +120,7 @@ describe("berthSandboxBackend tool handlers", () => {
     assert.deepEqual(computer.calls, [{ tool: "run_command", input: { command: "ls /workspace" } }]);
   });
 
-  it("surfaces a Berth denial as an error tool result, not a thrown turn", async () => {
+  it("surfaces a Teraa denial as an error tool result, not a thrown turn", async () => {
     const computer = fakeComputer(["run_command", "read_file", "write_file"], {
       write_file: () => {
         throw new Error("EACCES: permission denied, open '/etc/passwd'");
@@ -132,7 +132,7 @@ describe("berthSandboxBackend tool handlers", () => {
     assert.equal(result.isError, true);
     // The labelled denial is the most useful sentence in the run; letting the
     // rejection abort the harness turn would throw it away.
-    assert.match(contentOf(result), /refused by the Berth sandbox: EACCES/);
+    assert.match(contentOf(result), /refused by the Teraa sandbox: EACCES/);
   });
 
   it("edits by read + replace + write, so an edit is enforced exactly like a write", async () => {

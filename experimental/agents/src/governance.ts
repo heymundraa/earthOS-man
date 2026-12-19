@@ -1,4 +1,4 @@
-import { anonymousActor, type Actor, type AuditSink } from "@earthos-man/audit";
+import { anonymousActor, type Actor, type AuditSink } from "@teraa/audit";
 import type { ComputerAppSpec } from "./resolve-apps.js";
 import { toolNameFor } from "./tools.js";
 import type { Tool } from "./types.js";
@@ -132,12 +132,12 @@ function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
  * `call(governorName, "evaluate_action", ...)` can reach that resident app,
  * which is always true within one Computer/OS instance.
  *
- * This is @earthos-man/agents' own choke point, not a kernel mechanism: it gates
+ * This is @teraa/agents' own choke point, not a kernel mechanism: it gates
  * what goes through Computer/Agent, not `berth rpc`, `berth mcp`, the HTTP
  * RPC bridge, or direct multi-app `invokeAppExport()` calls — separate
  * transports into the same container, with no governance app on their path
  * (the in-process bypasses are closed; those transports are gated
- * separately in @earthos-man/sdk). Landlock has no per-syscall callback
+ * separately in @teraa/sdk). Landlock has no per-syscall callback
  * to build a kernel-level version of this on — see
  * docs/capability-tokens-reference.md's "what's deliberately deferred".
  */

@@ -1,13 +1,13 @@
 #!/usr/bin/env node
-// Conformance adapter for the reference implementation, @earthos-man/manifest-schema.
+// Conformance adapter for the reference implementation, @teraa/manifest-schema.
 //
 // It is a thin translation layer and nothing else: every decision below is
 // delegated to the shipped package (validateManifest, matchesCapability,
 // ALLOWED_FILESYSTEM_SCOPE_PREFIXES, CURRENT_SCHEMA_VERSION). If this file ever
 // starts *deciding* something — re-checking a path, normalizing a scope — the
-// suite stops testing Berth and starts testing the adapter.
+// suite stops testing Teraa and starts testing the adapter.
 //
-// Run from the repo root after `pnpm --filter @earthos-man/manifest-schema build`:
+// Run from the repo root after `pnpm --filter @teraa/manifest-schema build`:
 //   node spec/capability-manifest/conformance/run.mjs \
 //     --adapter "node spec/capability-manifest/conformance/adapters/berth.mjs"
 
@@ -18,10 +18,10 @@ import {
   ManifestValidationError,
   ALLOWED_FILESYSTEM_SCOPE_PREFIXES,
   CURRENT_SCHEMA_VERSION,
-} from "@earthos-man/manifest-schema";
+} from "@teraa/manifest-schema";
 
 /**
- * Berth's tier table (SPEC 5.1-5.2), as measured by this repo's milestone
+ * Teraa's tier table (SPEC 5.1-5.2), as measured by this repo's milestone
  * tests rather than as hoped. Every row here has to be defensible against a
  * denial test; a row claiming more than the tests prove is the exact
  * dishonesty SPEC 5 exists to make visible.
@@ -56,7 +56,7 @@ const TIERS = [
 ];
 
 const DESCRIBE = {
-  implementation: "@earthos-man/manifest-schema (Berth reference implementation)",
+  implementation: "@teraa/manifest-schema (Teraa reference implementation)",
   specVersion: "1.2.0",
   filesystemAllowlist: ALLOWED_FILESYSTEM_SCOPE_PREFIXES,
   schemaVersion: CURRENT_SCHEMA_VERSION,

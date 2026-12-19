@@ -4,7 +4,7 @@ The app registry and the mesh coordinator serve plain HTTP unless you give them 
 
 ## Context
 
-TLS matters wherever a Berth token crosses a network: an owner token sent to a registry by `berth publish`, a mesh registration sent to the coordinator, and the bearer token a client sends to a deployed sandbox's RPC bridge. The people involved are whoever runs those servers and whoever points a client at them.
+TLS matters wherever a Teraa token crosses a network: an owner token sent to a registry by `berth publish`, a mesh registration sent to the coordinator, and the bearer token a client sends to a deployed sandbox's RPC bridge. The people involved are whoever runs those servers and whoever points a client at them.
 
 ## Containers
 
@@ -23,7 +23,7 @@ Whether you need it depends on how the port is exposed:
 
 ## Components
 
-`@earthos-man/tls` ([`packages/tls/src`](../packages/tls/src)) holds the shared parts: server settings resolved from a variable prefix, which refuse a partial configuration; the client side behind `--ca`, `--insecure` and the plain-HTTP warning; and the certificate generation behind `berth tls init`.
+`@teraa/tls` ([`packages/tls/src`](../packages/tls/src)) holds the shared parts: server settings resolved from a variable prefix, which refuse a partial configuration; the client side behind `--ca`, `--insecure` and the plain-HTTP warning; and the certificate generation behind `berth tls init`.
 
 ## Code
 
@@ -55,7 +55,7 @@ Each server reads the same variables under its own prefix:
 
 A partial configuration refuses to start rather than falling back to HTTP: a certificate without a key, a key without a certificate, a path that can't be read, a CA or client-certificate requirement without a certificate and key, or a client-certificate requirement without a CA.
 
-Embedding a server: pass `tls: resolveServerTls({ certPath, keyPath })` (from `@earthos-man/tls`) to `createRegistryServer()` or `createMeshCoordinatorServer()`. It returns `undefined`, meaning plain HTTP, when nothing is set. `resolveServerTlsFromEnv(prefix)` reads the variables above.
+Embedding a server: pass `tls: resolveServerTls({ certPath, keyPath })` (from `@teraa/tls`) to `createRegistryServer()` or `createMeshCoordinatorServer()`. It returns `undefined`, meaning plain HTTP, when nothing is set. `resolveServerTlsFromEnv(prefix)` reads the variables above.
 
 ### Certificates for development
 
@@ -99,7 +99,7 @@ berth init --registry https://registry.internal:4873 --ca /path/to/ca.crt
 
 ## Limits
 
-- **mTLS has no clients.** The servers can require client certificates, but no Berth client presents one, so turning it on locks out `berth publish` and `berth init`.
+- **mTLS has no clients.** The servers can require client certificates, but no Teraa client presents one, so turning it on locks out `berth publish` and `berth init`.
 - **One port, one scheme.** A server with TLS serves only HTTPS on its port. There is no HTTP listener and no redirect.
 - **No certificate reloading.** Restart the server after renewing a certificate.
 - **Node's defaults** apply for ciphers, curves and minimum TLS version.

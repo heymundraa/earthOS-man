@@ -470,7 +470,7 @@ test("two checkouts building an app with the same name don't evict each other's 
   assert.deepEqual(fake.images.find((i) => i.Id === "sha256:b")!.RepoTags, [refB], "B's build is still there");
 });
 
-test("the image an older Berth kept under the shared reference is reclaimed, unless something else tags it", async () => {
+test("the image an older Teraa kept under the shared reference is reclaimed, unless something else tags it", async () => {
   const legacy = legacyBuildCacheRef("berth-agent/notes:2", "production");
   assert.equal(legacy, "berth-build-cache:production-berth-agent_notes");
   const ref = buildCacheRef("berth-agent/notes:2", "production", APP);
@@ -481,7 +481,7 @@ test("the image an older Berth kept under the shared reference is reclaimed, unl
   await retainLatestBuild(fake.docker, "berth-agent/notes:2", ref, [undefined, undefined], legacy);
   assert.deepEqual(fake.removed, ["sha256:old", "sha256:old-copy"]);
 
-  // A checkout still on the older Berth tags its dev image berth/notes:dev too.
+  // A checkout still on the older Teraa tags its dev image berth/notes:dev too.
   const tagged = fakeDocker(images([legacy, "berth/notes:dev"]));
   await retainLatestBuild(tagged.docker, "berth-agent/notes:2", ref, [undefined, undefined], legacy);
   assert.deepEqual(tagged.removed, []);
@@ -547,9 +547,9 @@ test("a build whose signal has already aborted doesn't start", async () => {
 });
 
 test("workspace: specifiers in a copied-out app are pinned as pnpm publish would", () => {
-  const pkg = { dependencies: { "@earthos-man/sdk": "workspace:*", "@earthos-man/audit": "workspace:^", zod: "^4.0.0" }, peerDependencies: { "@earthos-man/x": "workspace:>=0.2.0" } };
-  assert.equal(pinWorkspaceSpecs(pkg, (n) => (n.startsWith("@earthos-man/") ? "0.2.4" : undefined)), true);
-  assert.deepEqual(pkg, { dependencies: { "@earthos-man/sdk": "0.2.4", "@earthos-man/audit": "^0.2.4", zod: "^4.0.0" }, peerDependencies: { "@earthos-man/x": ">=0.2.0" } });
+  const pkg = { dependencies: { "@teraa/sdk": "workspace:*", "@teraa/audit": "workspace:^", zod: "^4.0.0" }, peerDependencies: { "@teraa/x": "workspace:>=0.2.0" } };
+  assert.equal(pinWorkspaceSpecs(pkg, (n) => (n.startsWith("@teraa/") ? "0.2.4" : undefined)), true);
+  assert.deepEqual(pkg, { dependencies: { "@teraa/sdk": "0.2.4", "@teraa/audit": "^0.2.4", zod: "^4.0.0" }, peerDependencies: { "@teraa/x": ">=0.2.0" } });
   assert.equal(pinWorkspaceSpecs({ dependencies: { zod: "^4.0.0" } }, () => "0.2.4"), false);
   assert.throws(() => pinWorkspaceSpecs({ dependencies: { "left-pad": "workspace:*" } }, () => undefined), /left-pad is "workspace:\*"/);
 });

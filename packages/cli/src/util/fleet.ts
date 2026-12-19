@@ -1,7 +1,7 @@
 import { readFile, stat } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import type { DeployAdapter } from "@earthos-man/adapter-core";
+import type { DeployAdapter } from "@teraa/adapter-core";
 
 interface FleetAlias {
   adapter: "e2b" | "daytona" | "k8s";
@@ -23,7 +23,7 @@ const DEFAULT_BERTHRC_PATH = join(homedir(), ".berthrc");
  * every remote sandbox this machine can start.
  *
  * Warns rather than chmod-ing or refusing. This is the developer's own file,
- * not one Berth created: silently rewriting its mode is a surprise in the
+ * not one Teraa created: silently rewriting its mode is a surprise in the
  * other direction, and refusing to read it would break every existing
  * `--fleet` invocation on an upgrade. The warning names the fix and only
  * fires when there is actually something sensitive in the file — an alias
@@ -74,16 +74,16 @@ async function loadFleetConfig(configPath: string): Promise<FleetConfig> {
  */
 async function instantiate(adapterName: "e2b" | "daytona" | "k8s"): Promise<DeployAdapter> {
   try {
-    if (adapterName === "e2b") return (await import("@earthos-man/adapter-e2b")).createE2bAdapter();
-    if (adapterName === "daytona") return (await import("@earthos-man/adapter-daytona")).createDaytonaAdapter();
-    return (await import("@earthos-man/adapter-k8s")).createK8sAdapter();
+    if (adapterName === "e2b") return (await import("@teraa/adapter-e2b")).createE2bAdapter();
+    if (adapterName === "daytona") return (await import("@teraa/adapter-daytona")).createDaytonaAdapter();
+    return (await import("@teraa/adapter-k8s")).createK8sAdapter();
   } catch (err) {
     const code = (err as { code?: string }).code;
     if (code === "ERR_MODULE_NOT_FOUND" || code === "MODULE_NOT_FOUND") {
       throw new Error(
         `deploying to "${adapterName}" needs its adapter, which is not installed.\n\n` +
-          `  npm install @earthos-man/adapter-${adapterName}\n\n` +
-          `@earthos-man/cli ships without the cloud adapters: each pulls in a provider SDK, and a CLI ` +
+          `  npm install @teraa/adapter-${adapterName}\n\n` +
+          `@teraa/cli ships without the cloud adapters: each pulls in a provider SDK, and a CLI ` +
           `used for local sandboxing needs none of them. Install only the one you deploy to.`,
       );
     }

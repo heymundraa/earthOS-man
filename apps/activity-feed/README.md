@@ -11,7 +11,7 @@ cd apps/activity-feed
 berth dev --apps=apps/filesystem,apps/notes
 ```
 
-`berth` is the CLI: `npm install -g @earthos-man/cli`, or `node ../../packages/cli/bin/berth.js` from a clone. `--apps` paths are relative to the repo root; see [multi-app sandboxes](../../docs/multi-app-reference.md).
+`berth` is the CLI: `npm install -g @teraa/cli`, or `node ../../packages/cli/bin/berth.js` from a clone. `--apps` paths are relative to the repo root; see [multi-app sandboxes](../../docs/multi-app-reference.md).
 
 Then make something happen and read the feed:
 

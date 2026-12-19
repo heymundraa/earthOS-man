@@ -1,4 +1,4 @@
-"""Mirrors @earthos-man/sdk's app.ts (defineApp/BerthApp/ExportDefinition). Python
+"""Mirrors @teraa/sdk's app.ts (defineApp/TeraaApp/ExportDefinition). Python
 has no default-export convention, so the equivalent authoring pattern is a
 module-level `app = define_app(...)` — runtime.py looks for that attribute
 name on the imported app module.
@@ -9,7 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Callable, Optional
 
-from .manifest import BerthManifest
+from .manifest import TeraaManifest
 
 
 @dataclass
@@ -30,12 +30,12 @@ class AppContext:
     real (see context_bus.py / local_context_bus.py, wired in by
     runtime.py)."""
 
-    def __init__(self, manifest: BerthManifest, context_bus: Any) -> None:
+    def __init__(self, manifest: TeraaManifest, context_bus: Any) -> None:
         self.manifest = manifest
         self.context_bus = context_bus
 
 
-class BerthApp:
+class TeraaApp:
     def __init__(self) -> None:
         self.exports: dict[str, ExportDefinition] = {}
         self.on_install_hooks: list[Callable[[], None]] = []
@@ -59,7 +59,7 @@ class BerthApp:
         self.on_agent_ready_hooks.append(fn)
 
 
-def define_app(setup: Callable[[BerthApp], None]) -> BerthApp:
-    app = BerthApp()
+def define_app(setup: Callable[[TeraaApp], None]) -> TeraaApp:
+    app = TeraaApp()
     setup(app)
     return app

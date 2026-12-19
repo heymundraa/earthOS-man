@@ -1,10 +1,10 @@
 /**
- * Lazy access to `@earthos-man/agents`, which `@earthos-man/cli` deliberately does not
+ * Lazy access to `@teraa/agents`, which `@teraa/cli` deliberately does not
  * depend on at runtime.
  *
  * The core CLI — `berth mcp`, `berth doctor`, `berth attest`, `berth dev`, the
  * sandbox lifecycle — is the substrate: a manifest compiled into a kernel
- * policy, plus the evidence for it. `@earthos-man/agents` is a full agent framework
+ * policy, plus the evidence for it. `@teraa/agents` is a full agent framework
  * layered on top, and three commands (`berth eval`, `berth agent run`,
  * `berth crew run`) are its CLI surface. A static import of it from any command
  * module makes the framework a hard dependency of the substrate, so installing
@@ -20,14 +20,14 @@
  * `resolveComputerApps()` and `commands/os/up.ts`'s duplicated
  * `startHttpRpcServer()`. This is that seam made explicit instead of duplicated.
  *
- * `@earthos-man/agents` stays a devDependency: the types below are erased at runtime
+ * `@teraa/agents` stays a devDependency: the types below are erased at runtime
  * but are needed to typecheck these three commands. If it is absent at runtime,
  * the failure is one clear message saying where the framework lives, not a
  * module-resolution stack trace.
  */
 
 /** Everything the three framework-backed commands use. Keep this list minimal — it is the seam. */
-export type AgentsModule = typeof import("@earthos-man/agents");
+export type AgentsModule = typeof import("@teraa/agents");
 
 /** True for the error node throws when the package simply is not installed. */
 export function isModuleNotFound(err: unknown): boolean {
@@ -37,15 +37,15 @@ export function isModuleNotFound(err: unknown): boolean {
 
 /**
  * The message someone sees when they run one of the three framework commands
- * on a `@earthos-man/cli` that has no framework installed. Exported so it is tested
+ * on a `@teraa/cli` that has no framework installed. Exported so it is tested
  * directly rather than through a copy of itself.
  */
 export function describeMissingFramework(commandId: string): string {
   return (
     `\`berth ${commandId}\` needs the agent framework, which is not installed.\n\n` +
-    `The framework (@earthos-man/agents) is experimental and not published to npm. To use it, ` +
-    `run berth from a clone of https://github.com/Spyder15/earthOS-man, where it is built alongside the CLI.\n\n` +
-    `@earthos-man/cli does not depend on it: the CLI's own commands (dev, mcp, doctor, attest, os, snapshot) ` +
+    `The framework (@teraa/agents) is experimental and not published to npm. To use it, ` +
+    `run berth from a clone of https://github.com/Spyder15/teraa, where it is built alongside the CLI.\n\n` +
+    `@teraa/cli does not depend on it: the CLI's own commands (dev, mcp, doctor, attest, os, snapshot) ` +
     `are the sandbox and its evidence, and none of them needs an LLM framework. Only \`eval\`, ` +
     `\`agent run\` and \`crew run\` do.`
   );
@@ -57,7 +57,7 @@ export async function loadAgents(commandId: string): Promise<AgentsModule> {
   if (cached) return cached;
   try {
     // Not a static import: see this module's header.
-    cached = (await import("@earthos-man/agents")) as AgentsModule;
+    cached = (await import("@teraa/agents")) as AgentsModule;
     return cached;
   } catch (err) {
     if (isModuleNotFound(err)) throw new Error(describeMissingFramework(commandId));

@@ -29,7 +29,7 @@ Each snapshot is a directory under `~/.berth/snapshots/<appName>/<id>/` (mode `0
 
 `restore` loads the image into Docker, unpacks `/context` and its index on the host, and starts a new container with them mounted in place before anything reads them.
 
-**Credentials are left out.** Any environment variable whose name marks it as a credential (such as `*_TOKEN` or `*_KEY`) is withheld from `env.json` and listed in `redactedEnvNames`, and credentials never reach the committed image, because Berth delivers them by mounted file. `restore` warns you which ones the new sandbox is missing; set them again in whatever drives it. That's what makes a snapshot safe to copy to another machine. See [secrets](./secrets-reference.md#snapshots).
+**Credentials are left out.** Any environment variable whose name marks it as a credential (such as `*_TOKEN` or `*_KEY`) is withheld from `env.json` and listed in `redactedEnvNames`, and credentials never reach the committed image, because Teraa delivers them by mounted file. `restore` warns you which ones the new sandbox is missing; set them again in whatever drives it. That's what makes a snapshot safe to copy to another machine. See [secrets](./secrets-reference.md#snapshots).
 
 A snapshot also works on a container that crashed or was killed: it captures whatever was written before it died.
 
@@ -72,7 +72,7 @@ berth snapshot fork <appName> --fleet=<alias> [--instance=<id>] [--name=<name>]
 | **Daytona** | Saves the instance's filesystem as a named snapshot (`--name`, default `<appName>-<timestamp>`); the instance keeps running | Not supported | Clones it into a new, independent, running instance; the original keeps running |
 | **Kubernetes** | Not supported | Not supported | Not supported |
 
-`--instance` picks an instance by id; otherwise Berth looks up the app's instance in the fleet's local state. `create` and `fork` still read the app name from `berth.yml` in the current directory.
+`--instance` picks an instance by id; otherwise Teraa looks up the app's instance in the fleet's local state. `create` and `fork` still read the app name from `berth.yml` in the current directory.
 
 ## Limits
 

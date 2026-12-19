@@ -1,6 +1,6 @@
 # mysql
 
-Lets an agent query a MySQL or MariaDB database you point it at: run SQL, list tables, describe them. It's read-only unless you say otherwise. Berth doesn't host the database. This connects to yours, and nothing else.
+Lets an agent query a MySQL or MariaDB database you point it at: run SQL, list tables, describe them. It's read-only unless you say otherwise. Teraa doesn't host the database. This connects to yours, and nothing else.
 
 ## Run it
 

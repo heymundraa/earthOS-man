@@ -1,6 +1,6 @@
 import { rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { partitionSecretsPerApp } from "@earthos-man/docker-orchestrator";
+import { partitionSecretsPerApp } from "@teraa/docker-orchestrator";
 import { isConventionalEnvName } from "../util/env-args.js";
 
 /**

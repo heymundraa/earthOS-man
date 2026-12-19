@@ -10,7 +10,7 @@ berth dev
 berth test
 ```
 
-`berth` is the CLI: `npm install -g @earthos-man/cli`, or `node ../../packages/cli/bin/berth.js` from a clone. As MCP tools: `berth mcp --app git --app-dir apps/git`. The image installs git at build time (`on_install: apk add git`), so the first build needs network access.
+`berth` is the CLI: `npm install -g @teraa/cli`, or `node ../../packages/cli/bin/berth.js` from a clone. As MCP tools: `berth mcp --app git --app-dir apps/git`. The image installs git at build time (`on_install: apk add git`), so the first build needs network access.
 
 ## Choose the hosts
 
@@ -29,7 +29,7 @@ HTTPS only: SSH doesn't go through the sandbox's egress proxy, so `git@…` URLs
 ## Credentials and identity
 
 - **`GIT_TOKEN`** (secret): an access token for pushing, or for cloning private repositories. Git gets it from a credential helper whose shell reads it from the environment, so it never appears in a URL, a command line or a config file. The helper only answers for `https` and the host of the remote being used, and only clone, fetch and push have the token in their environment at all. Pass it at boot: `berth os up --env GIT_TOKEN`, or `Computer.boot({ env })`. For GitHub, a fine-grained token scoped to the repositories you want pushed to.
-- **`GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`**: who commits are made as. Default `Berth agent <agent@berth.invalid>`.
+- **`GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`**: who commits are made as. Default `Teraa agent <agent@berth.invalid>`.
 
 ## Exports
 

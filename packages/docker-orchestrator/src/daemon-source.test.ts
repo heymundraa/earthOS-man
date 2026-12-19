@@ -28,7 +28,7 @@ test("in a checkout, the sibling package's source is used", () => {
 });
 
 test("in an npm install there is no sibling, so the bundled copy is used", () => {
-  // The regression: an npm-installed CLI looked for node_modules/@earthos-man/
+  // The regression: an npm-installed CLI looked for node_modules/@teraa/
   // context-bus-daemon and failed every image build with ENOENT.
   const pkgRoot = layout(false);
   for (const d of ["agent-init", "context-bus-daemon", "semantic-fs-daemon", "mesh-daemon"]) {

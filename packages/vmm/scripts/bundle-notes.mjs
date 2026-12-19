@@ -3,8 +3,8 @@
 //   generate-capability-policy.mjs  - the root-run sdk-node tools the image
 //   run-lifecycle.mjs                 carries at /opt/berth/sdk-node, built as
 //                                     bundle-daemons.mjs builds them
-//   runtime.mjs                     - @earthos-man/sdk's resident-app runtime
-//   notes.mjs                       - apps/notes with @earthos-man/sdk and zod inlined
+//   runtime.mjs                     - @teraa/sdk's resident-app runtime
+//   notes.mjs                       - apps/notes with @teraa/sdk and zod inlined
 //
 // Usage: node bundle-notes.mjs <outdir> <node_modules search path>...
 // This worktree has no node_modules of its own, so esbuild, yaml and zod are
@@ -39,8 +39,8 @@ const common = {
   outExtension: { ".js": ".mjs" },
   nodePaths,
   alias: {
-    "@earthos-man/sdk": join(repo, "packages/sdk/src/index.ts"),
-    "@earthos-man/manifest-schema": join(repo, "packages/manifest-schema/src/index.ts"),
+    "@teraa/sdk": join(repo, "packages/sdk/src/index.ts"),
+    "@teraa/manifest-schema": join(repo, "packages/manifest-schema/src/index.ts"),
   },
   banner: { js: 'import { createRequire as __berthCreateRequire } from "node:module"; const require = __berthCreateRequire(import.meta.url);' },
   metafile: true,
@@ -55,8 +55,8 @@ const policySrc = process.env.BERTH_POLICY_SRC ?? repo;
 const tools = await esbuild.build({
   ...common,
   alias: {
-    "@earthos-man/sdk": join(policySrc, "packages/sdk/src/index.ts"),
-    "@earthos-man/manifest-schema": join(policySrc, "packages/manifest-schema/src/index.ts"),
+    "@teraa/sdk": join(policySrc, "packages/sdk/src/index.ts"),
+    "@teraa/manifest-schema": join(policySrc, "packages/manifest-schema/src/index.ts"),
   },
   entryPoints: {
     "generate-capability-policy": join(policySrc, "packages/sdk/src/generate-capability-policy.ts"),

@@ -1,7 +1,7 @@
 import type { SemanticFsClient, SemanticFsQueryResult } from "./client.js";
 
 /**
- * What an app gets when it is running *inside* a Berth sandbox and the
+ * What an app gets when it is running *inside* a Teraa sandbox and the
  * semantic-fs daemon is not reachable — as opposed to running outside one,
  * where `createLocalSemanticFs()` remains the right answer.
  *

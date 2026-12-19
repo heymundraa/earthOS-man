@@ -1,10 +1,10 @@
 /**
- * Berth tools, usable from the OpenAI Agents SDK.
+ * Teraa tools, usable from the OpenAI Agents SDK.
  *
- * The first vendor seam. The premise is the same one `@earthos-man/agents`'s
+ * The first vendor seam. The premise is the same one `@teraa/agents`'s
  * `toAiSdkTools`/`toLangChainTools` were built on and which CONTRIBUTING.md
- * names as the supported path: `@earthos-man/agents` should not be the price of
- * admission for the thing Berth is differentiated on. A team already running
+ * names as the supported path: `@teraa/agents` should not be the price of
+ * admission for the thing Teraa is differentiated on. A team already running
  * `@openai/agents` has a working loop; what they don't have is a filesystem
  * tool whose write scope is refused by the kernel, a shell whose blast radius
  * is a manifest, or a browser scoped by an egress broker.
@@ -16,10 +16,10 @@
  *   });
  *   const result = await run(agent, "summarize every file in /workspace");
  *
- * This lives in its own package rather than in `@earthos-man/agents/interop` for two
+ * This lives in its own package rather than in `@teraa/agents/interop` for two
  * reasons. The agents package is frozen (CONTRIBUTING.md § "The agents packages
  * are frozen"), and a seam is a substrate concern, not a framework feature.
- * Nothing here imports `@earthos-man/agents` at runtime — only its `Tool` *type*,
+ * Nothing here imports `@teraa/agents` at runtime — only its `Tool` *type*,
  * which is three fields and a method.
  *
  * `@openai/agents` is an **optional peer dependency**, imported dynamically.
@@ -30,13 +30,13 @@
  */
 
 /**
- * The shape this adapter needs from a Berth tool. Structurally identical to
- * `@earthos-man/agents`'s `Tool`, restated rather than imported so that this package
+ * The shape this adapter needs from a Teraa tool. Structurally identical to
+ * `@teraa/agents`'s `Tool`, restated rather than imported so that this package
  * has no runtime dependency on the frozen agents package — and so a caller
  * holding tools from anywhere else (the SDK directly, a future non-agents
  * `Computer`) can use the adapter unchanged.
  */
-export interface BerthTool {
+export interface TeraaTool {
   name: string;
   description: string;
   /** JSON Schema for the tool's input, compiled from the app's `berth.yml` IOSpec. */
@@ -60,7 +60,7 @@ export interface ToOpenAIAgentToolsOptions {
   /**
    * Per-tool human-approval gate, surfaced through the SDK's own
    * `needsApproval` option: a `true` here turns the tool call into a run
-   * *interruption* the caller must approve or reject before Berth is invoked
+   * *interruption* the caller must approve or reject before Teraa is invoked
    * at all.
    *
    * This is deliberately plumbed rather than left out: a caller running
@@ -71,11 +71,11 @@ export interface ToOpenAIAgentToolsOptions {
    * a substitute for the manifest, which is what the kernel enforces whether or
    * not this callback exists.
    */
-  needsApproval?: (tool: BerthTool) => boolean;
+  needsApproval?: (tool: TeraaTool) => boolean;
 }
 
 /**
- * Berth tools as OpenAI Agents SDK function tools — the shape `new Agent({ tools })`
+ * Teraa tools as OpenAI Agents SDK function tools — the shape `new Agent({ tools })`
  * takes.
  *
  * Three details, each checked against `@openai/agents` 0.17.0 rather than
@@ -83,14 +83,14 @@ export interface ToOpenAIAgentToolsOptions {
  *
  * **`parameters` takes a JSON Schema directly.** `ToolInputParameters` is
  * `undefined | ZodObjectLike | StandardSchemaWithJSON | JsonObjectSchema`, so
- * Berth's compiled IOSpec schema goes in as-is with no Zod round-trip and no
+ * Teraa's compiled IOSpec schema goes in as-is with no Zod round-trip and no
  * schema translation layer that could drift from what the app actually
  * validates.
  *
  * **`strict` is set to `false`, on purpose.** The SDK's strict mode requires
- * `additionalProperties: false` and every property in `required`; Berth's
+ * `additionalProperties: false` and every property in `required`; Teraa's
  * schemas come from `berth.yml`'s flat IOSpec and carry neither. Claiming
- * strict here would either make the SDK reject well-formed Berth manifests or
+ * strict here would either make the SDK reject well-formed Teraa manifests or
  * silently send a schema the model provider won't honour. The validation that
  * matters happens where the capability lives: the resident app's own Zod schema
  * rejects malformed input at the RPC boundary, and a bad call is a denial, not
@@ -101,7 +101,7 @@ export interface ToOpenAIAgentToolsOptions {
  * contract `Agent`'s loop has — reached from someone else's loop.
  */
 export async function toOpenAIAgentTools(
-  tools: BerthTool[],
+  tools: TeraaTool[],
   options: ToOpenAIAgentToolsOptions = {},
 ): Promise<unknown[]> {
   const { tool: openaiTool } = await importOpenAIAgents();
@@ -109,7 +109,7 @@ export async function toOpenAIAgentTools(
     openaiTool({
       name: berthTool.name,
       description: berthTool.description,
-      // Berth's inputSchema is a JSON object schema by construction — it is
+      // Teraa's inputSchema is a JSON object schema by construction — it is
       // compiled from berth.yml's IOSpec by `inputSchemaFor()`. The cast tells
       // the compiler that; it does not paper over a shape mismatch.
       parameters: berthTool.inputSchema as Parameters<typeof openaiTool>[0]["parameters"],
@@ -125,7 +125,7 @@ export async function toOpenAIAgentTools(
  * A single error message for a missing optional peer, rather than the
  * module-not-found a bare dynamic import produces — which names an internal
  * file path and doesn't tell the reader the package is deliberately not a
- * dependency. Same treatment `@earthos-man/agents`'s interop module gives `ai` and
+ * dependency. Same treatment `@teraa/agents`'s interop module gives `ai` and
  * `@langchain/core`.
  */
 async function importOpenAIAgents(): Promise<OpenAIAgentsModule> {
@@ -133,7 +133,7 @@ async function importOpenAIAgents(): Promise<OpenAIAgentsModule> {
     return (await import("@openai/agents")) as OpenAIAgentsModule;
   } catch (err) {
     throw new Error(
-      `toOpenAIAgentTools() needs the "@openai/agents" package, which @earthos-man/seam-openai-agents ` +
+      `toOpenAIAgentTools() needs the "@openai/agents" package, which @teraa/seam-openai-agents ` +
         `deliberately does not depend on — install it alongside this package to use the adapter. ` +
         `(${err instanceof Error ? err.message : String(err)})`,
     );

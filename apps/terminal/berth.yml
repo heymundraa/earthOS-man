@@ -5,14 +5,14 @@ description: "An interactive shared terminal: the agent drives a real shell via 
 capabilities:
   # Write-restricted to /workspace, same default as apps/filesystem. No
   # filesystem:read:<path> is declared, and none is needed: reads are always
-  # scoped (see @earthos-man/sdk's generate-capability-policy.ts) to the system
+  # scoped (see @teraa/sdk's generate-capability-policy.ts) to the system
   # baseline (/usr, /etc, /bin, ...), this app's own directory and what it may
   # write, so the shell can `cat` system files and anything under /workspace.
   # In a booted image that leaves other apps' directories unreadable; under
   # `berth dev`, /workspace is the whole checkout (read-only), so there it can
   # read every app in it.
   - filesystem:write:/workspace
-  # Two jobs. It's the signal @earthos-man/docker-orchestrator's container.ts uses
+  # Two jobs. It's the signal @teraa/docker-orchestrator's container.ts uses
   # to map the ttyd port and start it — and it's
   # also what grants Landlock write access to /dev/pts and /dev/ptmx. Without
   # that grant tmux cannot allocate a pty at all on a kernel that enforces

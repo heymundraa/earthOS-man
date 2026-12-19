@@ -1,4 +1,4 @@
-# Berth Agent OS — Phase 1 stand-in, now with Phase 2's Context Bus daemon,
+# Teraa Agent OS — Phase 1 stand-in, now with Phase 2's Context Bus daemon,
 # Phase 3's kernel-enforced capability policy (Landlock), and Phase 4's
 # semantic filesystem (FUSE, mounted at /context).
 #
@@ -51,7 +51,7 @@ RUN cargo build --release
 
 # Cloudflare's real, published userspace WireGuard implementation — this is
 # wg-quick's own documented WG_QUICK_USERSPACE_IMPLEMENTATION fallback
-# mechanism (not a Berth invention), used only when mesh-daemon's kernel
+# mechanism (not a Teraa invention), used only when mesh-daemon's kernel
 # WireGuard probe fails (e.g. a guest kernel with no `wireguard` module
 # loaded). Its own stage so it only rebuilds on a version bump, never on any
 # other package's changes.
@@ -99,10 +99,10 @@ RUN apk add --no-cache \
     # machine), so on_install hooks like the PRD's `pip install -r
     # requirements.txt` are expected to work without a virtualenv dance.
     && rm -f /usr/lib/python3*/EXTERNALLY-MANAGED \
-    # @earthos-man/sdk-python's own runtime deps — baked into every image (not a
+    # @teraa/sdk-python's own runtime deps — baked into every image (not a
     # per-app on_install step) since run_lifecycle.py itself needs to import
     # berth_sdk (and thus pydantic/pyyaml) before any app-specific on_install
-    # has had a chance to run; the same reason @earthos-man/sdk's node_modules is
+    # has had a chance to run; the same reason @teraa/sdk's node_modules is
     # already resolvable before a TS app's own on_install runs.
     && pip install --no-cache-dir pydantic pyyaml protobuf
 
@@ -156,7 +156,7 @@ COPY docker/github-api-broker.cjs /usr/local/bin/berth-github-api-broker.js
 # berth_sdk for `runtime: python` apps (entrypoint.sh puts it on PYTHONPATH
 # unless the checkout's own packages/sdk-python is bind-mounted).
 COPY sdk-python /opt/berth/sdk-python
-# @earthos-man/sdk's policy compiler and lifecycle flags, which entrypoint.sh runs
+# @teraa/sdk's policy compiler and lifecycle flags, which entrypoint.sh runs
 # as root before agent-init: one bundled file each, with nothing left to
 # resolve from an app's node_modules.
 COPY sdk-node /opt/berth/sdk-node
@@ -193,11 +193,11 @@ COPY berth-runtime /etc/berth/runtime
 # a manifest with no on_install.
 COPY on-install /berth-install-ctx
 RUN /usr/local/bin/berth-run-on-install /berth-install-ctx && rm -rf /berth-install-ctx
-CMD ["node", "node_modules/@earthos-man/sdk/dist/runtime.js"]
+CMD ["node", "node_modules/@teraa/sdk/dist/runtime.js"]
 
 # --- production target: source + a real (non-symlinked) node_modules ---
 # already materialized host-side into the build context by
-# @earthos-man/docker-orchestrator's stageProductionSource() — via `pnpm deploy
+# @teraa/docker-orchestrator's stageProductionSource() — via `pnpm deploy
 # --legacy` for workspace members, or a plain prod install for standalone
 # apps — so no install step runs here at all.
 FROM base AS production
@@ -222,4 +222,4 @@ COPY . /app
 # /app, so there's nothing to stage twice and the working directory is the
 # one the app will actually run from.
 RUN /usr/local/bin/berth-run-on-install /app
-CMD ["node", "node_modules/@earthos-man/sdk/dist/runtime.js"]
+CMD ["node", "node_modules/@teraa/sdk/dist/runtime.js"]

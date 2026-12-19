@@ -1,18 +1,18 @@
-# @earthos-man/sdk
+# @teraa/sdk
 
-Build a resident app: a tool that runs inside a Berth sandbox and exposes functions an agent can call. The SDK gives you `defineApp()`, lifecycle hooks and clients for the context bus and semantic filesystem.
+Build a resident app: a tool that runs inside a Teraa sandbox and exposes functions an agent can call. The SDK gives you `defineApp()`, lifecycle hooks and clients for the context bus and semantic filesystem.
 
-[Berth](https://github.com/Spyder15/earthOS-man) runs an AI agent's tools in a sandbox. Each tool declares what it may touch in a `berth.yml` manifest, and the Linux kernel enforces it.
+[Teraa](https://github.com/Spyder15/teraa) runs an AI agent's tools in a sandbox. Each tool declares what it may touch in a `berth.yml` manifest, and the Linux kernel enforces it.
 
 ```sh
-npm install @earthos-man/sdk zod
+npm install @teraa/sdk zod
 ```
 
 ## Usage
 
 ```ts
 // src/index.ts
-import { defineApp } from "@earthos-man/sdk";
+import { defineApp } from "@teraa/sdk";
 import { z } from "zod";
 
 export default defineApp((app) => {
@@ -34,10 +34,10 @@ exports:
     output: { message: string }
 ```
 
-Declare each export in `berth.yml` too; `berth test` checks that they match. What the app can touch comes from the manifest's `capabilities`, not from the code. The fastest start is `berth init` from [`@earthos-man/cli`](https://www.npmjs.com/package/@earthos-man/cli).
+Declare each export in `berth.yml` too; `berth test` checks that they match. What the app can touch comes from the manifest's `capabilities`, not from the code. The fastest start is `berth init` from [`@teraa/cli`](https://www.npmjs.com/package/@teraa/cli).
 
 Also exported: `defineConnectorApp()` (an app built from a declarative REST API description), `requestCapability()`, `configureEgressProxy()`, and the in-process `createLocalContextBus()` and `createLocalSemanticFs()` for tests.
 
 ## Docs
 
-[SDK reference](https://github.com/Spyder15/earthOS-man/blob/main/docs/sdk-reference.md) · [Resident apps](https://github.com/Spyder15/earthOS-man/blob/main/docs/resident-apps.md) · [Manifest reference](https://github.com/Spyder15/earthOS-man/blob/main/docs/manifest-reference.md) · [Repo](https://github.com/Spyder15/earthOS-man)
+[SDK reference](https://github.com/Spyder15/teraa/blob/main/docs/sdk-reference.md) · [Resident apps](https://github.com/Spyder15/teraa/blob/main/docs/resident-apps.md) · [Manifest reference](https://github.com/Spyder15/teraa/blob/main/docs/manifest-reference.md) · [Repo](https://github.com/Spyder15/teraa)

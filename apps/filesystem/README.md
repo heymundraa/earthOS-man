@@ -10,7 +10,7 @@ berth dev      # boots it in a sandbox, reloads on save
 berth test     # builds the production image, checks the exports, runs the app's own tests
 ```
 
-`berth` is the CLI: `npm install -g @earthos-man/cli`, or `node ../../packages/cli/bin/berth.js` from a clone. Call an export with `berth rpc filesystem --export list_files`, or connect an MCP client with `berth mcp --app filesystem` (add `--only=read_file,write_file,list_files` to bridge just those exports). See the [MCP quickstart](../../docs/mcp-quickstart.md).
+`berth` is the CLI: `npm install -g @teraa/cli`, or `node ../../packages/cli/bin/berth.js` from a clone. Call an export with `berth rpc filesystem --export list_files`, or connect an MCP client with `berth mcp --app filesystem` (add `--only=read_file,write_file,list_files` to bridge just those exports). See the [MCP quickstart](../../docs/mcp-quickstart.md).
 
 ## Capabilities
 

@@ -1,4 +1,4 @@
-import { defineApp } from "@earthos-man/sdk";
+import { defineApp } from "@teraa/sdk";
 import { z } from "zod";
 import { getPage } from "./cdp-controller.js";
 

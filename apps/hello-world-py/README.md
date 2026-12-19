@@ -1,6 +1,6 @@
 # hello-world-py
 
-A minimal resident app written in Python with [`earthos-sdk`](../../packages/sdk-python). Start here if you want to build an app in Python: it uses the same manifest, RPC and context bus as the TypeScript apps.
+A minimal resident app written in Python with [`teraa-sdk`](../../packages/sdk-python). Start here if you want to build an app in Python: it uses the same manifest, RPC and context bus as the TypeScript apps.
 
 ## Run it
 
@@ -12,7 +12,7 @@ berth dev
 berth mcp --app hello-world-py --app-dir .   # as MCP tools
 ```
 
-From agent code it's `Computer.boot({ apps: ["apps/hello-world-py"] })`, alone or next to TypeScript apps in one sandbox. `berth` is the CLI: `npm install -g @earthos-man/cli`, or `node ../../packages/cli/bin/berth.js` from a clone.
+From agent code it's `Computer.boot({ apps: ["apps/hello-world-py"] })`, alone or next to TypeScript apps in one sandbox. `berth` is the CLI: `npm install -g @teraa/cli`, or `node ../../packages/cli/bin/berth.js` from a clone.
 
 The SDK needs no install step: every sandbox image carries it, and in a clone the repo's own `packages/sdk-python` is used instead, so edits to the SDK show up without a rebuild. The manifest's `on_install` runs `echo python-on-install-ran`, which shows that `on_install` runs for Python apps too.
 

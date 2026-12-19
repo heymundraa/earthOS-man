@@ -1,15 +1,15 @@
 import { join } from "node:path";
-import { loadManifest, type BerthManifest } from "@earthos-man/manifest-schema";
+import { loadManifest, type TeraaManifest } from "@teraa/manifest-schema";
 
 export interface ComputerAppSpec {
   name: string;
   /** Absolute host path to the app's directory (must contain berth.yml). */
   appDir: string;
-  manifest: BerthManifest;
+  manifest: TeraaManifest;
 }
 
 /**
- * Loads and validates one berth.yml per directory. Unlike @earthos-man/cli's
+ * Loads and validates one berth.yml per directory. Unlike @teraa/cli's
  * resolveApps(), this doesn't require the apps to be siblings in one pnpm
  * workspace (production image staging works for arbitrary standalone
  * directories) and throws plain Errors instead of calling process.exit() —

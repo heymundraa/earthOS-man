@@ -1,14 +1,14 @@
 # Python SDK reference
 
-`earthos-sdk` lets you write a resident app in Python. It uses the same `berth.yml` and the same export protocol as the TypeScript [`@earthos-man/sdk`](./sdk-reference.md), so a Python app's exports look identical to an agent, and it can publish and subscribe on the context bus alongside TypeScript apps.
+`teraa-sdk` lets you write a resident app in Python. It uses the same `berth.yml` and the same export protocol as the TypeScript [`@teraa/sdk`](./sdk-reference.md), so a Python app's exports look identical to an agent, and it can publish and subscribe on the context bus alongside TypeScript apps.
 
 ```bash
-pip install earthos-sdk        # imported as berth_sdk; Python 3.11+
+pip install teraa-sdk        # imported as berth_sdk; Python 3.11+
 ```
 
 ## Context
 
-A Python resident app runs inside a Berth sandbox, like a TypeScript one. An agent calls its exports as tools, through the CLI (`berth dev`, `berth test`, `berth mcp`, `berth os up`) or `Computer.boot()`. Inside the sandbox it can exchange events with other apps over the context bus, call and be called by sibling apps with `app:invoke:`, and be gated by a governing app.
+A Python resident app runs inside a Teraa sandbox, like a TypeScript one. An agent calls its exports as tools, through the CLI (`berth dev`, `berth test`, `berth mcp`, `berth os up`) or `Computer.boot()`. Inside the sandbox it can exchange events with other apps over the context bus, call and be called by sibling apps with `app:invoke:`, and be gated by a governing app.
 
 ## Containers
 
@@ -100,7 +100,7 @@ The runtime loads `src/app.py` and looks for a module-level variable named `app`
 
 ### API
 
-#### `define_app(setup) -> BerthApp`
+#### `define_app(setup) -> TeraaApp`
 
 Calls `setup(app)` and returns the app. Assign the result to a module-level `app`.
 
@@ -122,7 +122,7 @@ Registers `fn(ctx)` to run once at startup, before exports are served. `ctx` is 
 
 | Attribute | Type |
 |---|---|
-| `ctx.manifest` | `BerthManifest` |
+| `ctx.manifest` | `TeraaManifest` |
 | `ctx.context_bus` | context bus client; see the [context bus reference](./sdk-python-context-bus-reference.md) |
 
 Hooks are plain functions, not `async`. A handler only receives its input, so keep `ctx.context_bus` in a module-level variable if an export needs it.
@@ -131,12 +131,12 @@ Hooks are plain functions, not `async`. A handler only receives its input, so ke
 
 | Name | What it does |
 |---|---|
-| `load_manifest(path) -> BerthManifest` | Reads and validates a `berth.yml` |
-| `BerthManifest`, `ExportSpec` | Pydantic models for the manifest and one export |
+| `load_manifest(path) -> TeraaManifest` | Reads and validates a `berth.yml` |
+| `TeraaManifest`, `ExportSpec` | Pydantic models for the manifest and one export |
 | `parse_capability(s)` | Splits `namespace:action:scope`; raises `ValueError` if malformed |
 | `matches_capability(granted, requested) -> bool` | Namespace and action match exactly; scope matches with `*` globs |
 
-`BerthManifest` validates `name`, `version`, `description`, `capabilities`, `exports`, `on_install` and `on_agent_ready`. Other fields (`secrets`, `expose`, `governs`, `governance`, `resources`) are accepted but not checked; use `@earthos-man/manifest-schema` for full validation.
+`TeraaManifest` validates `name`, `version`, `description`, `capabilities`, `exports`, `on_install` and `on_agent_ready`. Other fields (`secrets`, `expose`, `governs`, `governance`, `resources`) are accepted but not checked; use `@teraa/manifest-schema` for full validation.
 
 ### Environment variables
 

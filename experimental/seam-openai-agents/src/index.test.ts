@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { toOpenAIAgentTools, type BerthTool } from "./index.js";
+import { toOpenAIAgentTools, type TeraaTool } from "./index.js";
 
 /**
  * Every assertion here runs against the real `@openai/agents` package (a
@@ -9,12 +9,12 @@ import { toOpenAIAgentTools, type BerthTool } from "./index.js";
  * not the adapter, and the shape is exactly what drifts.
  */
 
-function fakeBerthTool(overrides: Partial<BerthTool> = {}): BerthTool & { calls: unknown[]; signals: (AbortSignal | undefined)[] } {
+function fakeTeraaTool(overrides: Partial<TeraaTool> = {}): TeraaTool & { calls: unknown[]; signals: (AbortSignal | undefined)[] } {
   const calls: unknown[] = [];
   const signals: (AbortSignal | undefined)[] = [];
   return {
     name: "read_file",
-    description: 'Berth resident app export "read_file" (from filesystem\'s berth.yml)',
+    description: 'Teraa resident app export "read_file" (from filesystem\'s berth.yml)',
     inputSchema: {
       type: "object",
       properties: { path: { type: "string" } },
@@ -28,12 +28,12 @@ function fakeBerthTool(overrides: Partial<BerthTool> = {}): BerthTool & { calls:
     calls,
     signals,
     ...overrides,
-  } as BerthTool & { calls: unknown[]; signals: (AbortSignal | undefined)[] };
+  } as TeraaTool & { calls: unknown[]; signals: (AbortSignal | undefined)[] };
 }
 
 describe("toOpenAIAgentTools", () => {
-  it("produces one function tool per Berth tool, carrying the manifest's own name and schema", async () => {
-    const berthTool = fakeBerthTool();
+  it("produces one function tool per Teraa tool, carrying the manifest's own name and schema", async () => {
+    const berthTool = fakeTeraaTool();
     const [converted] = (await toOpenAIAgentTools([berthTool])) as [{ name: string; description: string; parameters: unknown; type: string }];
 
     assert.equal(converted.type, "function");
@@ -44,8 +44,8 @@ describe("toOpenAIAgentTools", () => {
     assert.deepEqual(converted.parameters, berthTool.inputSchema);
   });
 
-  it("does not claim strict mode, because Berth's IOSpec schemas cannot satisfy it", async () => {
-    const [converted] = (await toOpenAIAgentTools([fakeBerthTool()])) as [{ strict: boolean }];
+  it("does not claim strict mode, because Teraa's IOSpec schemas cannot satisfy it", async () => {
+    const [converted] = (await toOpenAIAgentTools([fakeTeraaTool()])) as [{ strict: boolean }];
     // Claiming strict with a schema that has no `additionalProperties: false`
     // would either be rejected by the SDK or quietly send a schema the provider
     // won't honour. The real validation is the resident app's Zod schema at the
@@ -53,8 +53,8 @@ describe("toOpenAIAgentTools", () => {
     assert.equal(converted.strict, false);
   });
 
-  it("invokes the Berth tool with the model's input and forwards the run's abort signal", async () => {
-    const berthTool = fakeBerthTool();
+  it("invokes the Teraa tool with the model's input and forwards the run's abort signal", async () => {
+    const berthTool = fakeTeraaTool();
     const [converted] = (await toOpenAIAgentTools([berthTool])) as [{ invoke: (ctx: unknown, input: string) => Promise<unknown> }];
 
     const controller = new AbortController();
@@ -67,7 +67,7 @@ describe("toOpenAIAgentTools", () => {
   });
 
   it("defaults to no approval gate, and plumbs one through when asked", async () => {
-    const tools = [fakeBerthTool({ name: "read_file" }), fakeBerthTool({ name: "write_file" })];
+    const tools = [fakeTeraaTool({ name: "read_file" }), fakeTeraaTool({ name: "write_file" })];
     // The SDK normalizes `needsApproval` into a function on the FunctionTool
     // rather than keeping the boolean, so the assertion is on what it decides,
     // not on the field's literal value. Checked against the real package —

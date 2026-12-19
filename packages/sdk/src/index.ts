@@ -1,4 +1,4 @@
-export { defineApp, type BerthApp, type AppContext, type ExportDefinition } from "./app.js";
+export { defineApp, type TeraaApp, type AppContext, type ExportDefinition } from "./app.js";
 export { type ContextBusClient } from "./context-bus/client.js";
 export { createLocalContextBus } from "./context-bus/local.js";
 export { type SemanticFsClient, type SemanticFsQueryResult } from "./semantic-fs/client.js";

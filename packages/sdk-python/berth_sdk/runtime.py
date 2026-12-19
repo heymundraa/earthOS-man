@@ -1,4 +1,4 @@
-"""Mirrors @earthos-man/sdk's runtime.ts boot sequence: load manifest -> import the
+"""Mirrors @teraa/sdk's runtime.ts boot sequence: load manifest -> import the
 app module -> assert exports match manifest -> run hooks -> serve RPC. The
 orchestration itself is idiomatic Python (importlib, not a port of Node's
 dynamic import()) — only the wire protocols (manifest shape, RPC framing)
@@ -12,7 +12,7 @@ import os
 import sys
 from pathlib import Path
 
-from .app import AppContext, BerthApp
+from .app import AppContext, TeraaApp
 from .context_bus import create_unix_socket_context_bus
 from .local_context_bus import LocalContextBus
 from .manifest import load_manifest
@@ -21,7 +21,7 @@ from .rpc import serve_stdio_forever, start_rpc_server
 
 def _create_context_bus():
     """Real context-bus daemon if reachable (entrypoint.sh starts it before
-    this runtime — same file/env contract @earthos-man/sdk's runtime.ts uses);
+    this runtime — same file/env contract @teraa/sdk's runtime.ts uses);
     falls back to a local no-op otherwise, so an app never hard-fails just
     because it's running outside a sandbox with the daemon (e.g. a bare
     `python3 -m berth_sdk.runtime` during a quick script)."""
@@ -36,7 +36,7 @@ def _create_context_bus():
         return LocalContextBus()
 
 
-def _assert_exports_match_manifest(app: BerthApp, declared_exports: list[str]) -> None:
+def _assert_exports_match_manifest(app: TeraaApp, declared_exports: list[str]) -> None:
     code_exports = set(app.exports.keys())
     manifest_exports = set(declared_exports)
 
@@ -60,7 +60,7 @@ def default_paths() -> tuple[str, str]:
     return manifest_path, app_entry
 
 
-def load_app(app_entry: str) -> BerthApp:
+def load_app(app_entry: str) -> TeraaApp:
     """Imports the app module and returns its module-level `app`."""
     spec = importlib.util.spec_from_file_location("berth_app_entry", app_entry)
     if spec is None or spec.loader is None:
@@ -69,7 +69,7 @@ def load_app(app_entry: str) -> BerthApp:
     spec.loader.exec_module(module)
 
     app = getattr(module, "app", None)
-    if not isinstance(app, BerthApp):
+    if not isinstance(app, TeraaApp):
         raise RuntimeError(f"{app_entry} must define a module-level `app = define_app(...)`")
     return app
 

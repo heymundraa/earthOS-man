@@ -1,5 +1,5 @@
 """The governance gate at the Python SDK's own dispatch — the same cases as
-@earthos-man/sdk's governance-gate.test.ts, run against a real Unix socket
+@teraa/sdk's governance-gate.test.ts, run against a real Unix socket
 speaking the real line-JSON framing (a stub governor, not a stubbed
 transport)."""
 

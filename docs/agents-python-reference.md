@@ -1,12 +1,12 @@
 # Python agent reference
 
-`berthos-agents` (imported as `berth_agents`) is the Python version of [`@earthos-man/agents`](./agents-reference.md): an `Agent` tool-use loop, six `Crew` composition shapes, and a `Computer.connect()` that gives an agent a running Berth sandbox's tools. Field names match the TypeScript package, in snake_case. Where TypeScript uses zod, Python uses pydantic.
+`berthos-agents` (imported as `berth_agents`) is the Python version of [`@teraa/agents`](./agents-reference.md): an `Agent` tool-use loop, six `Crew` composition shapes, and a `Computer.connect()` that gives an agent a running Teraa sandbox's tools. Field names match the TypeScript package, in snake_case. Where TypeScript uses zod, Python uses pydantic.
 
 This is part of the experimental agent framework in [`experimental/`](../experimental/README.md): frozen, bug and security fixes only. It isn't published to PyPI; releases ship the sandbox only. Use it from a clone of this repo.
 
 ## Context
 
-A Python program imports `berth_agents` and attaches to a Berth sandbox that `berth os up --http-rpc` already started; it can't boot one itself. The agent's tools are that sandbox's resident-app exports, and the model behind it is whichever LLM provider you plug in. For the sandbox itself, see the [Berth OS reference](./berth-os-reference.md); for the TypeScript framework this mirrors, see the [agents reference](./agents-reference.md).
+A Python program imports `berth_agents` and attaches to a Teraa sandbox that `berth os up --http-rpc` already started; it can't boot one itself. The agent's tools are that sandbox's resident-app exports, and the model behind it is whichever LLM provider you plug in. For the sandbox itself, see the [Teraa OS reference](./berth-os-reference.md); for the TypeScript framework this mirrors, see the [agents reference](./agents-reference.md).
 
 ## Containers
 
@@ -172,7 +172,7 @@ async def main():
 asyncio.run(main())
 ```
 
-`berth os down my-agent` stops the sandbox. [Berth OS reference](./berth-os-reference.md) covers `berth os up` in full.
+`berth os down my-agent` stops the sandbox. [Teraa OS reference](./berth-os-reference.md) covers `berth os up` in full.
 
 ### External MCP servers: `create_mcp_client_tools()`
 ```python

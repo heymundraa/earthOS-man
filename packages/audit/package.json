@@ -1,5 +1,5 @@
 {
-  "name": "@earthos-man/audit",
+  "name": "@teraa/audit",
   "version": "0.3.1",
   "description": "Structured audit records with a verifiable actor, a hash-chained file sink, and payload redaction",
   "type": "module",
@@ -18,14 +18,14 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Spyder15/earthOS-man.git",
+    "url": "https://github.com/Spyder15/teraa.git",
     "directory": "packages/audit"
   },
-  "homepage": "https://github.com/Spyder15/earthOS-man#readme",
+  "homepage": "https://github.com/Spyder15/teraa#readme",
   "bugs": {
-    "url": "https://github.com/Spyder15/earthOS-man/issues"
+    "url": "https://github.com/Spyder15/teraa/issues"
   },
-  "author": "Berth Contributors",
+  "author": "Teraa Contributors",
   "keywords": [
     "ai-agents",
     "audit",

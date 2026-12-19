@@ -53,7 +53,7 @@ test("an enforcing kernel yields ACTIVE — the branch a macOS host can never re
   assert.equal(report.checks.find((c) => c.id === "fuse")?.status, "ok");
 });
 
-test("Landlock below ABI 4 is NOT ACTIVE: the probe's write is refused, but Berth's policy is only partly applied", async () => {
+test("Landlock below ABI 4 is NOT ACTIVE: the probe's write is refused, but Teraa's policy is only partly applied", async () => {
   // Linux 5.13-6.6: an empty ruleset denies a write, so a write-only probe used
   // to say ACTIVE, while agent-init's ruleset (which always handles network
   // rights, ABI 4) came back PartiallyEnforced and production images refused
@@ -248,7 +248,7 @@ test("a fresh install with no local image pulls a python image and still gets a 
   });
   assert.equal(probedIn, PROBE_FALLBACK_IMAGE);
   assert.equal(report.enforcementActive, true);
-  assert.match(report.checks.find((c) => c.id === "landlock")?.detail ?? "", /pulled because no local Berth image/);
+  assert.match(report.checks.find((c) => c.id === "landlock")?.detail ?? "", /pulled because no local Teraa image/);
 });
 
 test("--no-probe never pulls", async () => {
@@ -341,9 +341,9 @@ test("the partial banner says writes are refused and connections are not", () =>
 
 test("the boot path carries the ABI through the cache", async () => {
   const { home, docker } = cacheHarness("unsupported", "enforcing");
-  const fresh = await withBerthHome(home, () => enforcementStatusForBoot(docker, "img", undefined, { fresh: true }));
+  const fresh = await withTeraaHome(home, () => enforcementStatusForBoot(docker, "img", undefined, { fresh: true }));
   assert.equal(fresh.abi, 4, "a fresh probe reports its ABI");
-  const cached = await withBerthHome(home, () => enforcementStatusForBoot(docker, "img"));
+  const cached = await withTeraaHome(home, () => enforcementStatusForBoot(docker, "img"));
   assert.equal(cached.abi, 4, "and the cache hit written by it keeps the ABI");
 });
 
@@ -465,7 +465,7 @@ function cacheHarness(cached: string, probeStatus: LandlockProbeResult["status"]
 }
 
 /** Runs `fn` with BERTH_HOME pointed at `home`, restoring whatever was there. */
-async function withBerthHome<T>(home: string, fn: () => Promise<T>): Promise<T> {
+async function withTeraaHome<T>(home: string, fn: () => Promise<T>): Promise<T> {
   const prev = process.env.BERTH_HOME;
   process.env.BERTH_HOME = home;
   try {
@@ -478,7 +478,7 @@ async function withBerthHome<T>(home: string, fn: () => Promise<T>): Promise<T> 
 
 test("the boot banner path trusts the cache — that is what it is for", async () => {
   const { home, docker, probes } = cacheHarness("enforcing", "unsupported");
-  const result = await withBerthHome(home, () => enforcementStatusForBoot(docker, "img"));
+  const result = await withTeraaHome(home, () => enforcementStatusForBoot(docker, "img"));
   assert.equal(result.status, "enforcing", "a cache hit should short-circuit the probe here");
   assert.equal(probes(), 0, "no container should be started on a cache hit");
 });
@@ -486,14 +486,14 @@ test("the boot banner path trusts the cache — that is what it is for", async (
 test("fresh: true ignores a poisoned cache and measures the kernel instead", async () => {
   // The forgery: the cache claims "enforcing", the kernel says otherwise.
   const { home, docker, probes } = cacheHarness("enforcing", "unsupported");
-  const result = await withBerthHome(home, () => enforcementStatusForBoot(docker, "img", undefined, { fresh: true }));
+  const result = await withTeraaHome(home, () => enforcementStatusForBoot(docker, "img", undefined, { fresh: true }));
   assert.equal(result.status, "unsupported", "attestation must report what the kernel does, not what the cache claims");
   assert.equal(probes(), 1, "a fresh probe must actually run");
 });
 
 test("fresh: true does not invent enforcement either — an enforcing kernel still reads enforcing", async () => {
   const { home, docker } = cacheHarness("unsupported", "enforcing");
-  const result = await withBerthHome(home, () => enforcementStatusForBoot(docker, "img", undefined, { fresh: true }));
+  const result = await withTeraaHome(home, () => enforcementStatusForBoot(docker, "img", undefined, { fresh: true }));
   assert.equal(result.status, "enforcing");
 });
 

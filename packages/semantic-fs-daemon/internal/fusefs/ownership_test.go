@@ -102,7 +102,7 @@ func TestApplyDoesNotWidenBeyondTheOwnerBits(t *testing.T) {
 }
 
 // Zero means "leave ownership alone", which is what a standalone run outside
-// a Berth image gets. It must be a true no-op, not a chmod to something.
+// a Teraa image gets. It must be a true no-op, not a chmod to something.
 func TestApplyIsANoOpWithoutASharedGid(t *testing.T) {
 	dir := t.TempDir()
 	file := filepath.Join(dir, "untouched")

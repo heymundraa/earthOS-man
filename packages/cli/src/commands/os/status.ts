@@ -1,10 +1,10 @@
 import { Args, Command } from "@oclif/core";
 import Docker from "dockerode";
-import { readOsState, listOsNames } from "@earthos-man/docker-orchestrator";
+import { readOsState, listOsNames } from "@teraa/docker-orchestrator";
 import { isContainerRunning } from "../../util/os-docker.js";
 
 export default class OsStatus extends Command {
-  static override description = "List Berth OS instances started with `berth os up` and whether they're still running";
+  static override description = "List Teraa OS instances started with `berth os up` and whether they're still running";
 
   static override args = {
     name: Args.string({ description: "show just this one (omit to list every recorded instance)" }),

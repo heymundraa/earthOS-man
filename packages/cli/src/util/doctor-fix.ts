@@ -80,7 +80,7 @@ export function planMacEnforcementFix(facts: MacFixFacts): MacFixPlan {
         "vz",
         "--mount-type",
         "virtiofs",
-        // $HOME writable: Colima mounts it read-only by default and Berth
+        // $HOME writable: Colima mounts it read-only by default and Teraa
         // bind-mounts checkouts read-write — EROFS there reads like a
         // capability denial and is not one.
         "--mount",
@@ -95,7 +95,7 @@ export function planMacEnforcementFix(facts: MacFixFacts): MacFixPlan {
     steps,
     dockerHost,
     exportLine: `export DOCKER_HOST="${dockerHost}"`,
-    // The Docker context Colima registers for this profile. Berth follows
+    // The Docker context Colima registers for this profile. Teraa follows
     // the current context now, so selecting it once covers every shell.
     contextName: profile === "default" ? "colima" : `colima-${profile}`,
   };

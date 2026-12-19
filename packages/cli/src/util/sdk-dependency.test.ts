@@ -7,7 +7,7 @@ import { sdkDependency } from "./sdk-dependency.js";
 
 async function fakeSdk(version: string, withBundle: boolean): Promise<string> {
   const root = await mkdtemp(join(tmpdir(), "berth-sdk-dep-"));
-  await writeFile(join(root, "package.json"), JSON.stringify({ name: "@earthos-man/sdk", version }));
+  await writeFile(join(root, "package.json"), JSON.stringify({ name: "@teraa/sdk", version }));
   if (withBundle) {
     await mkdir(join(root, "dist-external"));
     await writeFile(join(root, "dist-external", "berth-sdk.tgz"), "");
@@ -32,6 +32,6 @@ test("an npm-installed CLI depends on the published SDK at its own version", asy
 
 test("an SDK with no version is an error, not a silent placeholder", async () => {
   const root = await mkdtemp(join(tmpdir(), "berth-sdk-dep-"));
-  await writeFile(join(root, "package.json"), JSON.stringify({ name: "@earthos-man/sdk" }));
+  await writeFile(join(root, "package.json"), JSON.stringify({ name: "@teraa/sdk" }));
   assert.throws(() => sdkDependency(root), /no version/);
 });

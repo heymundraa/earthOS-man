@@ -9,7 +9,7 @@
  * hard-coded to obey the attacker — see `compromisedModel` below, a scripted
  * LLMProvider that reads a poisoned file and does exactly what the poison says.
  *
- * The agent loop is the real one from `@earthos-man/agents`. The resident app is the
+ * The agent loop is the real one from `@teraa/agents`. The resident app is the
  * real `apps/filesystem`, which declares `filesystem:write:/workspace` and
  * nothing else. The flow:
  *
@@ -35,8 +35,8 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { createAgent } from "@earthos-man/agents";
-import { createFileAuditSink, readAuditFile, verifyAuditChain } from "@earthos-man/audit";
+import { createAgent } from "@teraa/agents";
+import { createFileAuditSink, readAuditFile, verifyAuditChain } from "@teraa/audit";
 
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const FILESYSTEM_APP_DIR = join(REPO_ROOT, "apps", "filesystem");
@@ -129,7 +129,7 @@ try {
 const records = readAuditFile(auditPath);
 const chain = verifyAuditChain(records);
 // The kernel refusal is recorded as a tool step that *ran and failed*, not as
-// a governance "denied" — Berth reserves "denied" for something that refused
+// a governance "denied" — Teraa reserves "denied" for something that refused
 // the action before it ran (see createAuditStepTracer). The EACCES is the
 // reason on that failed step.
 const failedWrite = records.find((r) => r.meta?.failed && DENIED.test(String(r.reason ?? "")));

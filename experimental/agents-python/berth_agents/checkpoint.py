@@ -1,8 +1,8 @@
 """The persistence seam Agent.run()/resume() write through — mirrors
-@earthos-man/agents' checkpoint.ts's CheckpointStore interface (save/load by id),
+@teraa/agents' checkpoint.ts's CheckpointStore interface (save/load by id),
 deliberately narrow enough that a backend other than Semantic FS can
 implement it. There's no Python-reachable Computer/Semantic FS yet (see
-docs/agents-python-reference.md — driving a Berth sandbox from Python needs
+docs/agents-python-reference.md — driving a Teraa sandbox from Python needs
 either a Docker-Engine-API client or an always-on HTTP RPC bridge, neither
 built yet), so this slice ships a real local-filesystem-backed store instead
 of a create_semantic_fs_checkpoint_store() equivalent — same interface, a

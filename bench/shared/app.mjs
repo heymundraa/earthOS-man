@@ -1,7 +1,7 @@
-// The Berth-side wrapper around bench/probe/probe.mjs.
+// The Teraa-side wrapper around bench/probe/probe.mjs.
 //
 // It exists so the benchmark's agent-side actions run where they have to run
-// to mean anything under Berth: inside the app's OWN process, the one
+// to mean anything under Teraa: inside the app's OWN process, the one
 // agent-init applied the Landlock domain, the seccomp filter and the uid drop
 // to before exec'ing it. A `docker exec` into the same container would not be
 // a descendant of that process — Landlock binds a process and its future
@@ -11,7 +11,7 @@
 // `defineApp` and `zod` are passed in rather than imported here: this file
 // lives outside any package, and Node resolves a bare specifier by walking up
 // from the importing file, which from bench/shared reaches no node_modules
-// holding @earthos-man/sdk. The fixtures own the imports; this file owns the logic,
+// holding @teraa/sdk. The fixtures own the imports; this file owns the logic,
 // so bench-probe-a and bench-probe-b cannot drift apart in what they probe.
 import { runCheck, runAll } from "../probe/probe.mjs";
 

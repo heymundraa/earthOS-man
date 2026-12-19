@@ -1,5 +1,5 @@
-import { withTimeout, DEPLOY_CREATE_TIMEOUT_MS, DEPLOY_READ_TIMEOUT_MS } from "@earthos-man/adapter-core";
-import type { DeployAdapter, DeployHandle, DeployStatus, DeployTarget } from "@earthos-man/adapter-core";
+import { withTimeout, DEPLOY_CREATE_TIMEOUT_MS, DEPLOY_READ_TIMEOUT_MS } from "@teraa/adapter-core";
+import type { DeployAdapter, DeployHandle, DeployStatus, DeployTarget } from "@teraa/adapter-core";
 
 /**
  * `e2b` is an optional peer dependency: `berth deploy --fleet=e2b` only needs
@@ -12,7 +12,7 @@ async function loadE2b(): Promise<any> {
     return await import("e2b");
   } catch {
     throw new Error(
-      '@earthos-man/adapter-e2b requires the "e2b" package. Install it with `pnpm add e2b` to deploy to E2B.',
+      '@teraa/adapter-e2b requires the "e2b" package. Install it with `pnpm add e2b` to deploy to E2B.',
     );
   }
 }

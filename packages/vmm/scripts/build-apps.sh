@@ -2,8 +2,8 @@
 # App directories for the microVM: one read-only virtio-fs share per app,
 # mounted by berth-init at /app (one app) or /app/<tag> (several). Each is
 #   $ART/apps/<app>/berth.yml               the app's manifest (copied)
-#   $ART/apps/<app>/dist/index.mjs          the app, @earthos-man/sdk and zod inlined
-#   $ART/apps/<app>/runtime.mjs             @earthos-man/sdk's resident-app runtime
+#   $ART/apps/<app>/dist/index.mjs          the app, @teraa/sdk and zod inlined
+#   $ART/apps/<app>/runtime.mjs             @teraa/sdk's resident-app runtime
 #   $ART/apps/<app>/proto/context_bus.proto what the runtime's bus client loads
 # The image carries no app code; berth-vmm run --app <dir> shares one of these.
 #

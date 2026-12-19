@@ -20,7 +20,7 @@
 import { mkdtemp, mkdir, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { loadManifest } from "@earthos-man/manifest-schema";
+import { loadManifest } from "@teraa/manifest-schema";
 import Docker from "dockerode";
 import { buildImage, checkoutTag, startContainer, stopContainer, sidecarName } from "../dist/index.js";
 

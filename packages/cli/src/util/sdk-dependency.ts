@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-/** Where a scaffolded project's `@earthos-man/sdk` dependency should point. */
+/** Where a scaffolded project's `@teraa/sdk` dependency should point. */
 export interface SdkDependency {
   /** The value to write into the project's package.json. */
   spec: string;
@@ -10,7 +10,7 @@ export interface SdkDependency {
 }
 
 /**
- * Picks the `@earthos-man/sdk` dependency for a project `berth init` scaffolds,
+ * Picks the `@teraa/sdk` dependency for a project `berth init` scaffolds,
  * given the root of the SDK package the CLI itself resolved.
  *
  * Inside this repo the SDK build leaves a self-contained bundle at
@@ -26,6 +26,6 @@ export function sdkDependency(sdkPkgRoot: string): SdkDependency {
   if (existsSync(tarballPath)) return { spec: "file:./vendor/berth-sdk.tgz", tarballPath };
 
   const { version } = JSON.parse(readFileSync(join(sdkPkgRoot, "package.json"), "utf-8")) as { version?: string };
-  if (!version) throw new Error(`@earthos-man/sdk at ${sdkPkgRoot} has no version in its package.json`);
+  if (!version) throw new Error(`@teraa/sdk at ${sdkPkgRoot} has no version in its package.json`);
   return { spec: `^${version}` };
 }

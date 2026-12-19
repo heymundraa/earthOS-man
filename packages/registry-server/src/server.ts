@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { resolveServerTlsFromEnv, schemeFor } from "@earthos-man/tls";
+import { resolveServerTlsFromEnv, schemeFor } from "@teraa/tls";
 import { createRegistryServer } from "./index.js";
 
 const port = Number(process.env.BERTH_REGISTRY_PORT ?? 4873);

@@ -8,7 +8,7 @@ A standalone, versioned spec for the record a runtime emits to say what one run 
 
 The companion spec is [spec/capability-manifest](../capability-manifest): a manifest says what an app intends to touch, a record says what a boot did about it. They are versioned separately and share one thing, the enforcement-tier vocabulary (SPEC.md §5.4).
 
-Only the reference adapter imports Berth. Where the spec and the implementation disagree, the spec is right and the implementation has a bug (SPEC.md Appendix B). For how Berth produces and checks these records, see the [attestation reference](../../docs/attestation-reference.md).
+Only the reference adapter imports Teraa. Where the spec and the implementation disagree, the spec is right and the implementation has a bug (SPEC.md Appendix B). For how Teraa produces and checks these records, see the [attestation reference](../../docs/attestation-reference.md).
 
 ## The two rules that matter
 
@@ -22,12 +22,12 @@ Anyone can publish JSON that says `"enforcement": "active"`. Two rules make that
 Against the reference implementations, from the repo root:
 
 ```sh
-pnpm --filter @earthos-man/audit build
-pnpm --filter @earthos-man/spec-attestation-record conformance          # standalone verifier
-pnpm --filter @earthos-man/spec-attestation-record conformance:library  # @earthos-man/audit
+pnpm --filter @teraa/audit build
+pnpm --filter @teraa/spec-attestation-record conformance          # standalone verifier
+pnpm --filter @teraa/spec-attestation-record conformance:library  # @teraa/audit
 ```
 
-There are two reference implementations: the standalone script `scripts/verify-attestation.mjs`, which depends only on `node:crypto`, and `verifyAttestation()` in `@earthos-man/audit`. Running the same cases through both keeps them in step.
+There are two reference implementations: the standalone script `scripts/verify-attestation.mjs`, which depends only on `node:crypto`, and `verifyAttestation()` in `@teraa/audit`. Running the same cases through both keeps them in step.
 
 Against your own implementation, write an adapter in any language that speaks the JSON-Lines protocol in SPEC.md §8.2 (four operations: `describe`, `verify`, `derive`, `digest`), then:
 
@@ -47,7 +47,7 @@ A skipped case is reported and never counted as a pass. Levels and what you may 
 ## The suite's own check
 
 ```sh
-pnpm --filter @earthos-man/spec-attestation-record selftest
+pnpm --filter @teraa/spec-attestation-record selftest
 ```
 
 Runs the suite three times and requires all three results: both reference verifiers pass, and [`conformance/adapters/broken.mjs`](./conformance/adapters/broken.mjs), a plausible verifier with seven real defects (starting with reading the verdict instead of deriving it), **fails**. A suite that nothing can fail proves nothing.

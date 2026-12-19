@@ -1,6 +1,6 @@
 import { Command, Args, Flags } from "@oclif/core";
 import Docker from "dockerode";
-import { invokeAppExport } from "@earthos-man/docker-orchestrator";
+import { invokeAppExport } from "@teraa/docker-orchestrator";
 import { resolveSandbox } from "../vm/config.js";
 import { devSandboxName } from "../vm/paths.js";
 import { VmSandbox } from "../vm/sandbox.js";

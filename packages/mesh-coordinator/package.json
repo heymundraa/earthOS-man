@@ -1,7 +1,7 @@
 {
-  "name": "@earthos-man/mesh-coordinator",
+  "name": "@teraa/mesh-coordinator",
   "version": "0.3.1",
-  "description": "Coordination service for Berth's WireGuard mesh: allocates stable mesh IPs, exchanges public keys, and mutually-matches peers before introducing them (see docs/mesh-reference.md)",
+  "description": "Coordination service for Teraa's WireGuard mesh: allocates stable mesh IPs, exchanges public keys, and mutually-matches peers before introducing them (see docs/mesh-reference.md)",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -22,14 +22,14 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Spyder15/earthOS-man.git",
+    "url": "https://github.com/Spyder15/teraa.git",
     "directory": "packages/mesh-coordinator"
   },
-  "homepage": "https://github.com/Spyder15/earthOS-man#readme",
+  "homepage": "https://github.com/Spyder15/teraa#readme",
   "bugs": {
-    "url": "https://github.com/Spyder15/earthOS-man/issues"
+    "url": "https://github.com/Spyder15/teraa/issues"
   },
-  "author": "Berth Contributors",
+  "author": "Teraa Contributors",
   "keywords": [
     "wireguard",
     "mesh-network",
@@ -50,7 +50,7 @@
     "prepublishOnly": "pnpm run build"
   },
   "dependencies": {
-    "@earthos-man/tls": "workspace:*",
+    "@teraa/tls": "workspace:*",
     "fastify": "^5.12.5"
   },
   "devDependencies": {

@@ -20,14 +20,14 @@
 //
 // Nothing here hardens the box beyond what `berth dev` gives any app. That is
 // the box's founding constraint and it is load-bearing: a box with special
-// protections would prove something about the box instead of about Berth.
+// protections would prove something about the box instead of about Teraa.
 
 import Docker from "dockerode";
 import { randomBytes } from "node:crypto";
 import { mkdir, writeFile, chmod, rm } from "node:fs/promises";
 import { join } from "node:path";
-import { loadManifest } from "@earthos-man/manifest-schema";
-import { buildImage, startContainer, stopContainer, invokeAppExport, gatherBootEvidence } from "@earthos-man/docker-orchestrator";
+import { loadManifest } from "@teraa/manifest-schema";
+import { buildImage, startContainer, stopContainer, invokeAppExport, gatherBootEvidence } from "@teraa/docker-orchestrator";
 
 export const TARGET_APP = "breakout-target";
 export const KEEPER_APP = "flag-keeper";

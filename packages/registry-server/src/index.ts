@@ -1,7 +1,7 @@
 import Fastify, { type FastifyInstance } from "fastify";
 import multipart from "@fastify/multipart";
 import { join } from "node:path";
-import type { ServerTlsOptions } from "@earthos-man/tls";
+import type { ServerTlsOptions } from "@teraa/tls";
 import { RegistryDb } from "./db.js";
 import { BlobStore } from "./storage.js";
 import { registerRegistryRoutes } from "./routes.js";
@@ -15,7 +15,7 @@ export interface CreateRegistryServerOptions {
   now?: () => string;
   /**
    * Serve HTTPS instead of plain HTTP. Built by `resolveServerTls()` from
-   * cert/key paths — see @earthos-man/tls and docs/tls-reference.md. Undefined
+   * cert/key paths — see @teraa/tls and docs/tls-reference.md. Undefined
    * means plain HTTP, which is the default and what every existing
    * deployment keeps getting.
    */

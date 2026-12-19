@@ -1,8 +1,8 @@
 /**
- * Berth tools, usable from the agent frameworks people already run.
+ * Teraa tools, usable from the agent frameworks people already run.
  *
- * The premise of this module is that `@earthos-man/agents` should not be the price
- * of admission for the thing Berth is actually differentiated on. A team on
+ * The premise of this module is that `@teraa/agents` should not be the price
+ * of admission for the thing Teraa is actually differentiated on. A team on
  * the Vercel AI SDK, on LangGraph, or on the Claude Agent SDK has a working
  * loop already, and no appetite for swapping it. What they don't have is a
  * filesystem tool whose write scope is enforced by the kernel, a shell whose
@@ -33,15 +33,15 @@
 
 import type { Tool } from "./types.js";
 
-/** JSON Schema shape a Tool carries, narrowed just enough to read its properties. Berth's own schemas come from `berth.yml`'s flat IOSpec, so this is always an object schema. */
+/** JSON Schema shape a Tool carries, narrowed just enough to read its properties. Teraa's own schemas come from `berth.yml`'s flat IOSpec, so this is always an object schema. */
 type JsonSchemaObject = { type?: string; properties?: Record<string, unknown>; required?: string[] };
 
 /**
- * A Berth Tool as a Vercel AI SDK tool, keyed by tool name — the shape
+ * A Teraa Tool as a Vercel AI SDK tool, keyed by tool name — the shape
  * `generateText`/`streamText`/`useChat` take as their `tools` option.
  *
  * The schema goes through the SDK's `jsonSchema()` wrapper, which is how it
- * accepts a JSON Schema where it otherwise expects a Zod schema — Berth's
+ * accepts a JSON Schema where it otherwise expects a Zod schema — Teraa's
  * schemas are compiled from `berth.yml`'s IOSpec and are JSON Schema by the
  * time they reach here.
  *
@@ -79,11 +79,11 @@ export async function toAiSdkTools(tools: Tool[]): Promise<Record<string, unknow
 }
 
 /**
- * A Berth Tool as a LangChain `DynamicStructuredTool`, usable anywhere
+ * A Teraa Tool as a LangChain `DynamicStructuredTool`, usable anywhere
  * LangChain or LangGraph takes a tool — `createReactAgent({ tools })`,
  * `ToolNode`, `bindTools`.
  *
- * LangChain wants a Zod schema, and Berth's schemas are JSON Schema. Rather
+ * LangChain wants a Zod schema, and Teraa's schemas are JSON Schema. Rather
  * than translate — a lossy exercise, and one this repo already does in the
  * other direction in `tools.ts` — the JSON Schema is passed through
  * LangChain's own support for it, which its tool constructor accepts
@@ -127,7 +127,7 @@ export interface ToolSpec {
   call(input: unknown, signal?: AbortSignal): Promise<unknown>;
 }
 
-/** Berth tools as plain specs, with no framework dependency at all. */
+/** Teraa tools as plain specs, with no framework dependency at all. */
 export function toToolSpecs(tools: Tool[]): ToolSpec[] {
   return tools.map((berthTool) => ({
     name: berthTool.name,
@@ -148,8 +148,8 @@ async function importOptional<T>(specifier: string, usedFor: string): Promise<T>
     return (await import(specifier)) as T;
   } catch (err) {
     throw new Error(
-      `${usedFor} needs the "${specifier}" package, which @earthos-man/agents deliberately does not depend on — ` +
-        `install it alongside @earthos-man/agents to use this adapter. (${err instanceof Error ? err.message : String(err)})`,
+      `${usedFor} needs the "${specifier}" package, which @teraa/agents deliberately does not depend on — ` +
+        `install it alongside @teraa/agents to use this adapter. (${err instanceof Error ? err.message : String(err)})`,
     );
   }
 }

@@ -141,7 +141,7 @@ pub async fn write_config(private_key: &str, own_mesh_ip: &str, listen_port: u16
 fn userspace_env(mode: TunnelMode) -> Vec<(&'static str, &'static str)> {
     match mode {
         TunnelMode::Kernel => vec![],
-        // wg-quick's own documented fallback mechanism (not a Berth
+        // wg-quick's own documented fallback mechanism (not a Teraa
         // invention) — dispatches every kernel-interface operation to this
         // binary instead of netlink. Requires boringtun-cli baked into the
         // image (see docker/base.Dockerfile's boringtun-builder stage).

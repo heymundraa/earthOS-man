@@ -1,11 +1,11 @@
-# @earthos-man/adapter-core
+# @teraa/adapter-core
 
-The `DeployAdapter` interface that every Berth deploy target implements. `@earthos-man/adapter-e2b`, `@earthos-man/adapter-daytona` and `@earthos-man/adapter-k8s` build on it, and the `berth` CLI talks only to this interface, never to a provider SDK.
+The `DeployAdapter` interface that every Teraa deploy target implements. `@teraa/adapter-e2b`, `@teraa/adapter-daytona` and `@teraa/adapter-k8s` build on it, and the `berth` CLI talks only to this interface, never to a provider SDK.
 
-[Berth](https://github.com/Spyder15/earthOS-man) runs an AI agent's tools in a sandbox. Each tool declares what it may touch in a `berth.yml` manifest, and the Linux kernel enforces it.
+[Teraa](https://github.com/Spyder15/teraa) runs an AI agent's tools in a sandbox. Each tool declares what it may touch in a `berth.yml` manifest, and the Linux kernel enforces it.
 
 ```sh
-npm install @earthos-man/adapter-core
+npm install @teraa/adapter-core
 ```
 
 You need this package only to write an adapter for a new provider.
@@ -13,7 +13,7 @@ You need this package only to write an adapter for a new provider.
 ## Usage
 
 ```ts
-import type { DeployAdapter } from "@earthos-man/adapter-core";
+import type { DeployAdapter } from "@teraa/adapter-core";
 
 export function createMyAdapter(): DeployAdapter {
   return {
@@ -36,4 +36,4 @@ export function createMyAdapter(): DeployAdapter {
 
 ## Docs
 
-[Kubernetes adapter reference](https://github.com/Spyder15/earthOS-man/blob/main/docs/k8s-adapter-reference.md) (a worked example of the interface) · [Repo](https://github.com/Spyder15/earthOS-man)
+[Kubernetes adapter reference](https://github.com/Spyder15/teraa/blob/main/docs/k8s-adapter-reference.md) (a worked example of the interface) · [Repo](https://github.com/Spyder15/teraa)

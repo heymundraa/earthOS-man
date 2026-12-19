@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Real, running verification that @earthos-man/sdk-python's RPC framing is
-// byte-compatible with @earthos-man/sdk's rpc.ts: boots a real apps/hello-world-py
+// Real, running verification that @teraa/sdk-python's RPC framing is
+// byte-compatible with @teraa/sdk's rpc.ts: boots a real apps/hello-world-py
 // container (runtime: python), sends a real {id,export,input} line
 // over its actual container stdio (the exact same attach-and-write pattern
 // every other milestone test in this repo uses against Node apps), and
@@ -24,7 +24,7 @@ import { PassThrough } from "node:stream";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { rm } from "node:fs/promises";
-import { loadManifest } from "@earthos-man/manifest-schema";
+import { loadManifest } from "@teraa/manifest-schema";
 import { buildImage, checkoutTag, startContainer, stopContainer } from "../dist/index.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -98,7 +98,7 @@ async function main() {
 
     rpc.close();
     console.log(
-      "\nPASS — @earthos-man/sdk-python's runtime, RPC framing, and manifest loading are byte-compatible with the " +
+      "\nPASS — @teraa/sdk-python's runtime, RPC framing, and manifest loading are byte-compatible with the " +
         "TypeScript SDK's, proven by a real container boot and a real stdio RPC round trip, not a unit test in isolation.",
     );
   } finally {
@@ -128,7 +128,7 @@ async function createRpcClient(container) {
   const stream = await container.attach({ stream: true, stdin: true, stdout: true, stderr: true, hijack: true });
   // Terminates the attach options object docker-modem sends as this POST's
   // body straight into the container's stdin, so it can't concatenate onto the
-  // first real request — see @earthos-man/docker-orchestrator's stdio-rpc.ts for the
+  // first real request — see @teraa/docker-orchestrator's stdio-rpc.ts for the
   // full explanation.
   stream.write("\n");
   const stdout = new PassThrough();

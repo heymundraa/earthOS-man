@@ -3,14 +3,14 @@
  * The kernel says no.
  *
  * No LLM, no API key, no agent loop — just the boundary itself. This boots a
- * Berth OS with one resident app (`apps/filesystem`, which declares
+ * Teraa OS with one resident app (`apps/filesystem`, which declares
  * `filesystem:write:/workspace` and nothing else), then calls the same
  * `write_file` tool an agent would call, twice:
  *
  *   1. inside /workspace  -> succeeds
  *   2. outside /workspace -> EACCES, from the kernel
  *
- * Nothing in this file, in @earthos-man/agents, or in the app's own code checks the
+ * Nothing in this file, in @teraa/agents, or in the app's own code checks the
  * second path. `apps/filesystem/berth.yml`'s capability line was compiled into
  * a Landlock ruleset and applied by `agent-init` before the app's first line
  * ran, so the write dies in `open(2)`. A prompt-injected agent, a hallucinated
@@ -28,7 +28,7 @@
  */
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { Computer } from "@earthos-man/agents";
+import { Computer } from "@teraa/agents";
 
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const FILESYSTEM_APP_DIR = join(REPO_ROOT, "apps", "filesystem");

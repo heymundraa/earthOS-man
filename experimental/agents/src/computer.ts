@@ -10,7 +10,7 @@ import {
   describeContainerFailure,
   formatContainerFailure,
   type StdioRpcClient,
-} from "@earthos-man/docker-orchestrator";
+} from "@teraa/docker-orchestrator";
 import { resolveComputerApps, type ComputerAppSpec } from "./resolve-apps.js";
 import { buildComputerImage } from "./build.js";
 import { computerToolsFor } from "./tools.js";
@@ -27,7 +27,7 @@ export interface BootComputerOptions {
   /** Passed through to applyGovernanceGate() when this Computer has a `governs: true` app loaded — see GovernanceGateOptions. Defaults to "fail-closed": an unreachable governor refuses the call rather than letting it run. */
   governance?: GovernanceGateOptions;
   /**
-   * Also starts @earthos-man/sdk's HTTP RPC bridge inside the container (see
+   * Also starts @teraa/sdk's HTTP RPC bridge inside the container (see
    * container.ts's `httpRpc` option) and exposes it on the returned handle's
    * `httpRpc` field — the one way a process with no Docker API access (a
    * Python client, see experimental/agents-python's `Computer.connect()`) can
@@ -407,7 +407,7 @@ export class Computer implements ComputerHandle {
     const docker = options.docker ?? new Docker();
     const state = await readOsState(options.name);
     if (!state) {
-      throw new Error(`no Berth OS named "${options.name}" — start one first with \`berth os up ${options.name} --apps=<dir1>,<dir2>\``);
+      throw new Error(`no Teraa OS named "${options.name}" — start one first with \`berth os up ${options.name} --apps=<dir1>,<dir2>\``);
     }
 
     const container = docker.getContainer(state.containerName);

@@ -1,4 +1,4 @@
-"""Mirrors @earthos-man/sdk's generate-capability-policy.ts exactly (same policy
+"""Mirrors @teraa/sdk's generate-capability-policy.ts exactly (same policy
 shape, same deny-by-default network and read-path rules, same per-app
 baseline write/read paths, same field order) — agent-init (Rust) reads
 whichever one ran, TypeScript or Python, without caring which wrote it.

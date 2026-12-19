@@ -64,7 +64,7 @@ def _typescript(
     if node is None or not TS_COMPILER.exists():
         if os.environ.get("BERTH_POLICY_PARITY_REQUIRED") == "1":
             pytest.fail(f"parity test required but node or {TS_COMPILER} is missing (run pnpm build)")
-        pytest.skip("node or the built @earthos-man/sdk is not available")
+        pytest.skip("node or the built @teraa/sdk is not available")
     env = {k: v for k, v in os.environ.items() if k != "BERTH_MESH_COORDINATOR_PORT"}
     completed = subprocess.run(
         [node, "--input-type=module", "-e", _NODE_DRIVER, TS_COMPILER.as_uri()],

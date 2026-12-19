@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Bring up a macOS Docker host whose kernel can actually enforce Berth's
+# Bring up a macOS Docker host whose kernel can actually enforce Teraa's
 # capabilities, then say plainly whether it does.
 #
 # This is the executable form of docs/mac-enforcement.md. It is deliberately
@@ -36,7 +36,7 @@ if colima status --profile "$PROFILE" >/dev/null 2>&1; then
   echo "already running — leaving it alone (\`colima delete --profile $PROFILE\` to start over)"
 else
   # --mount "$HOME:w" matters: Colima mounts $HOME read-only by default, and
-  # Berth bind-mounts your checkout read-write. Without it, app writes fail with
+  # Teraa bind-mounts your checkout read-write. Without it, app writes fail with
   # EROFS, which is easy to misread as a capability denial.
   colima start --profile "$PROFILE" \
     --cpu "$CPU" --memory "$MEM" --disk "$DISK" \
@@ -58,13 +58,13 @@ case "$LSM" in
   *) die "this guest kernel does not have landlock in its LSM stack. See docs/mac-enforcement.md." ;;
 esac
 
-# Berth reaches the daemon through dockerode, which reads DOCKER_HOST and does
+# Teraa reaches the daemon through dockerode, which reads DOCKER_HOST and does
 # NOT read Docker CLI contexts — so `colima start`'s context switch is invisible
 # to it. Setting this for the doctor run below is the whole point of the script.
 export DOCKER_HOST="unix://$SOCK"
 
 say "Ensuring there is an image to probe in"
-# The probe needs python3. A Berth app image is preferred (it is what will
+# The probe needs python3. A Teraa app image is preferred (it is what will
 # actually boot), but before a first build there is none, so fall back.
 if ! docker image ls --format '{{.Repository}}:{{.Tag}}' | grep -q '^berth/'; then
   if ! docker image ls --format '{{.Repository}}:{{.Tag}}' | grep -q '^python:'; then
@@ -80,8 +80,8 @@ node "$REPO_ROOT/packages/cli/bin/berth.js" doctor || STATUS=$?
 say "Result"
 if [[ $STATUS -eq 0 ]]; then
   cat <<MSG
-This host can enforce Berth's capabilities. Export this in any shell where you
-run Berth, or Berth will talk to Docker Desktop instead and enforcement will be
+This host can enforce Teraa's capabilities. Export this in any shell where you
+run Teraa, or Teraa will talk to Docker Desktop instead and enforcement will be
 off without the CLI's context switch giving you any hint:
 
   export DOCKER_HOST="unix://$SOCK"

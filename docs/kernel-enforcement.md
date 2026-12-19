@@ -16,7 +16,7 @@ The pieces that enforce a capability are the kernel the sandbox runs on, the egr
 
 ### Kernel enforcement, by platform
 
-Kernel enforcement uses [Landlock](https://docs.kernel.org/userspace-api/landlock.html), a Linux kernel feature. On macOS and Windows your apps run on the kernel of the Linux VM your Docker daemon lives in, so that VM's kernel is what counts. With `--runtime vm`, they run on the kernel Berth pins and boots itself.
+Kernel enforcement uses [Landlock](https://docs.kernel.org/userspace-api/landlock.html), a Linux kernel feature. On macOS and Windows your apps run on the kernel of the Linux VM your Docker daemon lives in, so that VM's kernel is what counts. With `--runtime vm`, they run on the kernel Teraa pins and boots itself.
 
 | Host | Landlock | What works |
 |---|---|---|
@@ -25,7 +25,7 @@ Kernel enforcement uses [Landlock](https://docs.kernel.org/userspace-api/landloc
 | Linux older than 5.13 | No | `berth dev`; `Computer.boot()` needs the relaxed mode below |
 | macOS / Windows, Docker Desktop | No (`landlock_create_ruleset` returns `ENOSYS`) | `berth dev`; `Computer.boot()` needs the relaxed mode below |
 | macOS, Colima | Yes | Everything, enforced by the kernel. Setup: [Enforcement on macOS](./mac-enforcement.md), or `berth doctor --fix` |
-| Apple silicon Mac or Linux with KVM (the default there) | Yes, Berth's own guest kernel (Landlock ABI 6) | Everything the [microVM runtime](./local-vm.md) runs, enforced the same on every host. No Docker. See its [limits](./local-vm.md#limits) |
+| Apple silicon Mac or Linux with KVM (the default there) | Yes, Teraa's own guest kernel (Landlock ABI 6) | Everything the [microVM runtime](./local-vm.md) runs, enforced the same on every host. No Docker. See its [limits](./local-vm.md#limits) |
 
 `berth dev` uses the dev image, which runs apps even when the kernel can't enforce, so you can build resident apps on any host. When it can't enforce, each app's boot log says `NOT RESTRICTED` and an undeclared write succeeds.
 
@@ -80,7 +80,7 @@ To control which calls are allowed after a tool is reachable, see [Governance an
 | `network:connect:<port>` or `network:connect:*` | Kernel (Landlock for TCP, seccomp for everything else), denied by default | Declare no network capability and the app gets no outbound TCP, and no socket other than TCP, Unix or netlink: no UDP, ICMP, raw, SCTP or vsock. Declare a port and outbound TCP is allowed to that port only, and UDP is allowed so DNS works. Scoping is by port, not hostname. `*` turns outbound port scoping off; it doesn't allow listening. |
 | `network:bind:<port>` | Kernel (Landlock), denied by default | Allows `bind(2)`/`listen(2)` on that port. `*` is not accepted; name the port. Separate from `network:connect:` so serving on a port doesn't widen outbound access. |
 | `network:peer:<name>` or `network:peer:*` | `mesh-coordinator` (mutual consent) and a WireGuard mesh | Joins the mesh with any app whose own `network:peer:` names this app back. A one-sided declaration connects nothing. See the [mesh reference](./mesh-reference.md). |
-| `browser:navigate:<pattern>` (e.g. `browser:navigate:*.github.com`) or `network:host:<pattern>` | Egress proxy | Allows outbound connections to matching hostnames only. `network:host:` is the general form for any app; call `configureEgressProxy()` from `@earthos-man/sdk` to route your `fetch()` through the proxy. Also declare `network:connect:8090` (the proxy's default port). See the [egress broker reference](./egress-broker-reference.md). |
+| `browser:navigate:<pattern>` (e.g. `browser:navigate:*.github.com`) or `network:host:<pattern>` | Egress proxy | Allows outbound connections to matching hostnames only. `network:host:` is the general form for any app; call `configureEgressProxy()` from `@teraa/sdk` to route your `fetch()` through the proxy. Also declare `network:connect:8090` (the proxy's default port). See the [egress broker reference](./egress-broker-reference.md). |
 | `github:read:<scope>` / `github:write:<scope>` (e.g. `github:read:repos`, `github:write:issues`) | GitHub API proxy, by method and path | `GET` and `HEAD` are `read`; every other method is `write`. Paths are matched against a route table, and anything it doesn't cover is denied. Also declare `network:connect:8092` (the proxy's default port). See the [GitHub API scoping reference](./github-api-scoping-reference.md). |
 | `app:invoke:<name>` | Kernel (file permissions on a per-caller socket) | Lets this app call another app's exports in the same sandbox. The target sees which app is calling. An app that didn't declare it gets `EACCES`. The check is per app, not per export; use a governance app to allow or refuse single exports. |
 | `terminal:attach:*` | Kernel (Landlock), for pty devices | Grants write access to `/dev/pts` and `/dev/ptmx`, so the app can open a shell, and lets it listen on the ttyd port. It doesn't limit what the shell does; that comes from the app's `filesystem:` and `network:` capabilities. Also makes `berth dev` publish the terminal view on `127.0.0.1`, behind a per-boot password. Opt out with `expose: { terminal: false }`. |

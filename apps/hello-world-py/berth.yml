@@ -1,6 +1,6 @@
 name: hello-world-py
 version: 0.1.0
-description: "Minimal Python resident app — proves @earthos-man/sdk-python's wire-protocol compatibility with the TypeScript runtime"
+description: "Minimal Python resident app — proves @teraa/sdk-python's wire-protocol compatibility with the TypeScript runtime"
 
 runtime: python
 capabilities: []

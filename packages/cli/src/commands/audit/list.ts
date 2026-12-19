@@ -1,6 +1,6 @@
 import { Command, Flags } from "@oclif/core";
 import { homedir } from "node:os";
-import { defaultAuditPath, readAuditFile, type AuditRecord } from "@earthos-man/audit";
+import { defaultAuditPath, readAuditFile, type AuditRecord } from "@teraa/audit";
 
 export default class AuditList extends Command {
   static override description =

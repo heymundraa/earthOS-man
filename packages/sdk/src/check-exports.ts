@@ -3,12 +3,12 @@
 // resident app's built code, cross-checks its exports against berth.yml
 // (the same check runtime.ts does at real boot), then generates a
 // schema-valid stub payload for every declared export and invokes it
-// through the app's own handler. Lives inside @earthos-man/sdk for the same
+// through the app's own handler. Lives inside @teraa/sdk for the same
 // package-resolution reason as run-lifecycle.ts.
 import { pathToFileURL } from "node:url";
 import { join } from "node:path";
-import { loadManifest } from "@earthos-man/manifest-schema";
-import type { BerthApp } from "./app.js";
+import { loadManifest } from "@teraa/manifest-schema";
+import type { TeraaApp } from "./app.js";
 import { checkExport, type ExportResult } from "./export-check.js";
 
 const MANIFEST_PATH = process.env.BERTH_MANIFEST_PATH ?? join(process.cwd(), "berth.yml");
@@ -16,7 +16,7 @@ const APP_ENTRY = process.env.BERTH_APP_ENTRY ?? join(process.cwd(), "dist", "in
 
 async function main(): Promise<void> {
   const manifest = await loadManifest(MANIFEST_PATH);
-  const mod = (await import(pathToFileURL(APP_ENTRY).href)) as { default?: BerthApp };
+  const mod = (await import(pathToFileURL(APP_ENTRY).href)) as { default?: TeraaApp };
   const app = mod.default;
 
   if (!app) {

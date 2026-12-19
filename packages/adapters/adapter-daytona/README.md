@@ -1,13 +1,13 @@
-# @earthos-man/adapter-daytona
+# @teraa/adapter-daytona
 
-Deploy a Berth sandbox to [Daytona](https://www.daytona.io) with `berth deploy --fleet=daytona`.
+Deploy a Teraa sandbox to [Daytona](https://www.daytona.io) with `berth deploy --fleet=daytona`.
 
-[Berth](https://github.com/Spyder15/earthOS-man) runs an AI agent's tools in a sandbox. Each tool declares what it may touch in a `berth.yml` manifest, and the Linux kernel enforces it.
+[Teraa](https://github.com/Spyder15/teraa) runs an AI agent's tools in a sandbox. Each tool declares what it may touch in a `berth.yml` manifest, and the Linux kernel enforces it.
 
-Install it, with the Daytona SDK, next to [`@earthos-man/cli`](https://www.npmjs.com/package/@earthos-man/cli) (add `-g` if the CLI is global):
+Install it, with the Daytona SDK, next to [`@teraa/cli`](https://www.npmjs.com/package/@teraa/cli) (add `-g` if the CLI is global):
 
 ```sh
-npm install @earthos-man/adapter-daytona @daytonaio/sdk
+npm install @teraa/adapter-daytona @daytonaio/sdk
 ```
 
 ## Usage
@@ -24,4 +24,4 @@ The adapter authenticates through the Daytona SDK's own configuration. `--region
 
 ## Docs
 
-[Quickstart: testing and deploying](https://github.com/Spyder15/earthOS-man/blob/main/docs/quickstart.md) · [Repo](https://github.com/Spyder15/earthOS-man)
+[Quickstart: testing and deploying](https://github.com/Spyder15/teraa/blob/main/docs/quickstart.md) · [Repo](https://github.com/Spyder15/teraa)

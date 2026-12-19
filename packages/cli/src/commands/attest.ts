@@ -9,8 +9,8 @@ import {
   verifyAttestation,
   verifyAuditSegments,
   type AuditRecord,
-} from "@earthos-man/audit";
-import { gatherBootEvidence, listOsNames, readOsState, type BootEvidence } from "@earthos-man/docker-orchestrator";
+} from "@teraa/audit";
+import { gatherBootEvidence, listOsNames, readOsState, type BootEvidence } from "@teraa/docker-orchestrator";
 import { recordedBootEvidence } from "../util/run-audit.js";
 import { vmEvidence } from "../vm/mcp.js";
 import { VmSandbox } from "../vm/sandbox.js";
@@ -28,7 +28,7 @@ function segmentsFor(path: string, maxFiles = 50): string[] {
 export default class Attest extends Command {
   static override description =
     "Emit a per-run attestation record: the run's audit-chain evidence, enforcement status as measured for its boot, the enforced capability-policy hashes, boot id, and image digest. " +
-    "Tamper-evident, not tamper-proof — the record says so itself. Verify with scripts/verify-attestation.mjs (no Berth install needed).";
+    "Tamper-evident, not tamper-proof — the record says so itself. Verify with scripts/verify-attestation.mjs (no Teraa install needed).";
 
   static override examples = [
     "<%= config.bin %> attest run-2026-08-23-001",

@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, relative, sep } from "node:path";
-import { loadManifest } from "@earthos-man/manifest-schema";
+import { loadManifest } from "@teraa/manifest-schema";
 
 /**
  * The build-context directory holding each app's resolved `runtime:`, which

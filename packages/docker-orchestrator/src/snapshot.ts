@@ -6,7 +6,7 @@ import { pipeline } from "node:stream/promises";
 import { join, basename } from "node:path";
 import { homedir } from "node:os";
 import { randomUUID } from "node:crypto";
-import type { BerthManifest } from "@earthos-man/manifest-schema";
+import type { TeraaManifest } from "@teraa/manifest-schema";
 import { stripSecretEnv } from "./secrets.js";
 
 const DEFAULT_SNAPSHOTS_DIR = join(homedir(), ".berth", "snapshots");
@@ -66,7 +66,7 @@ export interface CreateSnapshotOptions {
   /** The container to snapshot — must still be running (or at least not yet removed); commit()/getArchive() both need a live container reference. */
   container: Docker.Container;
   appName: string;
-  manifest: BerthManifest;
+  manifest: TeraaManifest;
   env?: Record<string, string>;
   contextDataPath?: string;
   contextIndexDbPath?: string;
@@ -179,7 +179,7 @@ export async function createSnapshot(options: CreateSnapshotOptions): Promise<{ 
 
 export interface RestoredSnapshot {
   metadata: SnapshotMetadata;
-  manifest: BerthManifest;
+  manifest: TeraaManifest;
   env: Record<string, string>;
   /** Host directory holding the extracted context-data archive, ready to bind-mount as StartContainerOptions.extraBinds. */
   contextDataHostDir: string;
@@ -214,7 +214,7 @@ export interface RestoredSnapshot {
 export async function restoreSnapshot(snapshotDir: string, docker: Docker = new Docker()): Promise<RestoredSnapshot> {
   try {
     const metadata = JSON.parse(await readFile(join(snapshotDir, "metadata.json"), "utf-8")) as SnapshotMetadata;
-    const manifest = JSON.parse(await readFile(join(snapshotDir, "manifest.json"), "utf-8")) as BerthManifest;
+    const manifest = JSON.parse(await readFile(join(snapshotDir, "manifest.json"), "utf-8")) as TeraaManifest;
     const env = JSON.parse(await readFile(join(snapshotDir, "env.json"), "utf-8")) as Record<string, string>;
 
     const loadStream = await docker.loadImage(createReadStream(join(snapshotDir, "image.tar")));

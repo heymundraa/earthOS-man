@@ -1,8 +1,8 @@
 # berthos-agents
 
-The Python side of Berth's agent framework: an `Agent` tool-use loop that works with any LLM provider, and `Crew` shapes for composing several agents. It mirrors [`@earthos-man/agents`](https://github.com/Spyder15/earthOS-man/tree/main/experimental/agents) field for field, in snake_case. The import name is `berth_agents`.
+The Python side of Teraa's agent framework: an `Agent` tool-use loop that works with any LLM provider, and `Crew` shapes for composing several agents. It mirrors [`@teraa/agents`](https://github.com/Spyder15/teraa/tree/main/experimental/agents) field for field, in snake_case. The import name is `berth_agents`.
 
-Experimental and frozen: bug and security fixes only. It isn't published to PyPI; releases ship the sandbox only. Install it from a clone of the [Berth repo](https://github.com/Spyder15/earthOS-man):
+Experimental and frozen: bug and security fixes only. It isn't published to PyPI; releases ship the sandbox only. Install it from a clone of the [Teraa repo](https://github.com/Spyder15/teraa):
 
 ```bash
 pip install -e experimental/agents-python
@@ -36,8 +36,8 @@ asyncio.run(main())
 - `Computer.connect()` reaches one app per sandbox: the one the HTTP bridge serves.
 - No `Crew.networked`, no HTTP server, no YAML-declared agents, no A2A, no retrieval or evals. Those are TypeScript-only.
 
-Full reference: [`docs/agents-python-reference.md`](https://github.com/Spyder15/earthOS-man/blob/main/docs/agents-python-reference.md).
+Full reference: [`docs/agents-python-reference.md`](https://github.com/Spyder15/teraa/blob/main/docs/agents-python-reference.md).
 
 ## License
 
-Apache-2.0. See [LICENSE](https://github.com/Spyder15/earthOS-man/blob/main/LICENSE).
+Apache-2.0. See [LICENSE](https://github.com/Spyder15/teraa/blob/main/LICENSE).

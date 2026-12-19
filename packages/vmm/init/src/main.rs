@@ -1,4 +1,4 @@
-//! berth-init: PID 1 of a Berth microVM guest.
+//! berth-init: PID 1 of a Teraa microVM guest.
 //!
 //! It does, in one static binary, what docker/entrypoint.sh plus tini do in
 //! the container, and what the spike's berth-init.sh plus socat did in the VM:
@@ -1487,7 +1487,7 @@ fn start_app(sup: &'static Supervisor, cfg: &Config, a: &AppSpec, policy: &Polic
             let entry = if Path::new(&format!("{}/runtime.mjs", a.dir)).exists() {
                 format!("{}/runtime.mjs", a.dir)
             } else {
-                "node_modules/@earthos-man/sdk/dist/runtime.js".to_string()
+                "node_modules/@teraa/sdk/dist/runtime.js".to_string()
             };
             vec![NODE.into(), entry]
         }

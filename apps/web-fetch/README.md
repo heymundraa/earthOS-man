@@ -10,7 +10,7 @@ berth dev
 berth test
 ```
 
-`berth` is the CLI: `npm install -g @earthos-man/cli`, or `node ../../packages/cli/bin/berth.js` from a clone. As MCP tools: `berth mcp --app web-fetch --app-dir apps/web-fetch`.
+`berth` is the CLI: `npm install -g @teraa/cli`, or `node ../../packages/cli/bin/berth.js` from a clone. As MCP tools: `berth mcp --app web-fetch --app-dir apps/web-fetch`.
 
 ## Choose the hosts
 

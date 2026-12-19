@@ -27,7 +27,7 @@ const DEPENDENCIES: Record<string, string> = {
 };
 
 function installPackedSdk(dir: string): void {
-  const sdk = join(dir, "node_modules", "@earthos-man", "sdk");
+  const sdk = join(dir, "node_modules", "@teraa", "sdk");
   mkdirSync(dirname(sdk), { recursive: true });
   execFileSync("tar", ["-xzf", TARBALL, "-C", dir]);
   renameSync(join(dir, "package"), sdk);
@@ -43,7 +43,7 @@ function writeApp(dir: string): void {
   mkdirSync(join(dir, "dist"));
   writeFileSync(
     join(dir, "dist", "index.js"),
-    'import { defineApp } from "@earthos-man/sdk";\n' +
+    'import { defineApp } from "@teraa/sdk";\n' +
       'export default defineApp((app) => { app.onAgentReady(async (ctx) => { await ctx.semanticFs.query("meaning"); }); });\n',
   );
 }
@@ -82,7 +82,7 @@ test("the packed external SDK embeds a query (sharp hook and model both resolve 
   writeApp(dir);
   const { server, query } = fakeSemanticFs(join(dir, "s.sock"));
   let stderr = "";
-  const child = spawn(process.execPath, [join(dir, "node_modules", "@earthos-man", "sdk", "runtime.js")], {
+  const child = spawn(process.execPath, [join(dir, "node_modules", "@teraa", "sdk", "runtime.js")], {
     cwd: dir,
     env: {
       ...process.env,

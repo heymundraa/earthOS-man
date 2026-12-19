@@ -4,8 +4,8 @@ import { PassThrough } from "node:stream";
 import { loadManifestOrExit } from "../util/manifest.js";
 import { buildProductionImage, testImageTag } from "../util/build.js";
 import { resolveApps, assertAtMostOneBrowserApp, type AppSpec } from "../util/multi-app.js";
-import { startContainer, stopContainer } from "@earthos-man/docker-orchestrator";
-import type { BerthManifest } from "@earthos-man/manifest-schema";
+import { startContainer, stopContainer } from "@teraa/docker-orchestrator";
+import type { TeraaManifest } from "@teraa/manifest-schema";
 import { exportCheckCommand, pythonAppTestCommand } from "../util/test-commands.js";
 
 interface ExportCheckResult {
@@ -61,7 +61,7 @@ export default class Test extends Command {
     image: string,
     appDir: string,
     apps: AppSpec[],
-    runtime: BerthManifest["runtime"],
+    runtime: TeraaManifest["runtime"],
   ): Promise<{ exitCode: number; output: string } | null> {
     const fs = await import("node:fs/promises");
     const path = await import("node:path");

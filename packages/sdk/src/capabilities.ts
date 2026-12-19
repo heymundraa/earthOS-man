@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import * as path from "node:path";
-import { loadManifest, matchesCapability, type CapabilityRequest } from "@earthos-man/manifest-schema";
+import { loadManifest, matchesCapability, type CapabilityRequest } from "@teraa/manifest-schema";
 
 export interface CapabilityGrant {
   granted: boolean;
@@ -16,7 +16,7 @@ const CAPABILITY_POLICY_PATH = process.env.BERTH_CAPABILITY_POLICY ?? path.join(
  * The policy file's `declaredCapabilities` is the list that was actually
  * compiled into this boot's enforced policy, so it is the authority on what
  * is granted; berth.yml is the fallback for a process running outside a real
- * Berth container. Returns undefined (not an empty array) when the file isn't
+ * Teraa container. Returns undefined (not an empty array) when the file isn't
  * there or isn't parseable JSON, so the caller can fall back to berth.yml
  * rather than treating "no policy file" as "nothing is granted."
  */
@@ -38,7 +38,7 @@ function declaredCapabilities(): Promise<string[]> {
   declaredCapabilitiesPromise ??= (async () => {
     const fromPolicy = await readPolicyDeclaredCapabilities();
     if (fromPolicy) return fromPolicy;
-    // No policy file (running outside a real Berth container — e.g. a unit
+    // No policy file (running outside a real Teraa container — e.g. a unit
     // test, or before generate-capability-policy.ts has run at boot) — fall
     // back to berth.yml's own static list, same as this function's original
     // behavior before the policy file existed.
@@ -57,7 +57,7 @@ function declaredCapabilities(): Promise<string[]> {
  * that at process start, and this reports what that decision was.
  *
  * It used to also return an HMAC-signed, expiring capability token. That was
- * removed: nothing in Berth ever verified one, and it
+ * removed: nothing in Teraa ever verified one, and it
  * could not have meant anything if it had. The signing secret was exported
  * into the app's own environment, so the constrained process held the key and
  * could mint any token for any capability; in multi-app containers each app

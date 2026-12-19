@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import type { BerthManifest } from "@earthos-man/manifest-schema";
+import type { TeraaManifest } from "@teraa/manifest-schema";
 import { explainAppError, enforcementFromContainerLogs } from "./capability-errors.js";
 
 const manifest = {
@@ -9,7 +9,7 @@ const manifest = {
   version: "0.1.0",
   capabilities: ["filesystem:read:/workspace", "filesystem:write:/workspace"],
   exports: [],
-} as unknown as BerthManifest;
+} as unknown as TeraaManifest;
 
 function ctx(overrides: Partial<Parameters<typeof explainAppError>[1]> = {}) {
   return {

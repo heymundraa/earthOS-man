@@ -1,4 +1,4 @@
-# `@earthos-man/agents` examples
+# `@teraa/agents` examples
 
 Three runnable scripts that show `Computer`, then `Agent`, then `Crew`. Each prints what it does and what came back.
 

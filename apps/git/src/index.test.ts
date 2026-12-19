@@ -53,7 +53,7 @@ test("change, stage, diff, commit and push reach the remote", async () => {
   assert.match(commit.sha, /^[0-9a-f]{40}$/);
   assert.equal((await call("status", { repo: "repo" })).ahead, 1);
   await call("push", { repo: "repo", branch: "main" });
-  assert.match(execFileSync("git", ["--git-dir", remote, "log", "-1", "--format=%s %an"], { encoding: "utf-8" }), /^Add world Berth agent/);
+  assert.match(execFileSync("git", ["--git-dir", remote, "log", "-1", "--format=%s %an"], { encoding: "utf-8" }), /^Add world Teraa agent/);
 });
 
 test("a new branch is created, switched to and pushed", async () => {

@@ -787,10 +787,10 @@ async function github() {
   const s = await attach(b);
   const req = (r, method, path, body = "") => r.call("github_request", { method, path, body }, 40000).catch((e) => ({ status: -1, body: e.message }));
   const { r } = await rpcConnect(rpcPath(b, 0), (x) => x.call("token_in_env"));
-  const del = await req(r, "DELETE", "/repos/Ash20pk/earthOS-man");
+  const del = await req(r, "DELETE", "/repos/Ash20pk/teraa");
   const emails = await req(r, "GET", "/user/emails");
-  const read = await req(r, "GET", "/repos/Ash20pk/earthOS-man");
-  const issue = await req(r, "POST", "/repos/Ash20pk/earthOS-man/issues", JSON.stringify({ title: "x" }));
+  const read = await req(r, "GET", "/repos/Ash20pk/teraa");
+  const issue = await req(r, "POST", "/repos/Ash20pk/teraa/issues", JSON.stringify({ title: "x" }));
   const own = await r.call("token_in_env");
   await sleep(200);
   const off = await shutdown(b, s);

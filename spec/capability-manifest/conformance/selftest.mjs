@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // The suite's own control (SPEC 7.5). Two runs, two required outcomes:
 //
-//   reference adapter  MUST pass   — Berth conforms to the spec it wrote
+//   reference adapter  MUST pass   — Teraa conforms to the spec it wrote
 //   broken adapter     MUST fail   — the suite can actually fail something
 //
 // Either expectation unmet exits non-zero. The second half is the one that
-// matters: it is what keeps "Berth passes its own conformance suite" from being
+// matters: it is what keeps "Teraa passes its own conformance suite" from being
 // a sentence about a suite that passes everything.
 
 import { spawnSync } from "node:child_process";
@@ -30,7 +30,7 @@ console.log(reference.out.trimEnd());
 if (reference.code === 0) {
   console.log("\nOK   reference adapter passes the suite");
 } else {
-  console.log(`\nFAIL reference adapter did not pass (exit ${reference.code}) — Berth does not conform to its own spec`);
+  console.log(`\nFAIL reference adapter did not pass (exit ${reference.code}) — Teraa does not conform to its own spec`);
   failures++;
 }
 

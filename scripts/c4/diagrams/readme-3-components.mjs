@@ -2,7 +2,7 @@ export default {
   name: "readme-3-components",
   w: 1180,
   h: 1150,
-  title: "Berth: components inside a sandbox (C4 level 3)",
+  title: "Teraa: components inside a sandbox (C4 level 3)",
   boundaries: [
     { x: 20, y: 150, w: 1090, h: 770, label: "Sandbox", sub: "[Container: Docker or microVM]" },
     { x: 295, y: 545, w: 510, h: 175, label: "Resident apps", sub: "one uid and policy each" },

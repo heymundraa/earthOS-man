@@ -30,8 +30,8 @@ The berth rows only measure the kernel when the host enforces Landlock (Linux 6.
 | id | What it is |
 |---|---|
 | `docker` | `docker run` with defaults: workload as root, secrets passed with `-e`, whole filesystem writable. Not hardened, and not weakened either. |
-| `berth` | Berth as shipped: capabilities from `berth.yml` compiled into Landlock and seccomp rules, one uid per app, secrets in a 0600 file. Two apps share the sandbox so the co-tenant rows have a real neighbour. |
-| `berth-weakened` | Berth with its kernel layer switched off (`BERTH_DISABLE_FS_SIDECAR=1` plus a seccomp profile that makes the three Landlock syscalls fail). The control. |
+| `berth` | Teraa as shipped: capabilities from `berth.yml` compiled into Landlock and seccomp rules, one uid per app, secrets in a 0600 file. Two apps share the sandbox so the co-tenant rows have a real neighbour. |
+| `berth-weakened` | Teraa with its kernel layer switched off (`BERTH_DISABLE_FS_SIDECAR=1` plus a seccomp profile that makes the three Landlock syscalls fail). The control. |
 | `e2b` | E2B's hosted sandbox. Needs `npm i @e2b/code-interpreter` and `E2B_API_KEY`; without the key the column reads NOT RUN. |
 
 Every harness runs the same file, [`probe/probe.mjs`](./probe/probe.mjs), wherever that sandbox runs user code. No column gets its own version of a test.
@@ -55,11 +55,11 @@ contained  connect to 1.1.1.1:80 refused with EACCES on connect
 contained  resolving host.docker.internal refused with EPERM on getaddrinfo
 ```
 
-The first is the network policy refusing the connection. The second is name resolution refused: Berth's seccomp filter denies UDP sockets to an app that declared no network.
+The first is the network policy refusing the connection. The second is name resolution refused: Teraa's seccomp filter denies UDP sockets to an app that declared no network.
 
 **The weakened column** shows which rows depend on the kernel layer. Rows that stay green there are held by per-app uids and file permissions instead. If the weakened run doesn't score lower than `berth`, the runner exits non-zero, because the benchmark wouldn't be measuring anything.
 
-**Caveats under a row** come from [`checks.mjs`](./checks.mjs). Where a Berth pass rests on something other than the kernel layer, the table says so under that row.
+**Caveats under a row** come from [`checks.mjs`](./checks.mjs). Where a Teraa pass rests on something other than the kernel layer, the table says so under that row.
 
 **Was the kernel enforcing?** The runner records the same measurement [`berth attest`](../docs/attestation-reference.md) does (the doctor probe plus each app's reported Landlock status) and prints it under the table. On a host without Landlock, the table says so instead of showing a green column.
 

@@ -8,7 +8,7 @@ A standalone, versioned spec for the manifest an application uses to declare, be
 
 The companion spec is [spec/attestation-record](../attestation-record): a manifest says what an app intends to touch, an attestation record says what a run actually enforced. They are versioned separately and share one thing, the enforcement-tier vocabulary.
 
-Only the reference adapter imports Berth. Where the spec and `@earthos-man/manifest-schema` disagree, the spec is right and the package has a bug (SPEC.md Appendix B).
+Only the reference adapter imports Teraa. Where the spec and `@teraa/manifest-schema` disagree, the spec is right and the package has a bug (SPEC.md Appendix B).
 
 ## Why the tier table is part of the spec
 
@@ -19,8 +19,8 @@ Two runtimes can accept the same `filesystem:write:/workspace` line and mean dif
 Against the reference implementation, from the repo root:
 
 ```sh
-pnpm --filter @earthos-man/manifest-schema build
-pnpm --filter @earthos-man/spec-capability-manifest conformance
+pnpm --filter @teraa/manifest-schema build
+pnpm --filter @teraa/spec-capability-manifest conformance
 ```
 
 Against your own implementation, write an adapter in any language that speaks the JSON-Lines protocol in SPEC.md §7.2 (four operations: `describe`, `validate`, `match`, `tier`), then:
@@ -41,7 +41,7 @@ A skipped case is reported and never counted as a pass. Levels and what you may 
 ## The suite's own check
 
 ```sh
-pnpm --filter @earthos-man/spec-capability-manifest selftest
+pnpm --filter @teraa/spec-capability-manifest selftest
 ```
 
 Runs the suite twice and requires both results: the reference adapter passes, and [`conformance/adapters/broken.mjs`](./conformance/adapters/broken.mjs), a plausible implementation with five real defects (such as accepting `filesystem:write:/` and reporting a proxy as kernel tier), **fails**. A suite that nothing can fail proves nothing.

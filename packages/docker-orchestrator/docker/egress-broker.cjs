@@ -19,7 +19,7 @@
 // Runs from a fixed /usr/local/bin location, outside any app's own
 // node_modules resolution — same reason rpc-relay.js has zero external
 // dependencies, so the capability-string parsing below duplicates (not
-// imports) @earthos-man/manifest-schema's parseCapability/matchesCapability.
+// imports) @teraa/manifest-schema's parseCapability/matchesCapability.
 const http = require("node:http");
 const net = require("node:net");
 const fs = require("node:fs");
@@ -36,7 +36,7 @@ const POLICY_PATH =
 // (e.g. a residential/rotating proxy provider) instead of connecting to the
 // target directly — lets any app using this broker (browser-native via
 // Chromium's launch flag, or a plain fetch()-based app via
-// configureEgressProxy(), see @earthos-man/sdk) present a real residential IP to
+// configureEgressProxy(), see @teraa/sdk) present a real residential IP to
 // sites that block/challenge datacenter ranges, without weakening
 // browser:navigate:<pattern>/network:host:<pattern> enforcement: the
 // host-allow check above still runs first, so a denied host never reaches
@@ -630,7 +630,7 @@ server.on(
  * Tunnels an already-allowed CONNECT through UPSTREAM_PROXY_URL instead of
  * connecting to `host:port` directly: connect to the upstream proxy, issue
  * our own CONNECT for the real target (proxy-chaining — standard, not
- * Berth-specific), then splice the client socket to the upstream socket
+ * Teraa-specific), then splice the client socket to the upstream socket
  * exactly as the direct path does once *that* tunnel is confirmed. The
  * host-allow check has already run by the time this is called, so a denied
  * host never reaches (or spends the upstream proxy's bandwidth/cost) here.

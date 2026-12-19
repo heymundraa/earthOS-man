@@ -1,12 +1,12 @@
 # Building a resident app
 
-A resident app is a tool your agent can use, running inside the Berth sandbox. It is a directory with a `berth.yml` manifest, which says what the app may touch and what it exports, and code that implements those exports. Each export becomes a tool in your agent. Every first-party app in [`apps/`](../apps) is built this way.
+A resident app is a tool your agent can use, running inside the Teraa sandbox. It is a directory with a `berth.yml` manifest, which says what the app may touch and what it exports, and code that implements those exports. Each export becomes a tool in your agent. Every first-party app in [`apps/`](../apps) is built this way.
 
 This guide takes you from `berth init` to an app that fetches web pages from one allowed host. Field details are in the [manifest reference](./manifest-reference.md) and the API in the [SDK reference](./sdk-reference.md).
 
 ## Context
 
-You write the app; `berth dev` builds it into a sandbox and runs it there. Your agent uses its exports as tools, through `berth mcp`, which serves them to any MCP client. Inside the sandbox, the kernel refuses whatever `berth.yml` doesn't declare, and the app can reach other apps and, through the egress proxy, the hosts it declares. The steps to build one start at [Before you start](#before-you-start), under [Code](#code). For how this sits among the rest of Berth, see the [README](../README.md#resident-apps-in-the-box).
+You write the app; `berth dev` builds it into a sandbox and runs it there. Your agent uses its exports as tools, through `berth mcp`, which serves them to any MCP client. Inside the sandbox, the kernel refuses whatever `berth.yml` doesn't declare, and the app can reach other apps and, through the egress proxy, the hosts it declares. The steps to build one start at [Before you start](#before-you-start), under [Code](#code). For how this sits among the rest of Teraa, see the [README](../README.md#resident-apps-in-the-box).
 
 ## Containers
 
@@ -26,7 +26,7 @@ To run several apps in one sandbox, each with its own kernel policy, pass `--app
 
 ## Components
 
-An app has two parts: `berth.yml`, which says what it may touch and what it exports, and the code that implements those exports. The rules below are the checks Berth applies to them, and the ones people most often hit.
+An app has two parts: `berth.yml`, which says what it may touch and what it exports, and the code that implements those exports. The rules below are the checks Teraa applies to them, and the ones people most often hit.
 
 ### Rules that trip people up
 
@@ -42,10 +42,10 @@ An app has two parts: `berth.yml`, which says what it may touch and what it expo
 
 ### Before you start
 
-You need Docker, Node 22.19+, pnpm and the Berth CLI:
+You need Docker, Node 22.19+, pnpm and the Teraa CLI:
 
 ```bash
-npm install -g @earthos-man/cli
+npm install -g @teraa/cli
 berth doctor
 ```
 
@@ -68,7 +68,7 @@ my-app/
   src/index.ts     # the code behind the exports
   package.json
   tsconfig.json
-  vendor/          # a bundled copy of @earthos-man/sdk
+  vendor/          # a bundled copy of @teraa/sdk
 ```
 
 `berth.yml`:
@@ -93,7 +93,7 @@ The `on_agent_ready:` lines do nothing; the runtime never runs them. You can del
 `src/index.ts`:
 
 ```ts
-import { defineApp } from "@earthos-man/sdk";
+import { defineApp } from "@teraa/sdk";
 import { z } from "zod";
 
 export default defineApp((app) => {
@@ -111,7 +111,7 @@ export default defineApp((app) => {
 
 ### 2. Run it
 
-Berth runs your compiled `dist/index.js`, so build first, then boot:
+Teraa runs your compiled `dist/index.js`, so build first, then boot:
 
 ```bash
 pnpm build
@@ -161,7 +161,7 @@ exports:
 ```
 
 ```ts
-import { defineApp, configureEgressProxy } from "@earthos-man/sdk";
+import { defineApp, configureEgressProxy } from "@teraa/sdk";
 import { z } from "zod";
 
 configureEgressProxy(); // route fetch() through the egress proxy
@@ -218,6 +218,6 @@ claude mcp add my-app -- berth mcp --app my-app --app-dir /abs/path/to/my-app
 ### Other ways to build one
 
 - **From a REST API description.** For an app that only calls REST endpoints, [`defineConnectorApp`](./sdk-reference.md#defineconnectorappconfig-a-resident-app-from-a-declarative-rest-api-description) turns a config into exports, with no handlers to write.
-- **In Python.** The [Python SDK](./sdk-python-reference.md) (`pip install earthos-sdk`) speaks the same protocol.
+- **In Python.** The [Python SDK](./sdk-python-reference.md) (`pip install teraa-sdk`) speaks the same protocol.
 
 **Looking for something to build?** [CONTRIBUTING.md](../CONTRIBUTING.md#resident-apps-wed-love-to-see) has a wishlist (Slack, Postgres, Gmail, Stripe, and more) and the path from `berth init` to a PR.

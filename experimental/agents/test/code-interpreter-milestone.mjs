@@ -2,7 +2,7 @@
 // Real, running verification of gap #19's closure ("sandboxed code-exec as a
 // first-class agent primitive"): apps/code-interpreter's run_code export
 // actually executes Python/JavaScript/shell as real subprocesses inside a
-// booted Berth OS, AND a booted agent's default of declaring no
+// booted Teraa OS, AND a booted agent's default of declaring no
 // network:connect capability really blocks that code from reaching the
 // network at the kernel level — the concrete difference between this and a
 // bolted-on Docker/E2B executor, which typically has full outbound network

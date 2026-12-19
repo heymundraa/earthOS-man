@@ -4,9 +4,9 @@ import { buildProductionImage, productionImageTag } from "../util/build.js";
 import { resolveFleet } from "../util/fleet.js";
 import { resolveApps, assertAtMostOneBrowserApp } from "../util/multi-app.js";
 import { appendFleetInstances } from "../util/fleet-state.js";
-import type { DeployHandle } from "@earthos-man/adapter-core";
-import type { BerthManifest } from "@earthos-man/manifest-schema";
-import { declaresBrowserCapability, declaresTerminalCapability } from "@earthos-man/docker-orchestrator";
+import type { DeployHandle } from "@teraa/adapter-core";
+import type { TeraaManifest } from "@teraa/manifest-schema";
+import { declaresBrowserCapability, declaresTerminalCapability } from "@teraa/docker-orchestrator";
 
 const NOVNC_PORT = 6080;
 const TERMINAL_PORT = 7681;
@@ -17,7 +17,7 @@ const TERMINAL_PORT = 7681;
  * aggregating preview opt-in across a whole --apps group is a real design
  * question this doesn't need to answer yet.
  */
-function previewPortsFor(manifest: BerthManifest): number[] {
+function previewPortsFor(manifest: TeraaManifest): number[] {
   if (!manifest.expose.preview) return [];
   const ports: number[] = [];
   if (declaresBrowserCapability(manifest)) ports.push(NOVNC_PORT);

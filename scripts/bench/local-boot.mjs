@@ -2,7 +2,7 @@
 /**
  * Local boot benchmark: how long the Docker-based local stack takes to go from
  * a command to a working app, where that time goes, and what the sandbox costs
- * at idle. The baseline for replacing the stack with a Berth-owned microVM.
+ * at idle. The baseline for replacing the stack with a Teraa-owned microVM.
  * Results and method: docs/perf/local-boot-baseline.md.
  *
  * Usage (from the repository root, after `pnpm install && pnpm build`):
@@ -251,7 +251,7 @@ async function removeContainerIfPresent(name) {
 
 /**
  * Removes the images this benchmark's own builds created, so the next build
- * starts with no Berth layer cached. Removal is repeated so children go
+ * starts with no Teraa layer cached. Removal is repeated so children go
  * before parents, and is never forced: an image a container uses, or one
  * another build has since built on, stays.
  */

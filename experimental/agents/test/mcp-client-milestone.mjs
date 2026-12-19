@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Real, running verification that @earthos-man/agents' own createMcpClientTools()
+// Real, running verification that @teraa/agents' own createMcpClientTools()
 // (not just the underlying SDK, already proven by
 // packages/docker-orchestrator/test/mcp-milestone.mjs) turns a real running
 // MCP server's tools into real Tools an Agent can call — boots a real
@@ -12,8 +12,8 @@ import Docker from "dockerode";
 import { PassThrough } from "node:stream";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { loadManifest } from "@earthos-man/manifest-schema";
-import { buildImage, checkoutTag, startContainer, stopContainer } from "@earthos-man/docker-orchestrator";
+import { loadManifest } from "@teraa/manifest-schema";
+import { buildImage, checkoutTag, startContainer, stopContainer } from "@teraa/docker-orchestrator";
 import { Agent, createMcpClientTools } from "../dist/index.js";
 import { resolveDevBindMount } from "../../../packages/cli/dist/util/workspace.js";
 

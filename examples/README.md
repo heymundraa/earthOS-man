@@ -1,6 +1,6 @@
 # Examples
 
-Each example is a runnable proof of one Berth claim. The **capability demos** show a boundary the kernel holds even when everything above it is compromised. The **framework demos** show how to reach that boundary from the agent stack you already use.
+Each example is a runnable proof of one Teraa claim. The **capability demos** show a boundary the kernel holds even when everything above it is compromised. The **framework demos** show how to reach that boundary from the agent stack you already use.
 
 ## Run any of them
 
@@ -10,7 +10,7 @@ cd examples/<name>
 pnpm start                     # Docker build output goes to stderr; add 2>/dev/null to see only the demo
 ```
 
-The first run builds the app's image and is slow. Later runs reuse it. The examples use the experimental agent framework (`@earthos-man/agents`), which isn't published, so they run from a clone.
+The first run builds the app's image and is slow. Later runs reuse it. The examples use the experimental agent framework (`@teraa/agents`), which isn't published, so they run from a clone.
 
 ## Capability demos: watch the kernel say no
 
@@ -31,7 +31,7 @@ None of these needs an API key. A scripted model reaches the same tool call a re
 |---|---|:---:|
 | [`agents/simple-agent`](./agents/simple-agent) | `runAgent({ apps, task })`: boot a Computer from a resident app, run one task, clean up. | yes |
 | [`agents/agent-server`](./agents/agent-server) | An agent served over HTTP (`GET /health`, `POST /task`, `POST /chat`). | yes |
-| [`agents/with-vercel-ai-sdk`](./agents/with-vercel-ai-sdk) | A Computer's tools handed to the Vercel AI SDK's `generateText`, with no Berth `Agent` involved. | yes (`OPENAI_API_KEY`) |
+| [`agents/with-vercel-ai-sdk`](./agents/with-vercel-ai-sdk) | A Computer's tools handed to the Vercel AI SDK's `generateText`, with no Teraa `Agent` involved. | yes (`OPENAI_API_KEY`) |
 | [`resident-apps`](./resident-apps) | The resident apps the demos run on: `hello-world`, `http-fetch`, `generic-connector`. | no |
 
 `simple-agent` and `agent-server` use `ANTHROPIC_API_KEY` or `OPENAI_API_KEY`, whichever is set, and print `SKIP` and exit cleanly when neither is. Like the capability demos, they refuse to boot on a kernel that can't enforce unless you set `BERTH_ALLOW_UNENFORCED=1`.

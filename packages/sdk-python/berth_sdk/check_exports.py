@@ -1,4 +1,4 @@
-"""Mirrors @earthos-man/sdk's check-exports.ts, for `berth test` on a
+"""Mirrors @teraa/sdk's check-exports.ts, for `berth test` on a
 `runtime: python` app: loads the app, cross-checks its exports against
 berth.yml (the check runtime.py makes at boot), then invokes every export
 with a schema-valid stub input and validates the output. Prints one JSON line,

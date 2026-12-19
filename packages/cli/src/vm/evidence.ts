@@ -1,5 +1,5 @@
-import type { BootIsolation, DoctorProbeResult, PolicyDigest, RulesetReport } from "@earthos-man/audit";
-import type { BootEvidence, ResourceLimitsEvidence } from "@earthos-man/docker-orchestrator";
+import type { BootIsolation, DoctorProbeResult, PolicyDigest, RulesetReport } from "@teraa/audit";
+import type { BootEvidence, ResourceLimitsEvidence } from "@teraa/docker-orchestrator";
 import { parseObject, type ControlEvent, type GuestLogLine } from "./guest-lines.js";
 import type { VmRecord } from "./sandbox.js";
 

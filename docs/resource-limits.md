@@ -1,12 +1,12 @@
 # Resource limits
 
-Every app in a sandbox runs in a cgroup of its own, with the limits its `berth.yml` declares under [`resources`](./manifest-reference.md#resources-default-). The Berth daemons and brokers run in a sibling cgroup the apps can't starve. One app that fork-bombs, leaks memory or spins on the CPU hits its own limits. Its neighbours and the daemons keep answering.
+Every app in a sandbox runs in a cgroup of its own, with the limits its `berth.yml` declares under [`resources`](./manifest-reference.md#resources-default-). The Teraa daemons and brokers run in a sibling cgroup the apps can't starve. One app that fork-bombs, leaks memory or spins on the CPU hits its own limits. Its neighbours and the daemons keep answering.
 
 This page covers the local Docker sandbox (`berth dev`, `berth test`, `berth os up`, Computers). Other targets are in the [manifest reference](./manifest-reference.md#resources-default-).
 
 ## Context
 
-The limits come from each app's `berth.yml` and are held by the Linux kernel's cgroup v2 controllers. Two kinds of process share a sandbox: the apps, and Berth's own daemons and brokers. One app can't starve its neighbours or the daemons.
+The limits come from each app's `berth.yml` and are held by the Linux kernel's cgroup v2 controllers. Two kinds of process share a sandbox: the apps, and Teraa's own daemons and brokers. One app can't starve its neighbours or the daemons.
 
 ## Containers
 
@@ -14,9 +14,9 @@ On the host, `startContainer()` asks the Docker daemon for a container whose own
 
 ### How the sandbox gets a writable cgroup
 
-Docker mounts `/sys/fs/cgroup` read-only in an unprivileged container. The usual ways around that are `--privileged` or `CAP_SYS_ADMIN` to remount it, and the sandbox is designed to have neither. Berth instead passes Docker's `--security-opt writable-cgroups=true` (Docker 28 and later). With the default private cgroup namespace, that option makes the container's own cgroup subtree writable by root in the container, and nothing else. The container can't see any cgroup above its own, and its capability set is unchanged.
+Docker mounts `/sys/fs/cgroup` read-only in an unprivileged container. The usual ways around that are `--privileged` or `CAP_SYS_ADMIN` to remount it, and the sandbox is designed to have neither. Teraa instead passes Docker's `--security-opt writable-cgroups=true` (Docker 28 and later). With the default private cgroup namespace, that option makes the container's own cgroup subtree writable by root in the container, and nothing else. The container can't see any cgroup above its own, and its capability set is unchanged.
 
-That's only safe with one host setting: the cgroup2 hierarchy has to be mounted with `nsdelegate`. With it, the kernel refuses (`EPERM`) any write from inside a cgroup namespace to the namespace root's own limit files, which are the files Docker's `--memory` and `--pids-limit` live in. Without it, root in the sandbox could raise the caps that bound the sandbox. So Berth requests the option only when the kernel probe (the one behind `berth doctor`) saw cgroup v2 with `nsdelegate`. systemd hosts, Colima and Lima all mount it that way. Anywhere else, a dev sandbox boots with the container-level caps alone and warns; a production one refuses to boot (see [Requiring them](#requiring-them)).
+That's only safe with one host setting: the cgroup2 hierarchy has to be mounted with `nsdelegate`. With it, the kernel refuses (`EPERM`) any write from inside a cgroup namespace to the namespace root's own limit files, which are the files Docker's `--memory` and `--pids-limit` live in. Without it, root in the sandbox could raise the caps that bound the sandbox. So Teraa requests the option only when the kernel probe (the one behind `berth doctor`) saw cgroup v2 with `nsdelegate`. systemd hosts, Colima and Lima all mount it that way. Anywhere else, a dev sandbox boots with the container-level caps alone and warns; a production one refuses to boot (see [Requiring them](#requiring-them)).
 
 Inside the sandbox, `entrypoint.sh` sets everything up as root, before any daemon starts:
 

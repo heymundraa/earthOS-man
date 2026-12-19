@@ -2,8 +2,8 @@
 // Runs inside the container before agent-init applies kernel-level
 // enforcement (see packages/agent-init). Translates berth.yml's declared
 // `capabilities:` into a small JSON policy agent-init can read without
-// needing a YAML parser or capability-glob logic in Rust — @earthos-man/sdk (via
-// @earthos-man/manifest-schema, already a dependency) is the single place that
+// needing a YAML parser or capability-glob logic in Rust — @teraa/sdk (via
+// @teraa/manifest-schema, already a dependency) is the single place that
 // understands the capability-string grammar.
 //
 // filesystem:write:<path> always translates into real kernel enforcement
@@ -21,7 +21,7 @@
 // skips building a per-port ruleset entirely rather than enumerating all
 // 65535 ports. Every other declared capability (browser:navigate:*,
 // github:*, ...) is still just recorded in `declaredCapabilities` for
-// @earthos-man/sdk's requestCapability() to report on — see
+// @teraa/sdk's requestCapability() to report on — see
 // docs/capability-tokens-reference.md.
 //
 // network:peer:<name> (see docs/mesh-reference.md) collects declared peer
@@ -44,7 +44,7 @@ import {
   ResourcesSpec,
   appCgroupLimits,
   type ParsedCapability,
-} from "@earthos-man/manifest-schema";
+} from "@teraa/manifest-schema";
 
 const MANIFEST_PATH = process.env.BERTH_MANIFEST_PATH ?? join(process.cwd(), "berth.yml");
 const POLICY_PATH = process.env.BERTH_CAPABILITY_POLICY ?? join(process.cwd(), ".berth", "capability-policy.json");
@@ -163,7 +163,7 @@ function baselineReadPaths(appName: string): string[] {
  * Where an app's dependencies really live, when that is outside its own
  * directory. A production image has a real node_modules under the app, so
  * this is empty there. Under `berth dev` the checkout is bind-mounted and pnpm
- * links each dependency into the workspace: node_modules/@earthos-man/sdk is
+ * links each dependency into the workspace: node_modules/@teraa/sdk is
  * /workspace/packages/sdk, and every third-party package sits in
  * /workspace/node_modules/.pnpm. Without these an app can't load its own
  * runtime once reads are scoped (the boundary fixtures used to declare
@@ -310,7 +310,7 @@ export interface CapabilityPolicy {
   bindPorts: number[];
   // This app's cgroup v2 limits, as `interface file -> value` — what
   // berth.yml's `resources:` means for the app itself (see
-  // @earthos-man/manifest-schema's resources.ts). Not read by agent-init at all:
+  // @teraa/manifest-schema's resources.ts). Not read by agent-init at all:
   // entrypoint.sh writes them into /sys/fs/cgroup/berth/apps/<app>/ and moves
   // the app there before exec-ing agent-init. It lives in this file because
   // this is already the one root-written, app-unwritable record of what one
@@ -342,7 +342,7 @@ export function compileCapabilityPolicy(appName: string, rawCapabilities: string
   let needsGithubBrokerCa = false;
 
   for (const capability of rawCapabilities) {
-    // CapabilityString mirrors the exact regex @earthos-man/manifest-schema
+    // CapabilityString mirrors the exact regex @teraa/manifest-schema
     // already enforced on manifest.capabilities — re-validated here so the
     // compiler is safe on any input, not only a loadManifest()-checked one.
     const validated = CapabilityString.safeParse(capability);
@@ -360,7 +360,7 @@ export function compileCapabilityPolicy(appName: string, rawCapabilities: string
 
     // The filesystem-scope allowlist, re-checked here for the same reason the
     // CapabilityString regex above is: a manifest's own capabilities were
-    // already rejected by BerthManifestSchema's superRefine, but this
+    // already rejected by TeraaManifestSchema's superRefine, but this
     // compiler takes any string list, and every path in this policy is one
     // agent-init will mkdir as root
     // before enforcement. Skipped with a warning rather than thrown, matching
@@ -589,7 +589,7 @@ async function main(): Promise<void> {
 // so the guard changes nothing about production behavior.
 //
 // process.argv[1] must be realpath'd before comparing: every real
-// invocation goes through the node_modules/@earthos-man/sdk pnpm SYMLINK (every
+// invocation goes through the node_modules/@teraa/sdk pnpm SYMLINK (every
 // resident app has one), and Node's ESM loader resolves import.meta.url
 // through that symlink to the package's real location
 // (.../packages/sdk/dist/...) while leaving process.argv[1] as the
@@ -597,7 +597,7 @@ async function main(): Promise<void> {
 // matches, so main() silently never ran and this file never wrote a policy
 // at all. Confirmed by hand inside a real container: import.meta.url
 // resolved to the real packages/sdk path, process.argv[1] stayed the
-// symlinked apps/<app>/node_modules/@earthos-man/sdk path, and the guard was
+// symlinked apps/<app>/node_modules/@teraa/sdk path, and the guard was
 // false on every single real boot. realpathSync() on the argv side is what
 // makes both sides agree.
 function isRunDirectly(): boolean {

@@ -1,4 +1,4 @@
-"""The identical line-delimited JSON RPC protocol from @earthos-man/sdk's rpc.ts —
+"""The identical line-delimited JSON RPC protocol from @teraa/sdk's rpc.ts —
 {id, export, input} in, {id, result} or {id, error} out — over stdio and,
 optionally, a Unix socket. No length-prefix, no protobuf: this is the
 simplest of the two wire protocols this SDK reuses (see context_bus.py for
@@ -21,14 +21,14 @@ import sys
 import threading
 from typing import Any, Callable, Optional
 
-from .app import BerthApp
+from .app import TeraaApp
 from .governance_gate import evaluate_action
 
 RpcRequest = dict[str, Any]
 RpcResponse = dict[str, Any]
 
 
-def invoke_export(app: BerthApp, request: RpcRequest, caller: str = "host") -> RpcResponse:
+def invoke_export(app: TeraaApp, request: RpcRequest, caller: str = "host") -> RpcResponse:
     """`caller` is who the kernel says is asking — a sibling's name when the
     request arrived on that sibling's own peer socket, otherwise "host" (stdio
     and the relay's socket, which only root and this app can reach). It is
@@ -64,7 +64,7 @@ def invoke_export(app: BerthApp, request: RpcRequest, caller: str = "host") -> R
         return {"id": request.get("id"), "error": str(err)}
 
 
-def _handle_line(app: BerthApp, line: str, write: Callable[[str], None], peer: Optional[str] = None) -> None:
+def _handle_line(app: TeraaApp, line: str, write: Callable[[str], None], peer: Optional[str] = None) -> None:
     line = line.strip()
     if not line:
         return
@@ -86,7 +86,7 @@ def _handle_line(app: BerthApp, line: str, write: Callable[[str], None], peer: O
 
 class _RpcSocketHandler(socketserver.StreamRequestHandler):
     def handle(self) -> None:
-        app: BerthApp = self.server.app  # type: ignore[attr-defined]
+        app: TeraaApp = self.server.app  # type: ignore[attr-defined]
         peer: Optional[str] = self.server.peer  # type: ignore[attr-defined]
 
         def write(resp: str) -> None:
@@ -107,7 +107,7 @@ class _RpcUnixStreamServer(socketserver.ThreadingUnixStreamServer):
     daemon_threads = True
 
 
-def _serve(app: BerthApp, socket_path: str, peer: Optional[str], mode: int) -> threading.Thread:
+def _serve(app: TeraaApp, socket_path: str, peer: Optional[str], mode: int) -> threading.Thread:
     try:
         os.unlink(socket_path)
     except FileNotFoundError:
@@ -125,7 +125,7 @@ def _serve(app: BerthApp, socket_path: str, peer: Optional[str], mode: int) -> t
     return thread
 
 
-def start_socket_server(app: BerthApp, socket_path: str) -> threading.Thread:
+def start_socket_server(app: TeraaApp, socket_path: str) -> threading.Thread:
     # 0600, explicitly, rather than whatever the umask leaves behind. This
     # socket is for the host relay (`docker exec`, root, which mode bits don't
     # constrain) and for this app itself. No sibling reaches it: an authorized
@@ -135,7 +135,7 @@ def start_socket_server(app: BerthApp, socket_path: str) -> threading.Thread:
     return thread
 
 
-def start_peer_socket_servers(app: BerthApp, socket_path: str) -> list[threading.Thread]:
+def start_peer_socket_servers(app: TeraaApp, socket_path: str) -> list[threading.Thread]:
     """One listener per sibling app that may call this one — rpc.ts's
     startPeerSocketServers(), with the same filesystem contract.
 
@@ -174,7 +174,7 @@ def start_peer_socket_servers(app: BerthApp, socket_path: str) -> list[threading
     return threads
 
 
-def start_rpc_server(app: BerthApp, socket_path: Optional[str] = None) -> Optional[threading.Thread]:
+def start_rpc_server(app: TeraaApp, socket_path: Optional[str] = None) -> Optional[threading.Thread]:
     """Starts the (optional) socket server and logs readiness — does NOT
     block. serve_stdio_forever() is the blocking call, run last in
     runtime.py's boot sequence so "ready" logs before it, matching rpc.ts's
@@ -191,7 +191,7 @@ def start_rpc_server(app: BerthApp, socket_path: Optional[str] = None) -> Option
     return None
 
 
-def serve_stdio_forever(app: BerthApp) -> None:
+def serve_stdio_forever(app: TeraaApp) -> None:
     def write(resp: str) -> None:
         sys.stdout.write(resp + "\n")
         sys.stdout.flush()

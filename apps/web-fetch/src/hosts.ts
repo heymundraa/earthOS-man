@@ -1,4 +1,4 @@
-import { loadManifest } from "@earthos-man/manifest-schema";
+import { loadManifest } from "@teraa/manifest-schema";
 
 /**
  * The hosts this app may reach, from its own berth.yml. The egress proxy is

@@ -1,8 +1,8 @@
-import { buildImage } from "@earthos-man/docker-orchestrator";
+import { buildImage } from "@teraa/docker-orchestrator";
 import type { ComputerAppSpec } from "./resolve-apps.js";
 
 /**
- * One buildImage() call, primary + companions — mirrors @earthos-man/cli's
+ * One buildImage() call, primary + companions — mirrors @teraa/cli's
  * buildProductionImage() exactly, minus its pnpm-workspace requirement (this
  * is a library used by a long-running agent process, and production image
  * staging already works for arbitrary standalone directories).

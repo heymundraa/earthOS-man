@@ -1,14 +1,14 @@
-// @earthos-man/sdk: containers (C4 level 2). See docs/sdk-reference.md.
+// @teraa/sdk: containers (C4 level 2). See docs/sdk-reference.md.
 export default {
   name: "sdk-reference",
   w: 1160,
   h: 680,
-  title: "@earthos-man/sdk: containers (C4 level 2)",
+  title: "@teraa/sdk: containers (C4 level 2)",
   boundaries: [{ x: 260, y: 20, w: 880, h: 600, label: "Sandbox" }],
   boxes: [
     { kind: "container", name: "Host CLI", type: "Container: berth rpc, berth mcp", desc: "Calls your exports from the host", x: 30, y: 120, w: 210, h: 125 },
     { kind: "external", name: "Remote client", type: "External: your own client", desc: "Calls a deployed app on E2B, Daytona or Kubernetes", x: 30, y: 360, w: 210, h: 135 },
-    { kind: "container", name: "Your app", type: "Container: Node.js + @earthos-man/sdk", desc: "Runs dist/index.js under the kernel policy compiled from its capabilities", x: 450, y: 60, w: 240, h: 480 },
+    { kind: "container", name: "Your app", type: "Container: Node.js + @teraa/sdk", desc: "Runs dist/index.js under the kernel policy compiled from its capabilities", x: 450, y: 60, w: 240, h: 480 },
     { kind: "container", name: "Context bus daemon", type: "Container: Rust", desc: "Pub/sub between apps", x: 900, y: 40, w: 220, h: 100 },
     { kind: "container", name: "Semantic FS daemon", type: "Container: Go, mounted at /context", desc: "Tags and search", x: 900, y: 150, w: 220, h: 100 },
     { kind: "container", name: "Governing app", type: "Container: governs: true", desc: "Allows or refuses each call", x: 900, y: 260, w: 220, h: 100 },

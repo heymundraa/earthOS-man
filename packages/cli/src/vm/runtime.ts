@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import type { BerthManifest } from "@earthos-man/manifest-schema";
+import type { TeraaManifest } from "@teraa/manifest-schema";
 import { artifactsPresent, installArtifacts } from "./artifacts.js";
 import { bundleApp, type BundledApp } from "./bundle.js";
 import { readConfigFile, resolveArtifactsDir, resolveArtifactsUrl } from "./config.js";
@@ -25,7 +25,7 @@ import { vmSecrets, type VmSecrets } from "./secrets.js";
 export interface VmAppInput {
   name: string;
   appDir: string;
-  manifest: BerthManifest;
+  manifest: TeraaManifest;
 }
 
 export class VmHostError extends Error {}
@@ -239,7 +239,7 @@ export async function bootVm(options: BootVmOptions): Promise<{ sandbox: VmSandb
  * daemon, whose model takes about 250 MiB once loaded, and 512 MiB less
  * berth-init's daemon reserve leaves too little for it and the app together.
  */
-export function vmMemMiB(manifests: BerthManifest[]): number | undefined {
+export function vmMemMiB(manifests: TeraaManifest[]): number | undefined {
   // Chromium, Xvfb and the app together: the container path's experience is
   // that less than 2 GiB stalls renderers.
   if (layersFor(manifests).includes("browser")) return 2048;
@@ -262,7 +262,7 @@ function sandboxSecrets(apps: VmAppInput[], env: Record<string, string>, vmm: st
 }
 
 /** `--egress-allow` for the sandbox, when its apps declare egress and this berth-vmm has the dialer. */
-function egressArgs(manifests: BerthManifest[], vmm: string): { extraArgs?: string[] } {
+function egressArgs(manifests: TeraaManifest[], vmm: string): { extraArgs?: string[] } {
   const allow = dialerAllowList(manifests);
   if (allow.length === 0 || !vmmFeatures(vmm).egress) return {};
   return { extraArgs: ["--egress-allow", allow.join(",")] };

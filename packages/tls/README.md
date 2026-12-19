@@ -1,17 +1,17 @@
-# @earthos-man/tls
+# @teraa/tls
 
-TLS helpers shared by Berth's servers and CLI: load certificates, generate self-signed ones for development, and trust a custom CA on the client side.
+TLS helpers shared by Teraa's servers and CLI: load certificates, generate self-signed ones for development, and trust a custom CA on the client side.
 
-[Berth](https://github.com/Spyder15/earthOS-man) runs an AI agent's tools in a sandbox. Each tool declares what it may touch in a `berth.yml` manifest, and the Linux kernel enforces it.
+[Teraa](https://github.com/Spyder15/teraa) runs an AI agent's tools in a sandbox. Each tool declares what it may touch in a `berth.yml` manifest, and the Linux kernel enforces it.
 
 ```sh
-npm install @earthos-man/tls
+npm install @teraa/tls
 ```
 
 ## Usage
 
 ```ts
-import { generateSelfSignedCerts, resolveServerTlsFromEnv, trustCa } from "@earthos-man/tls";
+import { generateSelfSignedCerts, resolveServerTlsFromEnv, trustCa } from "@teraa/tls";
 
 const certs = generateSelfSignedCerts({ dir: "./certs" }); // localhost, 127.0.0.1 and ::1, valid 365 days
 // -> { caCertPath, certPath, keyPath }
@@ -26,4 +26,4 @@ trustCa(certs.caCertPath); // client side: trust that CA for outgoing HTTPS
 
 ## Docs
 
-[TLS reference](https://github.com/Spyder15/earthOS-man/blob/main/docs/tls-reference.md) · [Repo](https://github.com/Spyder15/earthOS-man)
+[TLS reference](https://github.com/Spyder15/teraa/blob/main/docs/tls-reference.md) · [Repo](https://github.com/Spyder15/teraa)

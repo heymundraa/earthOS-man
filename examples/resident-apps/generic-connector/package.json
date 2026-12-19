@@ -9,7 +9,7 @@
     "test": "node --test dist/*.test.js"
   },
   "dependencies": {
-    "@earthos-man/sdk": "workspace:*"
+    "@teraa/sdk": "workspace:*"
   },
   "devDependencies": {
     "typescript": "^7.0.2",

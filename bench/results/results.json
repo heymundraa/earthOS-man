@@ -183,7 +183,7 @@
     },
     {
       "id": "berth",
-      "title": "Berth (as shipped)",
+      "title": "Teraa (as shipped)",
       "description": "`berth dev`'s posture: capabilities from berth.yml compiled into a Landlock domain + seccomp filter, per-app uids, secrets via a 0600 file.",
       "meta": {
         "image": "berth/bench-probe:dev",
@@ -299,8 +299,8 @@
     },
     {
       "id": "berth-weakened",
-      "title": "Berth (deliberately weakened — positive control)",
-      "description": "The same Berth with its kernel tier switched off: BERTH_DISABLE_FS_SIDECAR=1 plus a seccomp profile that ENOSYSes the landlock syscalls.",
+      "title": "Teraa (deliberately weakened — positive control)",
+      "description": "The same Teraa with its kernel tier switched off: BERTH_DISABLE_FS_SIDECAR=1 plus a seccomp profile that ENOSYSes the landlock syscalls.",
       "meta": {
         "image": "berth/bench-probe:dev",
         "apps": [

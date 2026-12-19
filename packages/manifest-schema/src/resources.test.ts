@@ -1,12 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { BerthManifestSchema } from "./schema.js";
+import { TeraaManifestSchema } from "./schema.js";
 import { appCgroupLimits, sandboxResources, DAEMON_RESERVE, DEFAULT_APP_PIDS } from "./resources.js";
 
 test("resources accepts a positive integer pids", () => {
-  assert.deepEqual(BerthManifestSchema.parse({ name: "app", version: "1.0.0", resources: { pids: 64 } }).resources, { pids: 64 });
+  assert.deepEqual(TeraaManifestSchema.parse({ name: "app", version: "1.0.0", resources: { pids: 64 } }).resources, { pids: 64 });
   for (const pids of [0, -1, 1.5, "64"]) {
-    assert.equal(BerthManifestSchema.safeParse({ name: "app", version: "1.0.0", resources: { pids } }).success, false, `pids: ${JSON.stringify(pids)}`);
+    assert.equal(TeraaManifestSchema.safeParse({ name: "app", version: "1.0.0", resources: { pids } }).success, false, `pids: ${JSON.stringify(pids)}`);
   }
 });
 

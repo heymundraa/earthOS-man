@@ -3,10 +3,10 @@ import assert from "node:assert/strict";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { BerthManifest } from "@earthos-man/manifest-schema";
+import type { TeraaManifest } from "@teraa/manifest-schema";
 import { devImageTag, productionImageTag, testImageTag } from "./build.js";
 
-const manifest = { name: "filesystem", version: "1.2.0" } as BerthManifest;
+const manifest = { name: "filesystem", version: "1.2.0" } as TeraaManifest;
 
 test("dev and test images are tagged per checkout; the shipped one isn't", () => {
   const a = mkdtempSync(join(tmpdir(), "berth-checkout-a-"));

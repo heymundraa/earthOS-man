@@ -9,8 +9,8 @@
     "test": "node --test dist/*.test.js"
   },
   "dependencies": {
-    "@earthos-man/manifest-schema": "workspace:*",
-    "@earthos-man/sdk": "workspace:*",
+    "@teraa/manifest-schema": "workspace:*",
+    "@teraa/sdk": "workspace:*",
     "pg": "^8.23.0",
     "pg-cursor": "^2.22.0",
     "zod": "^4.6.5"

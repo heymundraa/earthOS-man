@@ -1,4 +1,4 @@
-import type { BerthManifest } from "@earthos-man/manifest-schema";
+import type { TeraaManifest } from "@teraa/manifest-schema";
 
 /**
  * Every deploy adapter's SDK calls are real network requests against a
@@ -43,7 +43,7 @@ export const DEPLOY_READ_TIMEOUT_MS = 30 * 1000;
 export interface DeployTarget {
   /** Local docker image tag, e.g. "berth/github-assistant:1.0.0". */
   imageRef: string;
-  manifest: BerthManifest;
+  manifest: TeraaManifest;
   env?: Record<string, string>;
   /**
    * Provider-specific region/zone identifier — optional, and interpreted
@@ -114,8 +114,8 @@ export interface DeployAdapter {
    */
   previewUrl?(handle: DeployHandle, port: number): Promise<string | null>;
   /**
-   * A reachable URL for this instance's HTTP RPC bridge (see @earthos-man/sdk's
-   * startHttpRpcServer / BERTH_HTTP_RPC_PORT), used by @earthos-man/agents's
+   * A reachable URL for this instance's HTTP RPC bridge (see @teraa/sdk's
+   * startHttpRpcServer / BERTH_HTTP_RPC_PORT), used by @teraa/agents's
    * bootNetworkedAgent({fleet}) to dispatch tool calls to a peer deployed to
    * this provider instead of a local Docker container. Deliberately
    * separate from previewUrl(): that one is a human-facing, opt-in-via-

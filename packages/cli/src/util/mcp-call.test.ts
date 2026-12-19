@@ -1,11 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createMemoryAuditSink, type Actor } from "@earthos-man/audit";
+import { createMemoryAuditSink, type Actor } from "@teraa/audit";
 import { EventEmitter } from "node:events";
 import { Duplex } from "node:stream";
 import type Docker from "dockerode";
-import { createStdioRpcClient, RpcNotSentError, type RpcRequest, type RpcResponse, type StdioRpcCallOptions } from "@earthos-man/docker-orchestrator";
-import type { BerthManifest } from "@earthos-man/manifest-schema";
+import { createStdioRpcClient, RpcNotSentError, type RpcRequest, type RpcResponse, type StdioRpcCallOptions } from "@teraa/docker-orchestrator";
+import type { TeraaManifest } from "@teraa/manifest-schema";
 import {
   createInFlightCalls,
   createShutdown,
@@ -281,7 +281,7 @@ test("the note attributes possible refusals to the app, and only a declared expo
       { name: "other", output: { denials: "string" } },
       { name: "plain" },
     ],
-  } as unknown as BerthManifest;
+  } as unknown as TeraaManifest;
   assert.equal(exportReportsDenials(manifest, "run_code"), true);
   assert.equal(exportReportsDenials(manifest, "other"), false);
   assert.equal(exportReportsDenials(manifest, "plain"), false);

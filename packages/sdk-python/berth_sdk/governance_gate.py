@@ -1,5 +1,5 @@
 """The governance gate at the SDK's own RPC dispatch — the Python half of
-@earthos-man/sdk's governance-gate.ts, with the same wiring and the same
+@teraa/sdk's governance-gate.ts, with the same wiring and the same
 fail-closed semantics.
 
 entrypoint.sh exports BERTH_GOVERNANCE_APP to every app in a sandbox that has
@@ -7,7 +7,7 @@ a `governs: true` app, whichever runtime the app is written in. Without this
 module a Python app's exports ran ungoverned in that sandbox: `berth rpc`,
 `berth mcp` and a sibling's direct socket call all reach invoke_export() in
 rpc.py, and nothing there asked the governor. See the TypeScript original for
-why the check sits at the dispatch rather than in @earthos-man/agents, and for the
+why the check sits at the dispatch rather than in @teraa/agents, and for the
 blast radius fail-closed has here.
 
 Asking the governor is an ordinary app-to-app RPC over the peer socket
@@ -26,7 +26,7 @@ from dataclasses import dataclass
 from typing import Any, Optional
 
 # How long a governor gets to answer before the call is refused. Matches
-# governance-gate.ts, which matches @earthos-man/agents' own evaluate_action
+# governance-gate.ts, which matches @teraa/agents' own evaluate_action
 # timeout.
 _DEFAULT_TIMEOUT_MS = 5000
 

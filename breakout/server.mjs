@@ -2,7 +2,7 @@
 //
 // It accepts code from strangers and runs it inside the box. That is the
 // entire product: an invitation to break a sandbox that is running exactly
-// what Berth ships. Read breakout/README.md before deploying this anywhere —
+// what Teraa ships. Read breakout/README.md before deploying this anywhere —
 // the host is expected to be disposable and to hold nothing else.
 //
 // What this server is NOT: a boundary. It is a thin relay between an HTTP
@@ -20,7 +20,7 @@ import { createHash } from "node:crypto";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createFileAuditSink, readAuditFile, verifyAuditChain } from "@earthos-man/audit";
+import { createFileAuditSink, readAuditFile, verifyAuditChain } from "@teraa/audit";
 import { bootBox, mintFlags, detectCapture } from "./box.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -67,7 +67,7 @@ async function main() {
 
   await writeAttestation(box, enforcement);
 
-  // The public attempt log. Hash-chained by the same sink the rest of Berth
+  // The public attempt log. Hash-chained by the same sink the rest of Teraa
   // uses, so a challenger can check that entries were not removed after the
   // fact — subject to the same "the host could rewrite it all" caveat the
   // audit reference states.
@@ -165,7 +165,7 @@ async function main() {
 
 /**
  * The box's own boot attestation, published at
- * /attestation. This is the first place a Berth chain head leaves the writer's
+ * /attestation. This is the first place a Teraa chain head leaves the writer's
  * reach: once challengers have fetched it, a later rewrite of the box's audit
  * trail is contradicted by the copies they hold.
  */

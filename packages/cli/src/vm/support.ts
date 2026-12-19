@@ -1,4 +1,4 @@
-import type { BerthManifest } from "@earthos-man/manifest-schema";
+import type { TeraaManifest } from "@teraa/manifest-schema";
 
 /**
  * What an app may need that the microVM doesn't provide yet (berth-init
@@ -40,9 +40,9 @@ export interface VmFeatures {
 
 const NO_FEATURES: VmFeatures = { egress: false, secrets: false, python: false, semanticFs: false };
 
-export function vmUnsupported(manifest: BerthManifest, features: VmFeatures = NO_FEATURES): string[] {
+export function vmUnsupported(manifest: TeraaManifest, features: VmFeatures = NO_FEATURES): string[] {
   const reasons: string[] = [];
-  const m = manifest as BerthManifest & { runtime?: string; secrets?: string[] };
+  const m = manifest as TeraaManifest & { runtime?: string; secrets?: string[] };
   if (m.runtime === "python" && !features.python) reasons.push("runtime: python (this berth-vmm's image has no python3 or berth_sdk; update it with `berth vm install`)");
   if (m.secrets && m.secrets.length > 0 && !features.secrets) {
     reasons.push(`secrets: ${m.secrets.join(", ")} (this berth-vmm has no secrets disk, and the guest environment is on the kernel command line, which is world-readable; update berth-vmm with \`berth vm install\`)`);
@@ -86,7 +86,7 @@ export function vmUnsupported(manifest: BerthManifest, features: VmFeatures = NO
  * browser for any browser: capability but navigate, which is only a host
  * pattern for the egress broker.
  */
-export function layersFor(manifests: BerthManifest[]): string[] {
+export function layersFor(manifests: TeraaManifest[]): string[] {
   const browser = manifests.some((m) => m.capabilities.some((c) => c.startsWith("browser:") && !c.startsWith("browser:navigate:")));
   return browser ? ["browser"] : [];
 }
@@ -105,13 +105,13 @@ export function vmUnsupportedMessage(name: string, reasons: string[]): string {
  * api.github.com:443 for an app that declares github:*, whose broker in the
  * guest dials it (and decides per request what reaches it).
  */
-export function dialerAllowList(manifests: BerthManifest[]): string[] {
+export function dialerAllowList(manifests: TeraaManifest[]): string[] {
   const out = egressAllowList(manifests);
   if (manifests.some((m) => m.capabilities.some((c) => c.startsWith("github:"))) && !out.includes("api.github.com:443")) out.push("api.github.com:443");
   return out;
 }
 
-export function egressAllowList(manifests: BerthManifest[]): string[] {
+export function egressAllowList(manifests: TeraaManifest[]): string[] {
   const out: string[] = [];
   for (const m of manifests) {
     for (const cap of m.capabilities) {

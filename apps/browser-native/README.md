@@ -10,7 +10,7 @@ berth dev
 berth test
 ```
 
-`berth` is the CLI: `npm install -g @earthos-man/cli`, or `node ../../packages/cli/bin/berth.js` from a clone. Because the app declares a `browser:*` capability, `berth dev` prints a noVNC URL and a password:
+`berth` is the CLI: `npm install -g @teraa/cli`, or `node ../../packages/cli/bin/berth.js` from a clone. Because the app declares a `browser:*` capability, `berth dev` prints a noVNC URL and a password:
 
 ```
 [berth:dev] noVNC:    http://127.0.0.1:<port>/vnc.html

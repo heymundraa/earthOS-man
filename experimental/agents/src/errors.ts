@@ -26,8 +26,8 @@
  *   actually act on differently. `classifyProviderError()` does the mapping;
  *   every built-in provider routes its calls through `withProviderErrors()`.
  *
- * Every class here extends `BerthAgentError`, so `err instanceof
- * BerthAgentError` distinguishes "this package raised this deliberately" from
+ * Every class here extends `TeraaAgentError`, so `err instanceof
+ * TeraaAgentError` distinguishes "this package raised this deliberately" from
  * a `TypeError` out of a bug. The `code` field is the same information as a
  * stable string, for callers crossing a process boundary (an HTTP surface, a
  * log sink) where `instanceof` doesn't survive.
@@ -36,7 +36,7 @@
 import type { LLMProvider } from "./types.js";
 
 /** Stable, serializable discriminators. Chosen so a log sink or an HTTP surface can switch on them without importing this package. */
-export type BerthAgentErrorCode =
+export type TeraaAgentErrorCode =
   | "max_turns_exceeded"
   | "unknown_tool"
   | "checkpoint_not_found"
@@ -61,10 +61,10 @@ export type BerthAgentErrorCode =
  * for no benefit — they are already typed, already exported, and already
  * distinguishable. This class exists for the errors that had *no* type at all.
  */
-export class BerthAgentError extends Error {
+export class TeraaAgentError extends Error {
   constructor(
     message: string,
-    readonly code: BerthAgentErrorCode,
+    readonly code: TeraaAgentErrorCode,
     options?: { cause?: unknown },
   ) {
     super(message, options as ErrorOptions);
@@ -79,7 +79,7 @@ export class BerthAgentError extends Error {
  * tool calls that did execute, and previously had no way to reach them —
  * the bare Error at agent.ts:392 discarded them entirely.
  */
-export class MaxTurnsExceededError extends BerthAgentError {
+export class MaxTurnsExceededError extends TeraaAgentError {
   constructor(
     readonly agentName: string,
     readonly maxTurns: number,
@@ -105,7 +105,7 @@ export class MaxTurnsExceededError extends BerthAgentError {
  * typed to throw. `availableTools` is on it because "no such tool X" without
  * the list is the least actionable message a model can be handed.
  */
-export class UnknownToolError extends BerthAgentError {
+export class UnknownToolError extends TeraaAgentError {
   constructor(
     readonly toolName: string,
     readonly availableTools: string[] = [],
@@ -120,14 +120,14 @@ export class UnknownToolError extends BerthAgentError {
 }
 
 /** `resume(runId)` found no checkpoint under that id. Distinct from CheckpointReadError, which is a *failed read* — where conflating the two silently restarted runs from scratch. */
-export class CheckpointNotFoundError extends BerthAgentError {
+export class CheckpointNotFoundError extends TeraaAgentError {
   constructor(readonly runId: string) {
     super(`no checkpoint found for run "${runId}"`, "checkpoint_not_found");
   }
 }
 
 /** `resume()` called on an Agent constructed without a `checkpoint` store. A configuration mistake, not a runtime failure — separate code so a caller can tell "you never set this up" from "the run isn't there". */
-export class CheckpointStoreMissingError extends BerthAgentError {
+export class CheckpointStoreMissingError extends TeraaAgentError {
   constructor(readonly agentName: string) {
     super(
       `Agent "${agentName}" has no checkpoint store configured — pass { checkpoint } when constructing it to resume a run`,
@@ -146,7 +146,7 @@ export class CheckpointStoreMissingError extends BerthAgentError {
  * `AbortController` raises. A cancellation that only *some* layers recognize
  * is worse than none.
  */
-export class RunAbortedError extends BerthAgentError {
+export class RunAbortedError extends TeraaAgentError {
   constructor(readonly agentName: string) {
     super(`Agent "${agentName}" run was aborted by its caller`, "run_aborted");
     this.name = "AbortError";
@@ -154,7 +154,7 @@ export class RunAbortedError extends BerthAgentError {
 }
 
 /** The run's wall-clock `timeoutMs` elapsed. Distinct from RunAbortedError because "you ran out of time" and "someone cancelled you" call for different responses — a retry is plausible for one and pointless for the other. */
-export class RunTimeoutError extends BerthAgentError {
+export class RunTimeoutError extends TeraaAgentError {
   constructor(
     readonly agentName: string,
     readonly timeoutMs: number,
@@ -173,7 +173,7 @@ export class RunTimeoutError extends BerthAgentError {
  * than the hang it exists to bound. The run-level deadline is the backstop
  * for a model that responds by retrying the same slow tool forever.
  */
-export class ToolTimeoutError extends BerthAgentError {
+export class ToolTimeoutError extends TeraaAgentError {
   constructor(
     readonly toolName: string,
     readonly timeoutMs: number,
@@ -196,10 +196,10 @@ export class ToolTimeoutError extends BerthAgentError {
  * a different provider, plausibly useful?* It is not a promise that a retry
  * will succeed.
  */
-export class ProviderError extends BerthAgentError {
+export class ProviderError extends TeraaAgentError {
   constructor(
     message: string,
-    code: BerthAgentErrorCode,
+    code: TeraaAgentErrorCode,
     readonly provider: string,
     readonly retriable: boolean,
     options?: { cause?: unknown; status?: number },

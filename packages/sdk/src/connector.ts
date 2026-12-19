@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { defineApp, type BerthApp } from "./app.js";
+import { defineApp, type TeraaApp } from "./app.js";
 import { configureEgressProxy } from "./egress-proxy.js";
 
 export interface ConnectorAuth {
@@ -106,7 +106,7 @@ async function invokeOperation(
  * verb-scoping-specific problem (see docs/github-api-scoping-reference.md;
  * this function deliberately doesn't attempt that level of scoping).
  */
-export function defineConnectorApp(config: ConnectorConfig): BerthApp {
+export function defineConnectorApp(config: ConnectorConfig): TeraaApp {
   configureEgressProxy();
 
   return defineApp((app) => {

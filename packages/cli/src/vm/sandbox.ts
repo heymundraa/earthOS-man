@@ -2,7 +2,7 @@ import { spawn as nodeSpawn, spawnSync, type ChildProcess } from "node:child_pro
 import { appendFileSync, closeSync, existsSync, mkdirSync, openSync, readFileSync, readdirSync, rmSync, writeFileSync, chmodSync, renameSync } from "node:fs";
 import net from "node:net";
 import { dirname, join } from "node:path";
-import { createLineRpcClient, type StdioRpcClient } from "@earthos-man/docker-orchestrator";
+import { createLineRpcClient, type StdioRpcClient } from "@teraa/docker-orchestrator";
 import { BootFailedError, connectUnix, openControl, requestStatus, waitForReady, type ControlConnection, type ReadyResult } from "./control.js";
 import { asGuestLogLine, parseObject, readJsonLines, type ControlEvent, type GuestLogLine } from "./guest-lines.js";
 import { MAX_SOCKET_PATH, vmRunDir, vmRunRoot } from "./paths.js";

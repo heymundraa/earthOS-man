@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds the Berth base rootfs as a content-addressed, read-only erofs image,
+# Builds the Teraa base rootfs as a content-addressed, read-only erofs image,
 # in a pinned Alpine builder (scripts/common.sh: a libkrun builder VM on macOS,
 # a container on a Linux runner; CI runs this script as is). App directories:
 # build-apps.sh.

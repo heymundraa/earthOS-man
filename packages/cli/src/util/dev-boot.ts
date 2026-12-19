@@ -1,13 +1,13 @@
 import Docker from "dockerode";
-import { startContainer, type RunningContainer } from "@earthos-man/docker-orchestrator";
-import type { BerthManifest } from "@earthos-man/manifest-schema";
+import { startContainer, type RunningContainer } from "@teraa/docker-orchestrator";
+import type { TeraaManifest } from "@teraa/manifest-schema";
 import { buildDevImage } from "./build.js";
 import { resolveDevBindMount, devStatePath } from "./workspace.js";
 import type { AppSpec } from "./multi-app.js";
 
 export interface BootDevContainerOptions {
   appDir: string;
-  manifest: BerthManifest;
+  manifest: TeraaManifest;
   /** Primary app first, companions after — exactly what resolveApps() returns. */
   apps: AppSpec[];
   docker: Docker;

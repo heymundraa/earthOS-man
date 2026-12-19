@@ -1,6 +1,6 @@
 # Attestation reference
 
-`berth attest <runId>` produces an attestation record: one JSON file that says which run it covers, where the audit chain stood, which policies were enforced, and whether the kernel was actually enforcing them for that boot. Anyone can check the record with a standalone script, without installing Berth.
+`berth attest <runId>` produces an attestation record: one JSON file that says which run it covers, where the audit chain stood, which policies were enforced, and whether the kernel was actually enforcing them for that boot. Anyone can check the record with a standalone script, without installing Teraa.
 
 ## Context
 
@@ -73,7 +73,7 @@ berth attest mcp-filesystem-20260928T101500Z-3fa2c1 --out session.attestation.js
 The run ID is the `meta.runId` on the run's [audit records](./audit-reference.md). Two things write one:
 
 - **`berth mcp`**, for every tool call in a session, on by default. The run id is printed on stderr when the session starts, or you set it with `--run-id`. The bridge also records the sandbox's boot evidence while the sandbox is running, so you can attest the session after it has ended and the sandbox is gone. This is how you attest a run by Claude Code, Cursor, or a LangChain loop using an MCP adapter.
-- **The agent framework's tracer** (`@earthos-man/agents`, experimental), on every step, when you give it an audit sink.
+- **The agent framework's tracer** (`@teraa/agents`, experimental), on every step, when you give it an audit sink.
 
 Where the boot evidence comes from:
 
@@ -119,7 +119,7 @@ The verifier is one file that depends only on `node:crypto`, so you can copy it 
 2. **Integrity**: `recordSha256` matches the record's contents, so any edit is caught.
 3. **Consistency**: `enforcement.status` is recomputed from the measurements in the record. Changing `NOT_ENFORCED` to `ACTIVE` and recomputing the hash still fails, because the measurements don't support it.
 
-The same checks are available as `verifyAttestation()` in `@earthos-man/audit`. Each problem has a `code` (such as `digest-mismatch`, `enforcement-status-underived`, `boot-id-inconsistent`) so a program can act on it.
+The same checks are available as `verifyAttestation()` in `@teraa/audit`. Each problem has a `code` (such as `digest-mismatch`, `enforcement-status-underived`, `boot-id-inconsistent`) so a program can act on it.
 
 ### The spec
 

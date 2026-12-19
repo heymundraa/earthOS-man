@@ -1,4 +1,4 @@
-import { defineApp } from "@earthos-man/sdk";
+import { defineApp } from "@teraa/sdk";
 import { z } from "zod";
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { createConnection } from "node:net";

@@ -8,7 +8,7 @@ import { pipeline } from "node:stream/promises";
 import { Readable } from "node:stream";
 import tarFs from "tar-fs";
 import type Docker from "dockerode";
-import type { BerthManifest } from "@earthos-man/manifest-schema";
+import type { TeraaManifest } from "@teraa/manifest-schema";
 import { restoreSnapshot, createSnapshot, type SnapshotMetadata } from "./snapshot.js";
 
 /**
@@ -139,7 +139,7 @@ test("createSnapshot() removes the committed image from the local Docker daemon 
   const { id, dir } = await createSnapshot({
     container: fakeContainer(),
     appName: "fixture-app",
-    manifest: { name: "fixture-app" } as unknown as BerthManifest,
+    manifest: { name: "fixture-app" } as unknown as TeraaManifest,
     snapshotsDir,
     docker,
   });
@@ -163,7 +163,7 @@ test("createSnapshot() still succeeds even if removing the committed image fails
   const result = await createSnapshot({
     container: fakeContainer(),
     appName: "fixture-app",
-    manifest: { name: "fixture-app" } as unknown as BerthManifest,
+    manifest: { name: "fixture-app" } as unknown as TeraaManifest,
     snapshotsDir,
     docker,
   });
@@ -187,7 +187,7 @@ test("createSnapshot() writes no credential values into env.json, and records wh
   const { dir } = await createSnapshot({
     container: fakeContainer(),
     appName: "fixture-app",
-    manifest: { name: "fixture-app" } as unknown as BerthManifest,
+    manifest: { name: "fixture-app" } as unknown as TeraaManifest,
     env: {
       BERTH_WORKSPACE_ROOT: "/workspace/.berth/dev-workspace",
       ANTHROPIC_API_KEY: "sk-ant-must-not-be-in-a-snapshot",
@@ -218,7 +218,7 @@ test("createSnapshot() records no redactedEnvNames when the captured environment
   const { dir } = await createSnapshot({
     container: fakeContainer(),
     appName: "fixture-app",
-    manifest: { name: "fixture-app" } as unknown as BerthManifest,
+    manifest: { name: "fixture-app" } as unknown as TeraaManifest,
     env: { BERTH_WORKSPACE_ROOT: "/workspace" },
     snapshotsDir,
     docker,
@@ -239,7 +239,7 @@ test("restoreSnapshot() surfaces the names the snapshot deliberately didn't capt
   const { dir } = await createSnapshot({
     container: fakeContainer(),
     appName: "fixture-app",
-    manifest: { name: "fixture-app" } as unknown as BerthManifest,
+    manifest: { name: "fixture-app" } as unknown as TeraaManifest,
     env: { OPENAI_API_KEY: "sk-openai-test" },
     snapshotsDir,
     docker,

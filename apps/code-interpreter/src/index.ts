@@ -1,4 +1,4 @@
-import { defineApp } from "@earthos-man/sdk";
+import { defineApp } from "@teraa/sdk";
 import { z } from "zod";
 import { execFile, type ExecFileException } from "node:child_process";
 import { posix } from "node:path";

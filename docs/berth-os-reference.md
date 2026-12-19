@@ -1,16 +1,16 @@
-# Berth OS and `berth os`
+# Teraa OS and `berth os`
 
-A Berth OS is the sandbox your agent's tools run in: one Docker container holding one or more resident apps, each under its own kernel-enforced policy. In code it's the `Computer` class. `Computer.boot()` builds and starts a fresh one on every call; `berth os up` starts one that stays running, so your agent code can reconnect to it in milliseconds instead of paying the build and boot again.
+A Teraa OS is the sandbox your agent's tools run in: one Docker container holding one or more resident apps, each under its own kernel-enforced policy. In code it's the `Computer` class. `Computer.boot()` builds and starts a fresh one on every call; `berth os up` starts one that stays running, so your agent code can reconnect to it in milliseconds instead of paying the build and boot again.
 
-> `Computer`, `createAgent()` and `runAgent()` come from the experimental agent framework (`@earthos-man/agents`), which isn't published to npm. Use it from a clone of this repo.
+> `Computer`, `createAgent()` and `runAgent()` come from the experimental agent framework (`@teraa/agents`), which isn't published to npm. Use it from a clone of this repo.
 
 ## Context
 
-You start a Berth OS with `berth os up`, and your agent code connects to it by name, from any directory, as many times as it likes. It runs on your local Docker. A client that can't reach Docker, such as the [Python client](./agents-python-reference.md), can call one app's exports over HTTP instead. For how a sandbox sits among the rest of Berth, see the [README](../README.md#level-2-containers).
+You start a Teraa OS with `berth os up`, and your agent code connects to it by name, from any directory, as many times as it likes. It runs on your local Docker. A client that can't reach Docker, such as the [Python client](./agents-python-reference.md), can call one app's exports over HTTP instead. For how a sandbox sits among the rest of Teraa, see the [README](../README.md#level-2-containers).
 
 ## Containers
 
-<p align="center"><img src="./images/c4/berth-os-reference.svg" alt="Berth OS containers: berth os up builds and starts the berth-os-<name> container through the Docker API and writes the state file ~/.berth/os/<name>.json; agent code reads the state file and calls exports through docker exec; a client with no Docker access calls one app's exports over the HTTP bridge with a bearer token; a semantic FS sidecar container, berth-os-<name>-fs, mounts /context into the sandbox." width="100%"></p>
+<p align="center"><img src="./images/c4/berth-os-reference.svg" alt="Teraa OS containers: berth os up builds and starts the berth-os-<name> container through the Docker API and writes the state file ~/.berth/os/<name>.json; agent code reads the state file and calls exports through docker exec; a client with no Docker access calls one app's exports over the HTTP bridge with a bearer token; a semantic FS sidecar container, berth-os-<name>-fs, mounts /context into the sandbox." width="100%"></p>
 
 `berth os up` builds the image and starts the container `berth-os-<name>`, then records it in a state file that `Computer.connect()` reads. By default a sidecar container, `berth-os-<name>-fs`, runs beside it and mounts `/context` into the sandbox, so the sandbox itself never holds the capability to mount ([where the mount comes from](./semantic-fs-reference.md#where-the-mount-comes-from-and-how-to-have-none); [`semantic-fs-sidecar.ts`](../packages/docker-orchestrator/src/semantic-fs-sidecar.ts)).
 
@@ -43,7 +43,7 @@ berth os down my-agent
 Then connect from agent code:
 
 ```ts
-import { Computer, createAgent, runAgent, createAnthropicProvider } from "@earthos-man/agents";
+import { Computer, createAgent, runAgent, createAnthropicProvider } from "@teraa/agents";
 
 // Just the Computer, no LLM
 const computer = await Computer.connect({ name: "my-agent" });
@@ -107,7 +107,7 @@ Across the loaded apps, at most one may declare each of `browser:*`, `terminal:*
 
 `berth os status [<name>]` lists each recorded instance with `running` or `stopped`, its container, its apps and, if set, its HTTP bridge URL. A container that stopped on its own keeps its record until you run `down`.
 
-`berth os down <name>` stops and removes the container, removes the image's tag, and deletes the record. The image itself stays as build cache, tagged `berth-build-cache:production-berth-os_<name>-<hash>` (`<hash>` is 8 hex digits derived from the primary app's directory, so each checkout keeps its own), so the next `berth os up` of the same apps doesn't rebuild from the base; the next build that replaces it removes it. Every image Berth builds carries the label `io.berthos.build-cache`, which is how to find them: `docker images --filter label=io.berthos.build-cache`. A `berth/<name>:dev` or `berth/<name>:<version>` left by `berth dev` or `berth test` from before their tags were per checkout isn't removed for you, since a checkout still on that Berth may be using it; `docker rmi` it once none is.
+`berth os down <name>` stops and removes the container, removes the image's tag, and deletes the record. The image itself stays as build cache, tagged `berth-build-cache:production-berth-os_<name>-<hash>` (`<hash>` is 8 hex digits derived from the primary app's directory, so each checkout keeps its own), so the next `berth os up` of the same apps doesn't rebuild from the base; the next build that replaces it removes it. Every image Teraa builds carries the label `io.berthos.build-cache`, which is how to find them: `docker images --filter label=io.berthos.build-cache`. A `berth/<name>:dev` or `berth/<name>:<version>` left by `berth dev` or `berth test` from before their tags were per checkout isn't removed for you, since a checkout still on that Teraa may be using it; `docker rmi` it once none is.
 
 ### State file
 

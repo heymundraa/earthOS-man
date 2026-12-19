@@ -1,6 +1,6 @@
 name: postgres
 version: 0.1.0
-description: "Query a PostgreSQL database you point it at: run SQL, list tables, describe them. Read-only unless you say otherwise. Berth doesn't host the database; this connects to yours, and nothing else."
+description: "Query a PostgreSQL database you point it at: run SQL, list tables, describe them. Read-only unless you say otherwise. Teraa doesn't host the database; this connects to yours, and nothing else."
 
 capabilities:
   # Where your database is: edit this. Through the egress proxy, exactly this

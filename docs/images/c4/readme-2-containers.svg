@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 900" width="1100" height="900" role="img" aria-label="Berth: containers (C4 level 2)">
-<title>Berth: containers (C4 level 2)</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 900" width="1100" height="900" role="img" aria-label="Teraa: containers (C4 level 2)">
+<title>Teraa: containers (C4 level 2)</title>
 <style>
   text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
   .ln { stroke: #57606a; }
@@ -22,7 +22,7 @@
   <marker id="arrow-start" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker>
 </defs>
 <rect x="20" y="230" width="820" height="610" rx="14" fill="none" class="bd" stroke-width="1.5" stroke-dasharray="7 5"/>
-<text x="36" y="826" class="bl" font-size="13.5" font-weight="700">Berth</text>
+<text x="36" y="826" class="bl" font-size="13.5" font-weight="700">Teraa</text>
 <text x="36" y="826" dx="44" class="bl" font-size="12">[Software System]</text>
 <rect x="45" y="520" width="520" height="260" rx="14" fill="none" class="bd" stroke-width="1.5" stroke-dasharray="7 5"/>
 <text x="61" y="766" class="bl" font-size="13.5" font-weight="700">Sandbox</text>
@@ -86,7 +86,7 @@
 <rect x="300" y="270" width="330" height="140" rx="10" fill="#438dd5" stroke="#3c7fc0" stroke-width="1.5"/>
 <text x="465" y="306" text-anchor="middle" dominant-baseline="middle" fill="#ffffff">
 <tspan x="465" font-size="15.5" font-weight="700">berth CLI</tspan>
-<tspan x="465" dy="17" font-size="11.5" opacity="0.85">[Container: Node.js, @earthos-man/cli]</tspan>
+<tspan x="465" dy="17" font-size="11.5" opacity="0.85">[Container: Node.js, @teraa/cli]</tspan>
 <tspan x="465" dy="20" font-size="12.5">Every command. The MCP server, and the host</tspan>
 <tspan x="465" dy="17" font-size="12.5">side of every sandbox: bundles apps, boots</tspan>
 <tspan x="465" dy="17" font-size="12.5">and stops sandboxes</tspan>

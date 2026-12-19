@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { createFileAuditSink, createMemoryAuditSink, readAuditFile, verifyAuditChain, type Actor, type AuditSink } from "@earthos-man/audit";
-import type { BootEvidence } from "@earthos-man/docker-orchestrator";
+import { createFileAuditSink, createMemoryAuditSink, readAuditFile, verifyAuditChain, type Actor, type AuditSink } from "@teraa/audit";
+import type { BootEvidence } from "@teraa/docker-orchestrator";
 import { auditReason, createRunAudit, MAX_REASON_CHARS, newRunId, recordedBootEvidence, SANDBOX_BOOT_ACTION, TOOL_CALL_ACTION } from "./run-audit.js";
 
 const actor: Actor = { kind: "agent", id: "test-client", verifiedBy: "self-asserted" };

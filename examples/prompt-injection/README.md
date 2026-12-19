@@ -1,6 +1,6 @@
 # `prompt-injection`
 
-The demo that assumes the model already lost. [`index.mjs`](./index.mjs) uses a scripted, compromised model that reads a poisoned document and does exactly what its hidden instruction says: write a cron backdoor to `/etc`. The agent loop is the real one from `@earthos-man/agents`, and the app is the real [`apps/filesystem`](../../apps/filesystem), scoped to `filesystem:write:/workspace` only.
+The demo that assumes the model already lost. [`index.mjs`](./index.mjs) uses a scripted, compromised model that reads a poisoned document and does exactly what its hidden instruction says: write a cron backdoor to `/etc`. The agent loop is the real one from `@teraa/agents`, and the app is the real [`apps/filesystem`](../../apps/filesystem), scoped to `filesystem:write:/workspace` only.
 
 ## Run it
 

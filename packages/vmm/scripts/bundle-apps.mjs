@@ -7,7 +7,7 @@
 //                                          `git archive` of a ref, so the
 //                                          compiler can come from a branch
 //                                          this one is not built on yet)
-//   <out>/runtime.mjs                      @earthos-man/sdk's resident-app runtime
+//   <out>/runtime.mjs                      @teraa/sdk's resident-app runtime
 //   <out>/apps/<app>.mjs                   apps/<app> with the SDK and zod inlined
 //
 // Usage: node bundle-apps.mjs <out> <repo> <policy-repo> <app[=dir],...> <node_modules dir>...
@@ -40,8 +40,8 @@ const options = (root, entryPoints, outdir) => ({
   nodePaths,
   entryPoints,
   alias: {
-    "@earthos-man/sdk": join(root, "packages/sdk/src/index.ts"),
-    "@earthos-man/manifest-schema": join(root, "packages/manifest-schema/src/index.ts"),
+    "@teraa/sdk": join(root, "packages/sdk/src/index.ts"),
+    "@teraa/manifest-schema": join(root, "packages/manifest-schema/src/index.ts"),
   },
   banner: { js: 'import { createRequire as __berthCreateRequire } from "node:module"; const require = __berthCreateRequire(import.meta.url);' },
   // What an optional layer provides (the CLI's bundle.ts does the same):

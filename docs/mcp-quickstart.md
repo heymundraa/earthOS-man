@@ -1,4 +1,4 @@
-# Berth as an MCP server (start here)
+# Teraa as an MCP server (start here)
 
 Point the agent you already use (Claude Code, Claude Desktop, Cursor, or any [MCP](https://modelcontextprotocol.io) client) at a sandboxed tool whose permissions the kernel enforces. No framework and no code: one entry in your client's config.
 
@@ -8,7 +8,7 @@ How the bridge works, and its flags: [mcp-bridge-reference.md](./mcp-bridge-refe
 
 ## Context
 
-Your MCP client (Claude Code, Claude Desktop, Cursor or another) starts `berth mcp` as a local server and calls the tools it offers. Behind it is one resident app, running in a sandbox on your machine (a microVM, or Docker where the VM can't run), whose `berth.yml` sets both which tools exist and what the kernel lets them do. Each session is written to Berth's audit trail, which you can read and attest afterwards.
+Your MCP client (Claude Code, Claude Desktop, Cursor or another) starts `berth mcp` as a local server and calls the tools it offers. Behind it is one resident app, running in a sandbox on your machine (a microVM, or Docker where the VM can't run), whose `berth.yml` sets both which tools exist and what the kernel lets them do. Each session is written to Teraa's audit trail, which you can read and attest afterwards.
 
 ## Containers
 
@@ -33,7 +33,7 @@ Follow these steps in order: build the repository, add the server to your client
 - A built checkout of the repository, which holds the apps:
 
 ```bash
-git clone https://github.com/Spyder15/earthOS-man && cd earthOS-man
+git clone https://github.com/Spyder15/teraa && cd teraa
 corepack enable && pnpm install && pnpm build
 ```
 
@@ -50,8 +50,8 @@ Enforcement needs a Landlock kernel. On macOS or Windows, run `node packages/cli
 ### Add it to Claude Code
 
 ```bash
-claude mcp add berth-filesystem -- node /absolute/path/to/earthOS-man/packages/cli/bin/berth.js \
-  mcp --app filesystem --app-dir /absolute/path/to/earthOS-man/apps/filesystem
+claude mcp add berth-filesystem -- node /absolute/path/to/teraa/packages/cli/bin/berth.js \
+  mcp --app filesystem --app-dir /absolute/path/to/teraa/apps/filesystem
 ```
 
 Use absolute paths: the client runs this command from its own working directory, not yours.
@@ -63,8 +63,8 @@ Then ask Claude Code to write a file with the `write_file` tool, and then to wri
 ```bash
 claude mcp add berth-filesystem \
   --env DOCKER_HOST=unix:///Users/<you>/.colima/default/docker.sock \
-  -- node /absolute/path/to/earthOS-man/packages/cli/bin/berth.js \
-  mcp --app filesystem --app-dir /absolute/path/to/earthOS-man/apps/filesystem
+  -- node /absolute/path/to/teraa/packages/cli/bin/berth.js \
+  mcp --app filesystem --app-dir /absolute/path/to/teraa/apps/filesystem
 ```
 
 ### Add it to Claude Desktop, Cursor, or any JSON-configured client
@@ -75,10 +75,10 @@ claude mcp add berth-filesystem \
     "berth-filesystem": {
       "command": "node",
       "args": [
-        "/absolute/path/to/earthOS-man/packages/cli/bin/berth.js",
+        "/absolute/path/to/teraa/packages/cli/bin/berth.js",
         "mcp",
         "--app", "filesystem",
-        "--app-dir", "/absolute/path/to/earthOS-man/apps/filesystem"
+        "--app-dir", "/absolute/path/to/teraa/apps/filesystem"
       ],
       "env": { "DOCKER_HOST": "unix:///Users/<you>/.colima/default/docker.sock" }
     }
@@ -105,7 +105,7 @@ A name that isn't in the manifest is an error. `--only` limits what the bridge e
 ```
 BERTH CAPABILITY DENIAL
 app: filesystem
-manifest: /path/to/earthOS-man/apps/filesystem/berth.yml
+manifest: /path/to/teraa/apps/filesystem/berth.yml
 raw: EACCES: permission denied, open '/etc/berth-should-not-exist.txt'
 denied: open(2) on /etc/berth-should-not-exist.txt (EACCES: permission denied)
 denied-by: the kernel — a Landlock ruleset compiled from "filesystem"'s berth.yml and applied before the app's first line ran
@@ -142,7 +142,7 @@ Afterwards, even once the sandbox has stopped:
 berth audit list --decision denied                     # what the sandbox refused
 berth audit verify                                     # the trail hasn't been edited
 berth attest mcp-filesystem-20260928T101500Z-3fa2c1 --out session.json
-node scripts/verify-attestation.mjs session.json       # anyone can check it, no Berth install
+node scripts/verify-attestation.mjs session.json       # anyone can check it, no Teraa install
 ```
 
 The record says which calls the session made, which policies were enforced, and whether the kernel was enforcing them (`ACTIVE`) or not (`NOT_ENFORCED`). Only which export was called, when and with what outcome is recorded, not inputs or outputs. Use `--run-id` to choose the id, `--no-audit` to turn it off. See [audit](./audit-reference.md) and [attestation](./attestation-reference.md).

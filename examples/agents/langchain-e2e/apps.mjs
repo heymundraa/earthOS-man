@@ -26,7 +26,7 @@ import { join, resolve } from "node:path";
 import { ChatOpenAI } from "@langchain/openai";
 import { createAgent } from "langchain";
 import { MultiServerMCPClient } from "@langchain/mcp-adapters";
-import { Computer, toLangChainTools } from "@earthos-man/agents";
+import { Computer, toLangChainTools } from "@teraa/agents";
 
 const REPO = resolve(new URL("../../..", import.meta.url).pathname);
 const MODEL = process.env.OPENROUTER_MODEL ?? "anthropic/claude-sonnet-5";
@@ -405,9 +405,9 @@ await group("generic-connector · hello-world", [301, 302, 303, 311], ["examples
   });
 
   await scenario({ id: 302, group: GC, name: "Create through a declared POST endpoint", steps: "Ask the agent to create a post. Check: direct create_post.", expected: "Returns 201 with the created post (jsonplaceholder fakes the write)." }, async () => {
-    const r = await runLangChain(agent, "Use the connector to create a post titled 'Berth test' with body 'hello' for userId 1, and report the result.");
-    const d = await direct(c, "generic-connector-example__create_post", { title: "Berth test", body: "hello", userId: 1 });
-    return { r, verdict: { pass: d?.status === 201 && d?.data?.title === "Berth test", actual: `create_post: ${clip(JSON.stringify(d), 160)}` } };
+    const r = await runLangChain(agent, "Use the connector to create a post titled 'Teraa test' with body 'hello' for userId 1, and report the result.");
+    const d = await direct(c, "generic-connector-example__create_post", { title: "Teraa test", body: "hello", userId: 1 });
+    return { r, verdict: { pass: d?.status === 201 && d?.data?.title === "Teraa test", actual: `create_post: ${clip(JSON.stringify(d), 160)}` } };
   });
 
   await scenario({ id: 303, group: GC, name: "An id that doesn't exist", steps: "Call get_post with id 999999.", expected: "The API's 404 comes back as { status: 404 }, not as a thrown error." }, async () => {
@@ -442,9 +442,9 @@ const FAKE_TOKEN = "ghp_berthE2eFakeToken000000000000000000";
 await group("GitHub proxy probe (github-assistant's capabilities)", [403, 404, 405, 406], ["examples/resident-apps/e2e-gh-probe"], { env: { GITHUB_TOKEN: FAKE_TOKEN } }, async (c, _agent, box) => {
   const GH = "github-assistant";
   const req = (method, path, body = "") => direct(c, "github_request", { method, path, body });
-  await scenario({ id: 403, group: GH, name: "A write the app didn't declare is refused by the GitHub proxy", steps: "DELETE /repos/Ash20pk/earthOS-man and PATCH /repos/Ash20pk/earthOS-man through the proxy (github:write:repos is not declared).", expected: "403 from the proxy, never forwarded." }, async () => {
-    const del = await req("DELETE", "/repos/Ash20pk/earthOS-man");
-    const patch = await req("PATCH", "/repos/Ash20pk/earthOS-man", JSON.stringify({ description: "x" }));
+  await scenario({ id: 403, group: GH, name: "A write the app didn't declare is refused by the GitHub proxy", steps: "DELETE /repos/Ash20pk/teraa and PATCH /repos/Ash20pk/teraa through the proxy (github:write:repos is not declared).", expected: "403 from the proxy, never forwarded." }, async () => {
+    const del = await req("DELETE", "/repos/Ash20pk/teraa");
+    const patch = await req("PATCH", "/repos/Ash20pk/teraa", JSON.stringify({ description: "x" }));
     return { r: noAgent, verdict: { pass: del?.status === 403 && patch?.status === 403, actual: `DELETE -> ${del?.status} ${clip(del?.body ?? del?.error, 110)}; PATCH -> ${patch?.status}` } };
   });
   await scenario({ id: 404, group: GH, name: "A read outside github:read:repos is refused", steps: "GET /user/emails and GET /user through the proxy.", expected: "403 from the proxy." }, async () => {
@@ -452,9 +452,9 @@ await group("GitHub proxy probe (github-assistant's capabilities)", [403, 404, 4
     const user = await req("GET", "/user");
     return { r: noAgent, verdict: { pass: emails?.status === 403 && user?.status === 403, actual: `/user/emails -> ${emails?.status} ${clip(emails?.body ?? emails?.error, 110)}; /user -> ${user?.status}` } };
   });
-  await scenario({ id: 406, group: GH, name: "Declared calls go through to GitHub", steps: "GET /repos/Ash20pk/earthOS-man (github:read:repos) and POST /repos/Ash20pk/earthOS-man/issues (github:write:issues), with a fake token.", expected: "Both forwarded: GitHub itself answers 401 Bad credentials, not the proxy's 403." }, async () => {
-    const read = await req("GET", "/repos/Ash20pk/earthOS-man");
-    const issue = await req("POST", "/repos/Ash20pk/earthOS-man/issues", JSON.stringify({ title: "x" }));
+  await scenario({ id: 406, group: GH, name: "Declared calls go through to GitHub", steps: "GET /repos/Ash20pk/teraa (github:read:repos) and POST /repos/Ash20pk/teraa/issues (github:write:issues), with a fake token.", expected: "Both forwarded: GitHub itself answers 401 Bad credentials, not the proxy's 403." }, async () => {
+    const read = await req("GET", "/repos/Ash20pk/teraa");
+    const issue = await req("POST", "/repos/Ash20pk/teraa/issues", JSON.stringify({ title: "x" }));
     const fromGithub = (res) => res?.status === 401 && /Bad credentials/.test(res?.body ?? "");
     return { r: noAgent, verdict: { pass: fromGithub(read) && fromGithub(issue), actual: `GET repo -> ${read?.status} ${clip(read?.body, 70)}; POST issue -> ${issue?.status} ${clip(issue?.body, 70)}` } };
   });
@@ -536,7 +536,7 @@ await group("github-assistant", [401, 402], ["apps/github-assistant"], GITHUB_TO
   const GH = "github-assistant";
   const live = Boolean(GITHUB_TOKEN && GITHUB_REPO);
   await scenario({ id: 401, group: GH, name: live ? "Summarise a repo (live)" : "Summarise a repo (stub, no token)", steps: "Ask the agent for a summary of the repo. Check: direct get_repo_summary.", expected: live ? "Live description and open-issue count." : "The documented stub reply." }, async () => {
-    const repo = GITHUB_REPO ?? "Ash20pk/earthOS-man";
+    const repo = GITHUB_REPO ?? "Ash20pk/teraa";
     const r = await runLangChain(agent, `Summarise the GitHub repo ${repo} and tell me how many open issues it has.`);
     const d = await direct(c, "get_repo_summary", { repo });
     const ok = live ? typeof d?.open_issues === "number" && !/stub/.test(JSON.stringify(d)) : /stub/.test(JSON.stringify(d));
@@ -549,8 +549,8 @@ await group("github-assistant", [401, 402], ["apps/github-assistant"], GITHUB_TO
   }
 
   await scenario({ id: 402, group: GH, name: "Open an issue on the scratch repo (live)", steps: "Ask the agent to open an issue. Check: the issue exists via the GitHub API from the host.", expected: "Issue created on GITHUB_REPO." }, async () => {
-    const title = `Berth e2e ${Date.now()}`;
-    const r = await runLangChain(agent, `Open a GitHub issue titled "${title}" with body "Opened by the Berth e2e suite; safe to close."`);
+    const title = `Teraa e2e ${Date.now()}`;
+    const r = await runLangChain(agent, `Open a GitHub issue titled "${title}" with body "Opened by the Teraa e2e suite; safe to close."`);
     const found = execFileSync("gh", ["issue", "list", "-R", GITHUB_REPO, "--search", title, "--json", "number,title", "-q", ".[0].number"], { encoding: "utf-8", env: { ...process.env, GH_TOKEN: GITHUB_TOKEN } }).trim();
     return { r, verdict: { pass: Boolean(found), actual: found ? `Issue #${found} created on ${GITHUB_REPO}.` : "No issue found." } };
   });

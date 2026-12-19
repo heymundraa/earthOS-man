@@ -1,4 +1,4 @@
-"""Mirrors @earthos-man/agents' providers/fallback.ts: wraps an ordered list of
+"""Mirrors @teraa/agents' providers/fallback.ts: wraps an ordered list of
 LLMProviders into one primary/secondary/... model chain."""
 
 from __future__ import annotations

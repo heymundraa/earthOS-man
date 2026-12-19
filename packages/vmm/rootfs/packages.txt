@@ -1,4 +1,4 @@
-# apk packages added to the Alpine 3.24.2 minirootfs for the Berth base rootfs.
+# apk packages added to the Alpine 3.24.2 minirootfs for the Teraa base rootfs.
 # One per line; versions resolved at build time are recorded in the image's
 # build-inputs.json (and the apk database inside the image).
 nodejs

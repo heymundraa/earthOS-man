@@ -81,7 +81,7 @@ export const ResourcesSpec = z
   })
   .default({});
 
-export const BerthManifestSchema = z
+export const TeraaManifestSchema = z
   .object({
     name: z.string().regex(/^[a-z0-9-]+$/, "name must be lowercase alphanumeric with dashes"),
     version: z.string().regex(/^\d+\.\d+\.\d+$/, "version must be semver (x.y.z)"),
@@ -89,7 +89,7 @@ export const BerthManifestSchema = z
     description: z.string().default(""),
     /**
      * The language the app's code is written in, which decides the runtime
-     * that starts it: `node` (@earthos-man/sdk) or `python` (earthos-sdk,
+     * that starts it: `node` (@teraa/sdk) or `python` (teraa-sdk,
      * packages/sdk-python). Default node, so every existing manifest means
      * what it meant.
      */
@@ -102,7 +102,7 @@ export const BerthManifestSchema = z
     /**
      * Declares this app as its Computer's governance authority: every other
      * app's tool calls get routed through this app's `evaluate_action` export
-     * first (enforced by @earthos-man/agents' Computer, not the kernel — see
+     * first (enforced by @teraa/agents' Computer, not the kernel — see
      * docs/governance-reference.md). Default false. At most one app per
      * Computer may set this to true.
      */
@@ -140,7 +140,7 @@ export const BerthManifestSchema = z
     });
 
     // on_install entries become lines in a generated shell script that runs
-    // as a Docker build layer (see @earthos-man/docker-orchestrator's
+    // as a Docker build layer (see @teraa/docker-orchestrator's
     // stageOnInstallScript()). The script file is what keeps this from being
     // a Dockerfile-injection surface, so these checks are about a command
     // being a *command* rather than about escaping: an empty or
@@ -164,7 +164,7 @@ export const BerthManifestSchema = z
     }
   });
 
-export type BerthManifest = z.infer<typeof BerthManifestSchema>;
+export type TeraaManifest = z.infer<typeof TeraaManifestSchema>;
 export type ExportSpecType = z.infer<typeof ExportSpec>;
 export type JsonPrimitiveTypeName = z.infer<typeof JsonPrimitiveType>;
 export type GovernanceSpecType = z.infer<typeof GovernanceSpec>;

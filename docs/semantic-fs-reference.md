@@ -56,7 +56,7 @@ Each file in the index is scored two ways against the query:
 
 A file is returned if it has at least one keyword hit or a similarity of at least `0.2`. It's ranked by keyword points plus similarity, so **any keyword hit outranks a purely semantic match.** Exact names and authors win; files that only match by meaning rank among themselves by similarity.
 
-The embedding model is `Xenova/all-MiniLM-L6-v2` (384 dimensions), run inside `@earthos-man/sdk`. Its weights are downloaded when the SDK is installed, never at runtime. If they're missing or fail to load, search falls back to keywords only and logs why.
+The embedding model is `Xenova/all-MiniLM-L6-v2` (384 dimensions), run inside `@teraa/sdk`. Its weights are downloaded when the SDK is installed, never at runtime. If they're missing or fail to load, search falls back to keywords only and logs why.
 
 ## Code
 
@@ -75,7 +75,7 @@ Then write ordinary files there, and tag and search them through `ctx.semanticFs
 ```ts
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { SemanticFsClient } from "@earthos-man/sdk";
+import type { SemanticFsClient } from "@teraa/sdk";
 
 let semanticFs: SemanticFsClient | undefined;
 

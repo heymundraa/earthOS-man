@@ -1,13 +1,13 @@
 import { Command, Flags } from "@oclif/core";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { generateSelfSignedCerts } from "@earthos-man/tls";
+import { generateSelfSignedCerts } from "@teraa/tls";
 
 const DEFAULT_DIR = join(homedir(), ".berth", "tls");
 
 export default class TlsInit extends Command {
   static override description =
-    "Mint a local CA and server certificate for running Berth's servers over HTTPS in development or on a closed network";
+    "Mint a local CA and server certificate for running Teraa's servers over HTTPS in development or on a closed network";
   static override examples = [
     "<%= config.bin %> tls init",
     "<%= config.bin %> tls init --host registry.internal --host 10.0.0.7",

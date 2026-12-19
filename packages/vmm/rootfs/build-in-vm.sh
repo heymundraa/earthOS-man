@@ -1,7 +1,7 @@
 #!/bin/sh
 # Runs INSIDE the image builder (scripts/common.sh run_builder: a libkrun
 # builder VM with TSI on so apk works, or a container on a Linux runner; the
-# pinned Alpine root either way). Assembles the Berth base rootfs on an ext4 scratch
+# pinned Alpine root either way). Assembles the Teraa base rootfs on an ext4 scratch
 # volume as guest root, so every file is owned by a real guest uid, and packs
 # it into a read-only erofs image.
 #   /in  (read-only): alpine-minirootfs.tar.gz, packages.txt, extra-packages,
@@ -38,7 +38,7 @@ apk --root "$R" info -v 2>/dev/null | sort > /out/packages.lock
 # kernel mounts devtmpfs over it.
 find "$R/dev" -mindepth 1 ! -type c ! -type b ! -type d -exec rm -f {} +
 
-# Berth's files (agent-init, berth-init, sdk-node, ...), then identities.
+# Teraa's files (agent-init, berth-init, sdk-node, ...), then identities.
 # cp -a keeps modes; the owner it keeps is the host user's (virtio-fs, or a
 # bind mount), on the copied files and on the existing directories it lands
 # in, so reset every path that came from /in/files to root.

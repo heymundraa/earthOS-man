@@ -1,19 +1,19 @@
-# Building with `@earthos-man/agents`
+# Building with `@teraa/agents`
 
-`@earthos-man/agents` is an agent framework built on Berth: you boot a sandbox, load it with resident apps, and every app export becomes a tool for the LLM you plug in. You don't need it to use Berth; [your existing framework](./why-berth.md#use-it-from-your-existing-framework) works too. Full API: [agents reference](./agents-reference.md).
+`@teraa/agents` is an agent framework built on Teraa: you boot a sandbox, load it with resident apps, and every app export becomes a tool for the LLM you plug in. You don't need it to use Teraa; [your existing framework](./why-berth.md#use-it-from-your-existing-framework) works too. Full API: [agents reference](./agents-reference.md).
 
 It lives in [`experimental/`](../experimental/README.md): frozen, bug and security fixes only. It isn't published to npm; releases ship the sandbox only. Use it from a clone of this repo.
 
 ## Context
 
-You write the agent in Node.js. The LLM you plug in decides which tool to call; the tools are the exports of resident apps running in a Berth OS, each under its own kernel-enforced policy. Python programs can use the same sandbox through the [Python agents reference](./agents-python-reference.md).
+You write the agent in Node.js. The LLM you plug in decides which tool to call; the tools are the exports of resident apps running in a Teraa OS, each under its own kernel-enforced policy. Python programs can use the same sandbox through the [Python agents reference](./agents-python-reference.md).
 
 ## Containers
 
-Your agent code runs in your own process and calls the LLM provider. The tools run in a Berth OS: a Docker container that the framework boots for you, or one you started earlier with `berth os up`. A networked crew adds one container per peer, on your machine or on a remote fleet. The [agents reference](./agents-reference.md#containers) shows how they connect.
+Your agent code runs in your own process and calls the LLM provider. The tools run in a Teraa OS: a Docker container that the framework boots for you, or one you started earlier with `berth os up`. A networked crew adds one container per peer, on your machine or on a remote fleet. The [agents reference](./agents-reference.md#containers) shows how they connect.
 
-### What is a Berth OS?
-A Berth OS is the sandbox your agent's tools run in: a Docker container loaded with one or more resident apps, each enforced separately by the kernel, sharing a context bus and a semantic filesystem. In code it's the `Computer` class. [Berth OS reference](./berth-os-reference.md) covers what's inside.
+### What is a Teraa OS?
+A Teraa OS is the sandbox your agent's tools run in: a Docker container loaded with one or more resident apps, each enforced separately by the kernel, sharing a context bus and a semantic filesystem. In code it's the `Computer` class. [Teraa OS reference](./berth-os-reference.md) covers what's inside.
 
 By default, every `runAgent()` or `createAgent({ apps })` boots a fresh one, which costs seconds on every run. During development, boot it once with `berth os up` and reconnect in milliseconds:
 
@@ -38,7 +38,7 @@ The [agents reference](./agents-reference.md) covers the other shapes (`parallel
 `Crew.networked()` makes each peer a full agent on its own computer. `bootNetworkedAgent()` boots one `Computer` per peer, with its own apps and its own agent loop, on a shared Docker network. The manager gets one delegation tool per peer:
 
 ```ts
-import { Agent, Crew, createOpenAIProvider, bootNetworkedAgent } from "@earthos-man/agents";
+import { Agent, Crew, createOpenAIProvider, bootNetworkedAgent } from "@teraa/agents";
 
 const filer = await bootNetworkedAgent({ name: "filer", apps: ["apps/filesystem"], llm: { provider: "openai", apiKeyEnvVar: "OPENAI_API_KEY" } });
 const notetaker = await bootNetworkedAgent({ name: "notetaker", apps: ["apps/notes"], llm: { provider: "openai", apiKeyEnvVar: "OPENAI_API_KEY" } });
@@ -58,11 +58,11 @@ Peers can run remotely too. `bootNetworkedAgent({ fleet: { adapter, port } })` d
 Inside a run, `Crew` composes agents ([above](#multi-agent-architecture)), and the governance gate decides, call by call, whether a tool call runs.
 
 ### Governance and scoping
-Capabilities decide what a single app can do ([available capabilities](./kernel-enforcement.md#available-capabilities)). Governance decides, call by call, whether a tool call runs at all: one app reviews every other app's calls in the same Berth OS.
+Capabilities decide what a single app can do ([available capabilities](./kernel-enforcement.md#available-capabilities)). Governance decides, call by call, whether a tool call runs at all: one app reviews every other app's calls in the same Teraa OS.
 
 To write a governance app, declare `governs: true` in its `berth.yml` and export `evaluate_action({ app, export, input }) -> { allowed, reason }`. Load it into the computer with the other apps; every other app's calls then go through it. An app opts out with `governance: { exempt: true }`.
 
-- **What's gated:** tool calls through a `Computer` (including MCP tools, as `mcp:<server>`, and delegation to another agent, as `agent:<name>`), and calls that reach an app another way (`berth rpc`, `berth mcp`, the HTTP RPC bridge, another app's socket), checked inside the sandbox by `@earthos-man/sdk`.
+- **What's gated:** tool calls through a `Computer` (including MCP tools, as `mcp:<server>`, and delegation to another agent, as `agent:<name>`), and calls that reach an app another way (`berth rpc`, `berth mcp`, the HTTP RPC bridge, another app's socket), checked inside the sandbox by `@teraa/sdk`.
 - **Fails closed:** if `evaluate_action` errors or times out, the call is refused. At the `Computer` you can pass `governance: { mode: "fail-open" }` where availability matters more.
 - **Not kernel enforcement:** it's a policy layer, and root on the host can bypass it.
 
@@ -70,11 +70,11 @@ Full contract: [governance reference](./governance-reference.md).
 
 ## Code
 
-### Building a Berth Agent
+### Building a Teraa Agent
 Build the computer first, then the agent on top of it. Load whichever resident apps the agent needs; first-party and custom apps mix freely.
 
 ```ts
-import { Computer, createAgent } from "@earthos-man/agents";
+import { Computer, createAgent } from "@teraa/agents";
 
 const computer = await Computer.boot({
   apps: ["apps/filesystem", "./my-custom-app"],
@@ -107,7 +107,7 @@ If you don't need to share or scope the computer, let the framework build it fro
 `runAgent()` boots, runs one task and cleans up:
 
 ```ts
-import { runAgent } from "@earthos-man/agents";
+import { runAgent } from "@teraa/agents";
 
 const result = await runAgent({
   apps: "apps/filesystem",
@@ -118,7 +118,7 @@ const result = await runAgent({
 `createAgent({ apps })` keeps the agent and computer around for more than one turn:
 
 ```ts
-import { createAgent, createAnthropicProvider } from "@earthos-man/agents";
+import { createAgent, createAnthropicProvider } from "@teraa/agents";
 
 const { agent, computer } = await createAgent({
   apps: ["apps/filesystem"],

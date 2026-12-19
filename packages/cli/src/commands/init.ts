@@ -1,5 +1,5 @@
 import { Args, Command, Flags } from "@oclif/core";
-import { applyClientTls } from "@earthos-man/tls";
+import { applyClientTls } from "@teraa/tls";
 import { input, select } from "@inquirer/prompts";
 import { cp, readFile, writeFile, readdir, stat, mkdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
@@ -12,7 +12,7 @@ import { createGunzip } from "node:zlib";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { parse as parseYaml, stringify as stringifyYaml } from "yaml";
-import { loadManifest } from "@earthos-man/manifest-schema";
+import { loadManifest } from "@teraa/manifest-schema";
 import { sdkDependency } from "../util/sdk-dependency.js";
 import { SCAFFOLD_BUILD_APPROVALS } from "../util/build-approvals.js";
 
@@ -107,7 +107,7 @@ export default class Init extends Command {
 }
 
 /**
- * Points the scaffolded project's `@earthos-man/sdk` dependency at something that
+ * Points the scaffolded project's `@teraa/sdk` dependency at something that
  * installs outside this monorepo: the vendored SDK bundle when the CLI runs
  * from a checkout, or the published SDK at the CLI's own version when it was
  * installed from npm (see util/sdk-dependency.ts). The templates' placeholder
@@ -115,7 +115,7 @@ export default class Init extends Command {
  * registry) is always replaced.
  */
 async function vendorSdk(targetDir: string): Promise<void> {
-  const sdkEntryPath = fileURLToPath(import.meta.resolve("@earthos-man/sdk"));
+  const sdkEntryPath = fileURLToPath(import.meta.resolve("@teraa/sdk"));
   const sdkPkgRoot = dirname(dirname(sdkEntryPath)); // dist/index.js -> dist -> package root
   const { spec, tarballPath } = sdkDependency(sdkPkgRoot);
 
@@ -127,8 +127,8 @@ async function vendorSdk(targetDir: string): Promise<void> {
 
   const pkgJsonPath = join(targetDir, "package.json");
   const pkgJson = JSON.parse(await readFile(pkgJsonPath, "utf-8")) as { dependencies?: Record<string, string> };
-  if (pkgJson.dependencies?.["@earthos-man/sdk"]) {
-    pkgJson.dependencies["@earthos-man/sdk"] = spec;
+  if (pkgJson.dependencies?.["@teraa/sdk"]) {
+    pkgJson.dependencies["@teraa/sdk"] = spec;
     await writeFile(pkgJsonPath, JSON.stringify(pkgJson, null, 2) + "\n");
   }
 

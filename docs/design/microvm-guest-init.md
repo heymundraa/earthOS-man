@@ -12,9 +12,9 @@ The spike booted apps/notes in a microVM with a shell script (`guest/berth-init.
 
 ## Context
 
-berth-init runs inside a Berth microVM. On the host, `berth-vmm` boots the guest with libkrun. In the guest, berth-init is PID 1 and starts everything else: context-bus-daemon, and each app under agent-init. The host reaches the guest only through vsock ports that berth-init listens on, for control, logs and each app's RPC. `scripts/e2e-guest-init.mjs` is the reference host side.
+berth-init runs inside a Teraa microVM. On the host, `berth-vmm` boots the guest with libkrun. In the guest, berth-init is PID 1 and starts everything else: context-bus-daemon, and each app under agent-init. The host reaches the guest only through vsock ports that berth-init listens on, for control, logs and each app's RPC. `scripts/e2e-guest-init.mjs` is the reference host side.
 
-For where the microVM sits in Berth, see [`../local-vm.md`](../local-vm.md) and the [README](../../README.md#level-2-containers).
+For where the microVM sits in Teraa, see [`../local-vm.md`](../local-vm.md) and the [README](../../README.md#level-2-containers).
 
 ## Containers
 

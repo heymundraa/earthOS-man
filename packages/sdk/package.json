@@ -1,5 +1,5 @@
 {
-  "name": "@earthos-man/sdk",
+  "name": "@teraa/sdk",
   "version": "0.3.1",
   "description": "Resident app SDK: defineApp(), lifecycle hooks, context bus client — runs inside the sandbox",
   "type": "module",
@@ -28,14 +28,14 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Spyder15/earthOS-man.git",
+    "url": "https://github.com/Spyder15/teraa.git",
     "directory": "packages/sdk"
   },
-  "homepage": "https://github.com/Spyder15/earthOS-man#readme",
+  "homepage": "https://github.com/Spyder15/teraa#readme",
   "bugs": {
-    "url": "https://github.com/Spyder15/earthOS-man/issues"
+    "url": "https://github.com/Spyder15/teraa/issues"
   },
-  "author": "Berth Contributors",
+  "author": "Teraa Contributors",
   "keywords": [
     "ai-agents",
     "resident-app",
@@ -58,14 +58,14 @@
     "prepublishOnly": "pnpm run build"
   },
   "dependencies": {
-    "@earthos-man/manifest-schema": "workspace:*",
+    "@teraa/manifest-schema": "workspace:*",
     "@xenova/transformers": "2.17.2",
     "protobufjs": "^8.8.0",
     "undici": "^8.11.2",
     "zod": "^4.6.5"
   },
   "devDependencies": {
-    "@earthos-man/tls": "workspace:*",
+    "@teraa/tls": "workspace:*",
     "@types/node": "^26.6.2",
     "esbuild": "^0.28.2",
     "typescript": "^7.0.2"

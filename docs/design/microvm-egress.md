@@ -10,7 +10,7 @@ Status and evidence are at the end (Results). berth-vmm does not read manifests:
 
 An app in a microVM sandbox that declares `network:host:<pattern>` or `browser:navigate:<pattern>` reaches the internet this way and no other. The app and the egress broker run in the guest. On the host, the CLI starts `berth-vmm` with the sandbox's allowlist, and berth-vmm's dialer is the only code that connects to the declared internet hosts.
 
-The broker's container behaviour, and what a host pattern covers, are in [`../egress-broker-reference.md`](../egress-broker-reference.md). For where the microVM sits in Berth, see [`../local-vm.md`](../local-vm.md).
+The broker's container behaviour, and what a host pattern covers, are in [`../egress-broker-reference.md`](../egress-broker-reference.md). For where the microVM sits in Teraa, see [`../local-vm.md`](../local-vm.md).
 
 ## Containers
 

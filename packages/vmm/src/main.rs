@@ -1,8 +1,8 @@
-// berth-vmm: launcher that runs one Berth sandbox inside a libkrun microVM.
+// berth-vmm: launcher that runs one Teraa sandbox inside a libkrun microVM.
 //
 // One process per VM (HVF allows one VM per process). The VM gets:
 //   - a fixed vCPU count and RAM size,
-//   - the pinned Berth kernel (--kernel, checked against kernel/manifest-<arch>.toml),
+//   - the pinned Teraa kernel (--kernel, checked against kernel/manifest-<arch>.toml),
 //   - a root filesystem: a content-addressed read-only image (--rootfs), or a
 //     host directory over virtio-fs (--root, builder VMs),
 //   - optionally a per-sandbox writable state disk (--state),
@@ -269,7 +269,7 @@ fn parse(argv: Vec<String>) -> Opts {
         die("need exactly one of --rootfs IMG or --root DIR");
     }
     if o.kernel.is_some() == o.libkrunfw_kernel {
-        die("need exactly one of --kernel IMG (the pinned Berth kernel) or --libkrunfw-kernel (builder VMs)");
+        die("need exactly one of --kernel IMG (the pinned Teraa kernel) or --libkrunfw-kernel (builder VMs)");
     }
     if o.state_size_mib == 0 {
         die("--state-size must be > 0");

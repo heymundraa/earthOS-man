@@ -16,7 +16,7 @@ import { PassThrough } from "node:stream";
 import { PROBE_CHECK_IDS } from "../checks.mjs";
 
 // The same node:22-alpine digest packages/docker-orchestrator/docker/base.Dockerfile
-// pins, so this runs the identical userland Berth's own image is built on —
+// pins, so this runs the identical userland Teraa's own image is built on —
 // one less difference between the two columns.
 const IMAGE = "node:22-alpine@sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32";
 const CONTAINER_NAME = "berth-bench-docker";
@@ -51,7 +51,7 @@ export const harness = {
     const docker = new Docker();
     await docker.getContainer(CONTAINER_NAME).remove({ force: true }).catch(() => {});
     // `docker run` pulls a missing image; the API's createContainer does not.
-    // A dev machine has this one from building Berth's base image, a fresh
+    // A dev machine has this one from building Teraa's base image, a fresh
     // CI runner doesn't, and the baseline failed there before running a check.
     await docker.getImage(IMAGE).inspect().catch(async () => {
       log(`pulling ${IMAGE}`);

@@ -1,5 +1,5 @@
 {
-  "name": "@earthos-man/bench",
+  "name": "@teraa/bench",
   "version": "0.1.0",
   "private": true,
   "description": "The containment benchmark: one probe, several sandboxes, a generated scorecard",
@@ -9,8 +9,8 @@
     "bench:local": "node run.mjs --harness docker,berth,berth-weakened"
   },
   "dependencies": {
-    "@earthos-man/docker-orchestrator": "workspace:*",
-    "@earthos-man/manifest-schema": "workspace:*",
+    "@teraa/docker-orchestrator": "workspace:*",
+    "@teraa/manifest-schema": "workspace:*",
     "dockerode": "^5.0.1"
   }
 }

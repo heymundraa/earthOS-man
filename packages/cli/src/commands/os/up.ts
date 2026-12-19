@@ -2,7 +2,7 @@ import { Args, Command, Flags } from "@oclif/core";
 import { resolve } from "node:path";
 import { randomBytes } from "node:crypto";
 import Docker from "dockerode";
-import { startContainer, writeOsState, readOsState } from "@earthos-man/docker-orchestrator";
+import { startContainer, writeOsState, readOsState } from "@teraa/docker-orchestrator";
 import { buildOsImage } from "../../util/build.js";
 import {
   loadOsConfigFile,
@@ -17,7 +17,7 @@ import { describeEnvNames, readEnvFlags, undeclaredEnvNames } from "../../util/e
 
 export default class OsUp extends Command {
   static override description =
-    "Boot a long-lived Berth OS (one or more resident apps) that agent code can connect to instantly instead of paying build+boot cost on every run — see docs/berth-os-reference.md";
+    "Boot a long-lived Teraa OS (one or more resident apps) that agent code can connect to instantly instead of paying build+boot cost on every run — see docs/berth-os-reference.md";
 
   static override args = {
     name: Args.string({ description: "name for this OS instance — used by `berth os down`/`status` and Computer.connect()/createAgent({ connect })" }),
@@ -35,7 +35,7 @@ export default class OsUp extends Command {
     network: Flags.string({ description: "join a Docker network (see Crew.networked())" }),
     "http-rpc": Flags.boolean({
       description:
-        "expose @earthos-man/sdk's HTTP RPC bridge on a host port, for a process with no Docker API access (e.g. a Python client via berth_agents.Computer.connect()) to call this OS's exports over plain HTTP+bearer-token instead of docker exec",
+        "expose @teraa/sdk's HTTP RPC bridge on a host port, for a process with no Docker API access (e.g. a Python client via berth_agents.Computer.connect()) to call this OS's exports over plain HTTP+bearer-token instead of docker exec",
     }),
     env: Flags.string({
       multiple: true,
@@ -178,11 +178,11 @@ export default class OsUp extends Command {
 /**
  * A published Docker port can accept TCP connections before the resident
  * app inside has actually finished booting far enough to call
- * startHttpRpcServer() — same reasoning as @earthos-man/agents' computer.ts's own
+ * startHttpRpcServer() — same reasoning as @teraa/agents' computer.ts's own
  * checkHttpRpcHealth()/withReadyRetry(), reimplemented here in the CLI
- * rather than importing it, since @earthos-man/cli depending on @earthos-man/agents just
+ * rather than importing it, since @teraa/cli depending on @teraa/agents just
  * for a 15-line retry loop isn't worth the coupling (unlike `berth eval`,
- * which genuinely needs @earthos-man/agents' EvalRunnable machinery).
+ * which genuinely needs @teraa/agents' EvalRunnable machinery).
  */
 async function waitForHttpRpcHealthy(url: string, token: string, ceilingMs = 30_000): Promise<void> {
   const start = Date.now();

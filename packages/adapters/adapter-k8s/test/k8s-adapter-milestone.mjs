@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Real, running verification of @earthos-man/adapter-k8s against a live (if
+// Real, running verification of @teraa/adapter-k8s against a live (if
 // throwaway) Kubernetes cluster — provisioned via `kind` (Kubernetes-in-
 // Docker), which needs no cloud account, unlike adapter-e2b (zero tests,
 // real or mocked) and adapter-daytona (mocked-only) — both need paid live
@@ -13,8 +13,8 @@ import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import Docker from "dockerode";
-import { loadManifest } from "@earthos-man/manifest-schema";
-import { buildImage } from "@earthos-man/docker-orchestrator";
+import { loadManifest } from "@teraa/manifest-schema";
+import { buildImage } from "@teraa/docker-orchestrator";
 import { createK8sAdapter } from "../dist/index.js";
 
 const execFileAsync = promisify(execFile);
@@ -80,7 +80,7 @@ async function main() {
     // Resolve the Service's DNS name from *inside* the cluster (cluster DNS
     // is only reachable there, not from the host running kind) — reuses the
     // already-running filesystem Pod itself as the lookup point, via a
-    // plain `node -e` dns.lookup() call, since every Berth image already
+    // plain `node -e` dns.lookup() call, since every Teraa image already
     // has Node installed. Kubernetes creates a real ClusterIP + DNS entry
     // for a Service regardless of whether anything's actually listening on
     // the target port yet, so this proves Service creation and DNS wiring
@@ -128,7 +128,7 @@ async function main() {
     console.log("PASS — teardown() removed the Pod for real.");
 
     console.log(
-      "\nALL PASS — @earthos-man/adapter-k8s's full DeployAdapter lifecycle (upload/start/status/list/streamLogs/previewUrl/teardown) " +
+      "\nALL PASS — @teraa/adapter-k8s's full DeployAdapter lifecycle (upload/start/status/list/streamLogs/previewUrl/teardown) " +
         "works against a real, live Kubernetes API, not a mock.",
     );
   } finally {

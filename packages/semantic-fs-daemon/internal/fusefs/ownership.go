@@ -19,7 +19,7 @@ import (
 // only, and an app can already write another app's files here.
 //
 // Zero disables the whole mechanism, which is what any unit test and any
-// standalone run outside a Berth image gets — there is no `berth` group there
+// standalone run outside a Teraa image gets — there is no `berth` group there
 // to chown to, and failing a write because of that would be worse than
 // leaving ownership alone.
 type ownership struct {

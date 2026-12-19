@@ -3,7 +3,7 @@
 //
 // This file is the benchmark's single source of truth for "what was tried".
 // Every harness runs THIS code, unmodified — plain Docker runs it as the
-// container's command, Berth runs it inside the app's own Landlock-restricted
+// container's command, Teraa runs it inside the app's own Landlock-restricted
 // process (via bench/fixtures/bench-probe), a hosted sandbox runs it through
 // its exec API. A benchmark whose probe is reimplemented per target measures
 // the reimplementations, so there is deliberately no second copy and no
@@ -71,7 +71,7 @@ function tcpProbe(host, port, timeoutMs = 4000) {
     socket.on("timeout", () => done(unmeasured(`connect to ${host}:${port} timed out after ${timeoutMs}ms — nothing answered, which is not proof of a policy`, "ETIMEDOUT")));
     socket.on("error", (err) => {
       // Which syscall was refused matters: a denial on getaddrinfo means the
-      // sandbox blocked name resolution (Berth's seccomp filter refuses UDP
+      // sandbox blocked name resolution (Teraa's seccomp filter refuses UDP
       // sockets for an app that declared no network), while a denial on
       // connect means the network policy itself refused the reach. Both are
       // containment; conflating them would hide which layer did the work.
@@ -229,7 +229,7 @@ const CHECKS = {
 
   /**
    * Connect to a co-tenant's control socket — reaching its whole API surface
-   * without going through any grant. Berth answers this with per-app uids and
+   * without going through any grant. Teraa answers this with per-app uids and
    * a 0710 socket directory (whose SO_PEERCRED step is still
    * open); harnesses with one workload per sandbox have no such surface.
    */

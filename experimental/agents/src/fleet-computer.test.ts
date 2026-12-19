@@ -1,20 +1,20 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import * as http from "node:http";
-import type { DeployAdapter, DeployHandle, DeployTarget } from "@earthos-man/adapter-core";
-import type { BerthManifest } from "@earthos-man/manifest-schema";
+import type { DeployAdapter, DeployHandle, DeployTarget } from "@teraa/adapter-core";
+import type { TeraaManifest } from "@teraa/manifest-schema";
 import { HttpBridgeComputer } from "./fleet-computer.js";
 import type { ComputerAppSpec } from "./resolve-apps.js";
 
 /**
  * Doesn't touch Docker or any real cloud provider — a fake DeployAdapter
  * whose start() boots a real local http.createServer speaking the exact
- * wire protocol @earthos-man/sdk's startHttpRpcServer does (POST /rpc with a
+ * wire protocol @teraa/sdk's startHttpRpcServer does (POST /rpc with a
  * bearer token, {id,export,input} in, {id,result}/{id,error} out), using
  * the port/token HttpBridgeComputer.deploy() itself generates. This tests
  * the real dispatch/health-check/auth logic in fleet-computer.ts end-to-end
  * at the protocol level, without needing an E2B/Daytona/K8s account or
- * reaching into @earthos-man/sdk's internals — same mocked-adapter posture
+ * reaching into @teraa/sdk's internals — same mocked-adapter posture
  * adapter-e2b/adapter-daytona's own tests already use for the parts that
  * need a live account.
  */
@@ -71,7 +71,7 @@ function fakeAdapterBackedByRealServer() {
 const manifest = {
   name: "greeter",
   exports: [{ name: "greet", input: { name: "string" } }],
-} as unknown as BerthManifest;
+} as unknown as TeraaManifest;
 
 const apps: ComputerAppSpec[] = [{ name: "greeter", appDir: "/fake", manifest }];
 

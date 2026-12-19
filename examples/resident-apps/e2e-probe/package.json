@@ -9,7 +9,7 @@
     "test": "echo no tests"
   },
   "dependencies": {
-    "@earthos-man/sdk": "workspace:*",
+    "@teraa/sdk": "workspace:*",
     "zod": "^4.6.5"
   },
   "devDependencies": {

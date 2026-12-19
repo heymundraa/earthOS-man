@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  BerthAgentError,
+  TeraaAgentError,
   ContextLengthExceededError,
   MaxTurnsExceededError,
   ProviderAuthError,
@@ -116,15 +116,15 @@ test("preserves the original error as cause, and is idempotent", () => {
   assert.equal(classifyProviderError(once, "openai"), once);
 });
 
-test("every error in the taxonomy is a BerthAgentError with a stable code", () => {
-  const errors: BerthAgentError[] = [
+test("every error in the taxonomy is a TeraaAgentError with a stable code", () => {
+  const errors: TeraaAgentError[] = [
     new MaxTurnsExceededError("a", 5),
     new UnknownToolError("nope"),
     new RateLimitError("p", "m"),
     new ContextLengthExceededError("p", "m"),
   ];
   for (const err of errors) {
-    assert.ok(err instanceof BerthAgentError);
+    assert.ok(err instanceof TeraaAgentError);
     assert.ok(err instanceof Error);
     // The name has to survive, or a log line reads "Error" for all of them.
     assert.equal(err.name, err.constructor.name);
@@ -338,7 +338,7 @@ test("resume() distinguishes a missing store from a missing run", async () => {
 
   const noStore = new Agent({ name: "a", llm, tools: [] });
   await assert.rejects(noStore.resume("r1"), (err: unknown) => {
-    assert.ok(err instanceof BerthAgentError);
+    assert.ok(err instanceof TeraaAgentError);
     assert.equal(err.code, "checkpoint_store_missing");
     return true;
   });
@@ -350,7 +350,7 @@ test("resume() distinguishes a missing store from a missing run", async () => {
     checkpoint: { save: async () => {}, load: async () => null },
   });
   await assert.rejects(withStore.resume("r1"), (err: unknown) => {
-    assert.ok(err instanceof BerthAgentError);
+    assert.ok(err instanceof TeraaAgentError);
     // A different code, because "you never configured this" and "that run
     // isn't here" call for different responses from a caller.
     assert.equal(err.code, "checkpoint_not_found");

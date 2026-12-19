@@ -7,7 +7,7 @@
     "start": "node index.mjs"
   },
   "dependencies": {
-    "@earthos-man/agents": "workspace:*",
+    "@teraa/agents": "workspace:*",
     "@ai-sdk/openai": "^4.0.74",
     "ai": "^7.0.113"
   }

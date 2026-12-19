@@ -4,7 +4,7 @@ import { mkdtemp, stat, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type Docker from "dockerode";
-import { BerthManifestSchema, DAEMON_RESERVE, DEFAULT_APP_PIDS } from "@earthos-man/manifest-schema";
+import { TeraaManifestSchema, DAEMON_RESERVE, DEFAULT_APP_PIDS } from "@teraa/manifest-schema";
 import {
   declaresBrowserCapability,
   declaresTerminalCapability,
@@ -16,11 +16,11 @@ import {
 import { CONTAINER_SECRETS_PATH, containerSecretsDir } from "./secrets.js";
 
 function manifest(capabilities: string[], expose?: { browser?: boolean; terminal?: boolean }) {
-  return BerthManifestSchema.parse({ name: "app", version: "1.0.0", capabilities, expose });
+  return TeraaManifestSchema.parse({ name: "app", version: "1.0.0", capabilities, expose });
 }
 
 function manifestWithResources(resources: { cpu?: number; memory_mb?: number; gpu?: number; pids?: number }) {
-  return BerthManifestSchema.parse({ name: "app", version: "1.0.0", resources });
+  return TeraaManifestSchema.parse({ name: "app", version: "1.0.0", resources });
 }
 
 test("needsBrowserPorts is true when browser:* is declared and expose.browser defaults true", () => {

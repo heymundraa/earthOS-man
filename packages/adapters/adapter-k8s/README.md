@@ -1,13 +1,13 @@
-# @earthos-man/adapter-k8s
+# @teraa/adapter-k8s
 
-Deploy a Berth sandbox to your own Kubernetes cluster, one Pod per instance, with `berth deploy --fleet=k8s`.
+Deploy a Teraa sandbox to your own Kubernetes cluster, one Pod per instance, with `berth deploy --fleet=k8s`.
 
-[Berth](https://github.com/Spyder15/earthOS-man) runs an AI agent's tools in a sandbox. Each tool declares what it may touch in a `berth.yml` manifest, and the Linux kernel enforces it.
+[Teraa](https://github.com/Spyder15/teraa) runs an AI agent's tools in a sandbox. Each tool declares what it may touch in a `berth.yml` manifest, and the Linux kernel enforces it.
 
-Install it, with the Kubernetes client, next to [`@earthos-man/cli`](https://www.npmjs.com/package/@earthos-man/cli) (add `-g` if the CLI is global):
+Install it, with the Kubernetes client, next to [`@teraa/cli`](https://www.npmjs.com/package/@teraa/cli) (add `-g` if the CLI is global):
 
 ```sh
-npm install @earthos-man/adapter-k8s @kubernetes/client-node
+npm install @teraa/adapter-k8s @kubernetes/client-node
 ```
 
 ## Usage
@@ -31,4 +31,4 @@ The adapter uses your default kubeconfig (`KUBECONFIG` or `~/.kube/config`) and 
 
 ## Docs
 
-[Kubernetes adapter reference](https://github.com/Spyder15/earthOS-man/blob/main/docs/k8s-adapter-reference.md) · [Repo](https://github.com/Spyder15/earthOS-man)
+[Kubernetes adapter reference](https://github.com/Spyder15/teraa/blob/main/docs/k8s-adapter-reference.md) · [Repo](https://github.com/Spyder15/teraa)

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Copies the sandbox daemons' source into this package, under daemons/, so
-// the published @earthos-man/docker-orchestrator can build an image on its own.
+// the published @teraa/docker-orchestrator can build an image on its own.
 //
 // Every image build compiles agent-init, context-bus-daemon and mesh-daemon
 // (Rust) and semantic-fs-daemon (Go) inside Docker, from their source. In
@@ -53,16 +53,16 @@ for (const daemon of DAEMONS) {
   console.log(`bundle-daemons: sdk-python (${tracked.length} files)`);
 }
 
-// @earthos-man/sdk's root-run tools: the capability-policy compiler and the
+// @teraa/sdk's root-run tools: the capability-policy compiler and the
 // lifecycle flags, which entrypoint.sh runs as uid 0 before agent-init has
 // applied anything. Each is one self-contained file, with
-// @earthos-man/manifest-schema, yaml and zod inlined, so that running it resolves
+// @teraa/manifest-schema, yaml and zod inlined, so that running it resolves
 // no bare import at all. Every image carries them at /opt/berth/sdk-node,
 // root-owned.
 //
-// They used to run from the app's own node_modules/@earthos-man/sdk, with the
+// They used to run from the app's own node_modules/@teraa/sdk, with the
 // app's directory as the current one. A bare import there is looked up in
-// node_modules/@earthos-man/sdk/dist/node_modules first, which no image has, and
+// node_modules/@teraa/sdk/dist/node_modules first, which no image has, and
 // which an app could declare filesystem:write: for, have created for it and
 // fill with a module of its own, for root to run on the next boot.
 {

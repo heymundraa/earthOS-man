@@ -73,7 +73,7 @@ LIBKRUNFW_TGZ="$CACHE/libkrunfw-$LIBKRUNFW_VER.tar.gz"
 
 # Builder VMs (and only they) boot the stock Homebrew libkrunfw kernel, because
 # they run with TSI on to reach the Alpine mirror, and TSI needs libkrunfw's
-# patches plus dummy0, which the Berth kernel drops.
+# patches plus dummy0, which the Teraa kernel drops.
 STOCK_KRUNFW_DIR=/opt/homebrew/opt/libkrunfw/lib
 
 mkdir -p "$ART" "$CACHE"

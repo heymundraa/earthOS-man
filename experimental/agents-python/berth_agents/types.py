@@ -1,5 +1,5 @@
 """The provider-agnostic shapes Agent/Crew are built from — mirrors
-@earthos-man/agents' types.ts field-for-field (snake_case instead of camelCase),
+@teraa/agents' types.ts field-for-field (snake_case instead of camelCase),
 not a novel design."""
 
 from __future__ import annotations

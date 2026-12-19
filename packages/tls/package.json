@@ -1,7 +1,7 @@
 {
-  "name": "@earthos-man/tls",
+  "name": "@teraa/tls",
   "version": "0.3.1",
-  "description": "Shared TLS for Berth servers and clients: cert loading, self-signed generation for dev, and client-side CA trust",
+  "description": "Shared TLS for Teraa servers and clients: cert loading, self-signed generation for dev, and client-side CA trust",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -18,14 +18,14 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Spyder15/earthOS-man.git",
+    "url": "https://github.com/Spyder15/teraa.git",
     "directory": "packages/tls"
   },
-  "homepage": "https://github.com/Spyder15/earthOS-man#readme",
+  "homepage": "https://github.com/Spyder15/teraa#readme",
   "bugs": {
-    "url": "https://github.com/Spyder15/earthOS-man/issues"
+    "url": "https://github.com/Spyder15/teraa/issues"
   },
-  "author": "Berth Contributors",
+  "author": "Teraa Contributors",
   "keywords": [
     "ai-agents",
     "tls",

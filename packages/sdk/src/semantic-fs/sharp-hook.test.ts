@@ -59,7 +59,7 @@ test("without the hook, a broken sharp link fails to import (the bug this guards
 test("registerSharpStub() resolves @xenova/transformers' sharp to the SDK's own stub wherever the SDK is installed", async () => {
   const dir = projectWithBrokenSharp();
   try {
-    assert.match(await importInChild(dir, FROM_TRANSFORMERS, true), /^STUB sharp is stubbed out in @earthos-man\/sdk/);
+    assert.match(await importInChild(dir, FROM_TRANSFORMERS, true), /^STUB sharp is stubbed out in @teraa\/sdk/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

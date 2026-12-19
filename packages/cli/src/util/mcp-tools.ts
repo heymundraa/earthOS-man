@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { BerthManifest, ExportSpecType, JsonPrimitiveTypeName } from "@earthos-man/manifest-schema";
+import type { TeraaManifest, ExportSpecType, JsonPrimitiveTypeName } from "@teraa/manifest-schema";
 
 /**
  * Maps one IOSpec field's primitive type name to a Zod schema, so a
@@ -31,10 +31,10 @@ export function inputShapeFor(exportSpec: ExportSpecType): Record<string, z.ZodT
 }
 
 /** Every export declared in a manifest, as {name, description, inputShape} ready to hand to registerTool(). */
-export function mcpToolsFor(manifest: BerthManifest): Array<{ name: string; description: string; inputShape: Record<string, z.ZodTypeAny> }> {
+export function mcpToolsFor(manifest: TeraaManifest): Array<{ name: string; description: string; inputShape: Record<string, z.ZodTypeAny> }> {
   return manifest.exports.map((exportSpec) => ({
     name: exportSpec.name,
-    description: `Berth resident app export "${exportSpec.name}" (from ${manifest.name}'s berth.yml)`,
+    description: `Teraa resident app export "${exportSpec.name}" (from ${manifest.name}'s berth.yml)`,
     inputShape: inputShapeFor(exportSpec),
   }));
 }

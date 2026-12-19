@@ -44,7 +44,7 @@ import Docker from "dockerode";
 import { PassThrough } from "node:stream";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { loadManifest, DAEMON_RESERVE, DEFAULT_APP_PIDS } from "@earthos-man/manifest-schema";
+import { loadManifest, DAEMON_RESERVE, DEFAULT_APP_PIDS } from "@teraa/manifest-schema";
 import { buildImage, checkoutTag, startContainer, stopContainer, invokeAppExport, demuxLogBuffer } from "../dist/index.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));

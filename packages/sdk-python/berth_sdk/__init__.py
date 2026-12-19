@@ -1,11 +1,11 @@
-from .app import AppContext, BerthApp, define_app
-from .manifest import BerthManifest, ExportSpec, load_manifest, matches_capability, parse_capability
+from .app import AppContext, TeraaApp, define_app
+from .manifest import TeraaManifest, ExportSpec, load_manifest, matches_capability, parse_capability
 
 __all__ = [
     "AppContext",
-    "BerthApp",
+    "TeraaApp",
     "define_app",
-    "BerthManifest",
+    "TeraaManifest",
     "ExportSpec",
     "load_manifest",
     "matches_capability",

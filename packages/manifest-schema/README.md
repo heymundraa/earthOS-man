@@ -1,17 +1,17 @@
-# @earthos-man/manifest-schema
+# @teraa/manifest-schema
 
 Load, validate and parse `berth.yml`, the manifest that declares a resident app's capabilities and exports.
 
-[Berth](https://github.com/Spyder15/earthOS-man) runs an AI agent's tools in a sandbox. Each tool declares what it may touch in a `berth.yml` manifest, and the Linux kernel enforces it.
+[Teraa](https://github.com/Spyder15/teraa) runs an AI agent's tools in a sandbox. Each tool declares what it may touch in a `berth.yml` manifest, and the Linux kernel enforces it.
 
 ```sh
-npm install @earthos-man/manifest-schema
+npm install @teraa/manifest-schema
 ```
 
 ## Usage
 
 ```ts
-import { loadManifest, parseCapability, ManifestValidationError } from "@earthos-man/manifest-schema";
+import { loadManifest, parseCapability, ManifestValidationError } from "@teraa/manifest-schema";
 
 try {
   const manifest = await loadManifest("berth.yml");
@@ -24,8 +24,8 @@ try {
 }
 ```
 
-`validateManifest(obj)` does the same for an object you already parsed, and `BerthManifestSchema` is the underlying Zod schema.
+`validateManifest(obj)` does the same for an object you already parsed, and `TeraaManifestSchema` is the underlying Zod schema.
 
 ## Docs
 
-[Manifest reference](https://github.com/Spyder15/earthOS-man/blob/main/docs/manifest-reference.md) · [Capability manifest spec](https://github.com/Spyder15/earthOS-man/tree/main/spec/capability-manifest) · [Repo](https://github.com/Spyder15/earthOS-man)
+[Manifest reference](https://github.com/Spyder15/teraa/blob/main/docs/manifest-reference.md) · [Capability manifest spec](https://github.com/Spyder15/teraa/tree/main/spec/capability-manifest) · [Repo](https://github.com/Spyder15/teraa)

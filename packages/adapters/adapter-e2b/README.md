@@ -1,13 +1,13 @@
-# @earthos-man/adapter-e2b
+# @teraa/adapter-e2b
 
-Deploy a Berth sandbox to [E2B](https://e2b.dev) with `berth deploy --fleet=e2b`.
+Deploy a Teraa sandbox to [E2B](https://e2b.dev) with `berth deploy --fleet=e2b`.
 
-[Berth](https://github.com/Spyder15/earthOS-man) runs an AI agent's tools in a sandbox. Each tool declares what it may touch in a `berth.yml` manifest, and the Linux kernel enforces it.
+[Teraa](https://github.com/Spyder15/teraa) runs an AI agent's tools in a sandbox. Each tool declares what it may touch in a `berth.yml` manifest, and the Linux kernel enforces it.
 
-Install it, with the E2B SDK, next to [`@earthos-man/cli`](https://www.npmjs.com/package/@earthos-man/cli) (add `-g` if the CLI is global):
+Install it, with the E2B SDK, next to [`@teraa/cli`](https://www.npmjs.com/package/@teraa/cli) (add `-g` if the CLI is global):
 
 ```sh
-npm install @earthos-man/adapter-e2b e2b
+npm install @teraa/adapter-e2b e2b
 ```
 
 ## Usage
@@ -24,4 +24,4 @@ The adapter authenticates through the E2B SDK's own configuration. `--region` ha
 
 ## Docs
 
-[Quickstart: testing and deploying](https://github.com/Spyder15/earthOS-man/blob/main/docs/quickstart.md) · [Repo](https://github.com/Spyder15/earthOS-man)
+[Quickstart: testing and deploying](https://github.com/Spyder15/teraa/blob/main/docs/quickstart.md) · [Repo](https://github.com/Spyder15/teraa)

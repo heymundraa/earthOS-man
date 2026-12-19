@@ -66,7 +66,7 @@ export function launchChromium(): Promise<Browser> {
           // container loopback, still reachable by any other app in the same
           // container. Now there is no CDP listener at all.
           // Chromium refuses its own sandbox as uid 0, and every process in a
-          // Berth container is uid 0 today. A distinct per-app uid is
+          // Teraa container is uid 0 today. A distinct per-app uid is
           // necessary to lift this but is not sufficient, and an
           // earlier version of this comment was wrong to imply it would be
           // enough on its own: Chromium's namespace sandbox calls

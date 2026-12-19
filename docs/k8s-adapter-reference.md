@@ -1,6 +1,6 @@
 # Kubernetes adapter reference
 
-`@earthos-man/adapter-k8s` deploys a Berth sandbox to a Kubernetes cluster as a Pod. Use it when you want to run resident apps on your own cluster rather than on E2B or Daytona.
+`@teraa/adapter-k8s` deploys a Teraa sandbox to a Kubernetes cluster as a Pod. Use it when you want to run resident apps on your own cluster rather than on E2B or Daytona.
 
 ## Context
 
@@ -45,7 +45,7 @@ The adapter's source is [`packages/adapters/adapter-k8s`](../packages/adapters/a
 Install the adapter and the Kubernetes client where the CLI is installed (add `-g` if the CLI is global):
 
 ```bash
-npm install @earthos-man/adapter-k8s @kubernetes/client-node
+npm install @teraa/adapter-k8s @kubernetes/client-node
 ```
 
 Make sure the cluster can pull the image, then deploy from the app's directory:
@@ -76,7 +76,7 @@ To keep settings under a name, add an alias to `~/.berthrc` and deploy with `--f
 
 ## Limits
 
-- **Pod Security Admission.** The `SYS_ADMIN` capability is rejected under the `restricted` level. Berth's namespace needs a policy that allows it.
+- **Pod Security Admission.** The `SYS_ADMIN` capability is rejected under the `restricted` level. Teraa's namespace needs a policy that allows it.
 - **Kernel enforcement depends on the node.** The node's kernel needs Landlock (Linux 6.7+) for any capability to be enforced; see [enforcement](./kernel-enforcement.md).
 - **Credentials are visible in the Pod spec.** Alias `env` values are not stored as Kubernetes `Secret` objects, so `kubectl get pod -o yaml` shows them. See [secrets](./secrets-reference.md#what-this-does-not-protect-against).
 - **`rpcUrl()` needs reachable node IPs.** A cluster that firewalls its nodes from outside has no usable RPC URL.

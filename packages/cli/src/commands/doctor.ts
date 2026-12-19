@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { Command, Flags } from "@oclif/core";
 import Docker from "dockerode";
-import { runDoctor, type CheckStatus, type DoctorReport } from "@earthos-man/docker-orchestrator";
+import { runDoctor, type CheckStatus, type DoctorReport } from "@teraa/docker-orchestrator";
 import { planMacEnforcementFix, type MacFixFacts } from "../util/doctor-fix.js";
 import { resolveSandbox } from "../vm/config.js";
 import { vmDoctor, type VmDoctorReport } from "../vm/doctor.js";
@@ -10,7 +10,7 @@ const GLYPH: Record<CheckStatus, string> = { ok: "✔", warn: "!", fail: "✘", 
 
 export default class Doctor extends Command {
   static override description =
-    "Check whether this host can actually enforce Berth's capability boundaries, and say so plainly";
+    "Check whether this host can actually enforce Teraa's capability boundaries, and say so plainly";
   static override examples = [
     "<%= config.bin %> doctor",
     "<%= config.bin %> doctor --json",
@@ -146,7 +146,7 @@ export default class Doctor extends Command {
 
     this.log("");
     this.log("One thing --fix does not do for you: point Docker at Colima from now on.");
-    this.log("Berth follows the current Docker context, as the docker CLI does, so either");
+    this.log("Teraa follows the current Docker context, as the docker CLI does, so either");
     this.log("select it once (for every shell, and for `docker` itself):");
     this.log("");
     this.log(`  docker context use ${plan.contextName}`);
@@ -169,7 +169,7 @@ export default class Doctor extends Command {
     this.log("");
     this.log(
       vm.ready
-        ? "The microVM runtime can boot here: Berth's own pinned kernel (Landlock built in), so enforcement doesn't depend on this host's kernel."
+        ? "The microVM runtime can boot here: Teraa's own pinned kernel (Landlock built in), so enforcement doesn't depend on this host's kernel."
         : "The microVM runtime can't boot here yet; fix the ✘ lines above.",
     );
   }
@@ -179,7 +179,7 @@ export default class Doctor extends Command {
       // Named explicitly, because it is the single most misunderstood thing
       // here: on macOS and Windows this is a VM's kernel, not the laptop's, and
       // it is the only kernel whose Landlock support matters.
-      this.log(`Kernel that runs Berth's apps: ${report.daemon.kernelVersion} (${report.daemon.operatingSystem})`);
+      this.log(`Kernel that runs Teraa's apps: ${report.daemon.kernelVersion} (${report.daemon.operatingSystem})`);
       if (report.probeImage) this.log(`Probed in: ${report.probeImage}`);
       this.log("");
     }
@@ -196,7 +196,7 @@ export default class Doctor extends Command {
 
     this.log("");
     if (report.enforcementDetermined) {
-      this.log("Berth still runs. What you lose is the part that makes it worth using:");
+      this.log("Teraa still runs. What you lose is the part that makes it worth using:");
       this.log("capability declarations are recorded but not enforced by the kernel, so an");
       this.log("undeclared write or connection will succeed. Do not treat this host as a");
       this.log("security boundary, and do not benchmark enforcement claims on it.");

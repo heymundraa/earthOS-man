@@ -131,7 +131,7 @@ export interface AttestationRecord {
     imageDigest: string;
     /** HostConfig.Runtime when set (M1.4 hardened runtime); absent means the daemon default. */
     runtime?: string;
-    /** Present for a boot in Berth's local microVM; see BootIsolation. */
+    /** Present for a boot in Teraa's local microVM; see BootIsolation. */
     isolation?: BootIsolation;
   };
   enforcement: {
@@ -256,7 +256,7 @@ const PROBE_STATUSES = new Set(["enforcing", "present_not_enforcing", "unsupport
  * The same checks scripts/verify-attestation.mjs performs, as a library:
  * shape, self-hash, and that the stated verdict actually follows from the
  * embedded measurements. Deliberately no I/O — the standalone script owns
- * "no Berth dependency", this owns "the emitter and its tests agree".
+ * "no Teraa dependency", this owns "the emitter and its tests agree".
  *
  * Both are reference implementations of spec/attestation-record/SPEC.md §6
  * (the verifier algorithm); the two are kept in sync by the conformance suite,

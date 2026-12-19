@@ -108,5 +108,5 @@ test("a grant carries no token — capability tokens were removed", async () => 
   }
 
   const sdk = (await import(`./index.js?t=${Date.now()}`)) as Record<string, unknown>;
-  assert.equal("verifyCapabilityToken" in sdk, false, "@earthos-man/sdk should no longer export verifyCapabilityToken");
+  assert.equal("verifyCapabilityToken" in sdk, false, "@teraa/sdk should no longer export verifyCapabilityToken");
 });

@@ -1,4 +1,4 @@
-import { defineApp, type ContextBusClient, type SemanticFsClient } from "@earthos-man/sdk";
+import { defineApp, type ContextBusClient, type SemanticFsClient } from "@teraa/sdk";
 import { z } from "zod";
 import { mkdir, readdir } from "node:fs/promises";
 import { readFileUnder, relativeUnder, writeFileUnder } from "./paths.js";

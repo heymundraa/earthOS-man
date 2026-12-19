@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { exportCheckCommand, pythonAppTestCommand } from "./test-commands.js";
 
 test("a Node app's exports are checked by the TypeScript SDK's checker", () => {
-  assert.deepEqual(exportCheckCommand("node"), ["node", "node_modules/@earthos-man/sdk/dist/check-exports.js"]);
+  assert.deepEqual(exportCheckCommand("node"), ["node", "node_modules/@teraa/sdk/dist/check-exports.js"]);
 });
 
 test("a Python app's exports are checked by berth_sdk's, from the image's own SDK copy", () => {

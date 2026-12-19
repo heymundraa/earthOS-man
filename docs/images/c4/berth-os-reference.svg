@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" width="1100" height="600" role="img" aria-label="Berth OS: containers (C4 level 2)">
-<title>Berth OS: containers (C4 level 2)</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" width="1100" height="600" role="img" aria-label="Teraa OS: containers (C4 level 2)">
+<title>Teraa OS: containers (C4 level 2)</title>
 <style>
   text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
   .ln { stroke: #57606a; }
@@ -79,7 +79,7 @@
 <rect x="820" y="60" width="240" height="125" rx="10" fill="#438dd5" stroke="#3c7fc0" stroke-width="1.5"/>
 <text x="940" y="97" text-anchor="middle" dominant-baseline="middle" fill="#ffffff">
 <tspan x="940" font-size="15.5" font-weight="700">Agent code</tspan>
-<tspan x="940" dy="17" font-size="11.5" opacity="0.85">[Container: Node.js, @earthos-man/agents]</tspan>
+<tspan x="940" dy="17" font-size="11.5" opacity="0.85">[Container: Node.js, @teraa/agents]</tspan>
 <tspan x="940" dy="20" font-size="12.5">Computer.connect(),</tspan>
 <tspan x="940" dy="17" font-size="12.5">createAgent(), runAgent()</tspan>
 </text>
@@ -92,7 +92,7 @@
 </text>
 <rect x="430" y="350" width="220" height="145" rx="10" fill="#438dd5" stroke="#3c7fc0" stroke-width="1.5"/>
 <text x="540" y="380" text-anchor="middle" dominant-baseline="middle" fill="#ffffff">
-<tspan x="540" font-size="15.5" font-weight="700">Berth OS</tspan>
+<tspan x="540" font-size="15.5" font-weight="700">Teraa OS</tspan>
 <tspan x="540" dy="17" font-size="11.5" opacity="0.85">[Container: berth-os-&lt;name&gt;]</tspan>
 <tspan x="540" dy="20" font-size="12.5">Resident apps, each its own</tspan>
 <tspan x="540" dy="17" font-size="12.5">uid and policy; the context</tspan>

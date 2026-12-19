@@ -179,12 +179,12 @@ check("stopping berth dev stops the VM", st.status !== 0 && /no running sandbox/
   mkApp(
     "vault-e2e",
     "name: vault-e2e\nversion: 0.1.0\ndescription: holds a declared secret\ncapabilities: []\nsecrets:\n  - E2E_VAULT_TOKEN\nexports:\n  - name: secret_status\n    input: { name: string }\n    output: { set: boolean, length: number }\n",
-    `import { defineApp } from "@earthos-man/sdk";\nimport { z } from "zod";\nexport default defineApp((app) => {\n${statusExport}\n});\n`,
+    `import { defineApp } from "@teraa/sdk";\nimport { z } from "zod";\nexport default defineApp((app) => {\n${statusExport}\n});\n`,
   );
   mkApp(
     "probe-e2e",
     "name: probe-e2e\nversion: 0.1.0\ndescription: looks for another app's secret\ncapabilities: []\nexports:\n  - name: secret_status\n    input: { name: string }\n    output: { set: boolean, length: number }\n  - name: reach\n    input: { needle: string }\n    output: { cmdline: boolean, environs: number, unreadable: number, devices: array }\n",
-    `import { defineApp } from "@earthos-man/sdk";
+    `import { defineApp } from "@teraa/sdk";
 import { z } from "zod";
 import { readFileSync, readdirSync } from "node:fs";
 export default defineApp((app) => {
@@ -482,7 +482,7 @@ check("a VM the MCP session booted is stopped when the client leaves", leftover.
   writeFileSync(join(app, "berth.yml"), "name: mcpenv-e2e\nversion: 0.1.0\ndescription: a secret through berth mcp\ncapabilities: []\nsecrets:\n  - E2E_MCP_TOKEN\nexports:\n  - name: secret_status\n    input: { name: string }\n    output: { set: boolean, length: number }\n");
   writeFileSync(
     join(app, "src", "index.ts"),
-    `import { defineApp } from "@earthos-man/sdk";\nimport { z } from "zod";\nexport default defineApp((app) => {\n  app.export({\n    name: "secret_status",\n    input: z.object({ name: z.string() }),\n    output: z.object({ set: z.boolean(), length: z.number() }),\n    handler: async ({ name }) => ({ set: process.env[name] !== undefined, length: process.env[name]?.length ?? 0 }),\n  });\n});\n`,
+    `import { defineApp } from "@teraa/sdk";\nimport { z } from "zod";\nexport default defineApp((app) => {\n  app.export({\n    name: "secret_status",\n    input: z.object({ name: z.string() }),\n    output: z.object({ set: z.boolean(), length: z.number() }),\n    handler: async ({ name }) => ({ set: process.env[name] !== undefined, length: process.env[name]?.length ?? 0 }),\n  });\n});\n`,
   );
   const token = `mcp-${Math.random().toString(36).slice(2)}`;
   run(["vm", "stop", "berth-dev-mcpenv-e2e"]);

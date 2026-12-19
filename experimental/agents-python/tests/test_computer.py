@@ -170,7 +170,7 @@ async def test_call_raises_a_clear_error_for_an_unknown_tool(tmp_path, fake_brid
 
 @pytest.mark.asyncio
 async def test_connect_raises_when_no_state_file_exists(tmp_path):
-    with pytest.raises(ComputerConnectionError, match="no Berth OS named"):
+    with pytest.raises(ComputerConnectionError, match="no Teraa OS named"):
         await Computer.connect("nonexistent", os_dir=tmp_path / "os")
 
 

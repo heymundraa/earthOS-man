@@ -1,11 +1,11 @@
-# @earthos-man/mesh-coordinator
+# @teraa/mesh-coordinator
 
-The host-side service for Berth's WireGuard mesh. It gives each sandbox a stable mesh IP, exchanges public keys, and introduces two apps only when each one's `network:peer:<name>` capability names the other.
+The host-side service for Teraa's WireGuard mesh. It gives each sandbox a stable mesh IP, exchanges public keys, and introduces two apps only when each one's `network:peer:<name>` capability names the other.
 
-[Berth](https://github.com/Spyder15/earthOS-man) runs an AI agent's tools in a sandbox. Each tool declares what it may touch in a `berth.yml` manifest, and the Linux kernel enforces it.
+[Teraa](https://github.com/Spyder15/teraa) runs an AI agent's tools in a sandbox. Each tool declares what it may touch in a `berth.yml` manifest, and the Linux kernel enforces it.
 
 ```sh
-npm install -g @earthos-man/mesh-coordinator
+npm install -g @teraa/mesh-coordinator
 ```
 
 ## Usage
@@ -28,4 +28,4 @@ The kernel can't tell WireGuard traffic apart per app, so the coordinator's mutu
 
 ## Docs
 
-[Mesh reference](https://github.com/Spyder15/earthOS-man/blob/main/docs/mesh-reference.md) · [TLS](https://github.com/Spyder15/earthOS-man/blob/main/docs/tls-reference.md) · [Repo](https://github.com/Spyder15/earthOS-man)
+[Mesh reference](https://github.com/Spyder15/teraa/blob/main/docs/mesh-reference.md) · [TLS](https://github.com/Spyder15/teraa/blob/main/docs/tls-reference.md) · [Repo](https://github.com/Spyder15/teraa)

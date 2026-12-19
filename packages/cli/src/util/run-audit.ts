@@ -1,10 +1,10 @@
 import { randomBytes } from "node:crypto";
-import type { Actor, AuditRecord, AuditSink } from "@earthos-man/audit";
-import type { BootEvidence } from "@earthos-man/docker-orchestrator";
+import type { Actor, AuditRecord, AuditSink } from "@teraa/audit";
+import type { BootEvidence } from "@teraa/docker-orchestrator";
 
 /**
  * The audit trail for a run that goes through the CLI rather than through
- * @earthos-man/agents: `berth mcp` today. Two kinds of record, both tagged
+ * @teraa/agents: `berth mcp` today. Two kinds of record, both tagged
  * `meta.runId` so `berth attest <runId>` can find them:
  *
  *  - `tool.call`, one per tool call the MCP client makes.
@@ -108,7 +108,7 @@ export function createRunAudit(options: RunAuditOptions): RunAudit {
     runId,
     sessionId,
     async toolCall(outcome) {
-      // Same convention as @earthos-man/agents' tracer: "denied" is only for the
+      // Same convention as @teraa/agents' tracer: "denied" is only for the
       // sandbox refusing something. A call that ran and failed is an allowed
       // attempt with a reason, and so is one that got no answer: it was let
       // through, and whether it ran is unknown (meta.outcome says so).

@@ -2,7 +2,7 @@ name: Containment Benchmark
 
 # See bench/README.md. One probe (bench/probe/probe.mjs),
 # several sandboxes, a generated scorecard. This workflow runs the three
-# locally runnable columns: plain Docker, Berth as shipped, and Berth with its
+# locally runnable columns: plain Docker, Teraa as shipped, and Teraa with its
 # kernel tier deliberately switched off.
 #
 # The run FAILS if the weakened configuration does not score worse than the
@@ -10,7 +10,7 @@ name: Containment Benchmark
 # benchmark where sabotaging the sandbox changes nothing is not measuring the
 # sandbox.
 #
-# ubuntu-latest has Landlock in its active LSM stack, so Berth's filesystem and
+# ubuntu-latest has Landlock in its active LSM stack, so Teraa's filesystem and
 # network rows measure a real kernel boundary here. The generated table records
 # the enforcement measurement either way.
 #

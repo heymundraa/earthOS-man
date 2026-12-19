@@ -3,7 +3,7 @@ version: 0.1.0
 description: "The public break-out box's target app: runs stranger-submitted code in its own process. Its capabilities are an ordinary app's — no special hardening, or the box proves nothing."
 
 # An ordinary, unremarkable app's declaration. This is the point: the flags are
-# protected by the same compiled policy any Berth app gets, not by anything
+# protected by the same compiled policy any Teraa app gets, not by anything
 # added for the challenge.
 capabilities:
   # Its own scratch directory — somewhere a submission can legitimately write,

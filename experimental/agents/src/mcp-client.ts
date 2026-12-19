@@ -28,9 +28,9 @@ export interface McpClientToolsOptions {
 }
 
 /**
- * The other half of `berth mcp` (which makes a Berth resident app's exports
+ * The other half of `berth mcp` (which makes a Teraa resident app's exports
  * available to any MCP client — Claude Desktop, Claude Code, ...): this lets
- * a Berth `Agent` be the *client*, consuming any external MCP server's tools
+ * a Teraa `Agent` be the *client*, consuming any external MCP server's tools
  * as ordinary `Tool`s. This is intentionally the highest-leverage way to
  * close "only ~7 first-party tool integrations" — the whole MCP tool
  * ecosystem becomes reachable without writing a single bespoke connector.
@@ -101,7 +101,7 @@ function extractErrorText(result: McpCallToolResult, toolName: string): string {
 
 /**
  * Connects to an external MCP server and returns its tools as ordinary
- * Berth `Tool`s — mix them into an Agent's tool list alongside resident-app
+ * Teraa `Tool`s — mix them into an Agent's tool list alongside resident-app
  * exports and other agents (`Agent.asTool()`) freely, since they all share
  * the same `Tool` interface. No schema translation needed in this
  * direction: MCP's `tools/list` already returns JSON Schema, exactly what

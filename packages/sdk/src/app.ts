@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { BerthManifest } from "@earthos-man/manifest-schema";
+import type { TeraaManifest } from "@teraa/manifest-schema";
 import type { ContextBusClient } from "./context-bus/client.js";
 import type { SemanticFsClient } from "./semantic-fs/client.js";
 
@@ -13,10 +13,10 @@ export interface ExportDefinition<In = unknown, Out = unknown> {
 export interface AppContext {
   contextBus: ContextBusClient;
   semanticFs: SemanticFsClient;
-  manifest: BerthManifest;
+  manifest: TeraaManifest;
 }
 
-export interface BerthApp {
+export interface TeraaApp {
   export<In, Out>(def: ExportDefinition<In, Out>): void;
   onInstall(fn: () => Promise<void> | void): void;
   onAgentReady(fn: (ctx: AppContext) => Promise<void> | void): void;
@@ -26,12 +26,12 @@ export interface BerthApp {
   readonly _onAgentReadyHooks: Array<(ctx: AppContext) => Promise<void> | void>;
 }
 
-export function defineApp(setup: (app: BerthApp) => void): BerthApp {
+export function defineApp(setup: (app: TeraaApp) => void): TeraaApp {
   const exports = new Map<string, ExportDefinition<unknown, unknown>>();
   const onInstallHooks: Array<() => Promise<void> | void> = [];
   const onAgentReadyHooks: Array<(ctx: AppContext) => Promise<void> | void> = [];
 
-  const app: BerthApp = {
+  const app: TeraaApp = {
     export(def) {
       if (exports.has(def.name)) {
         throw new Error(`export "${def.name}" is already registered`);

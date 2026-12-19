@@ -22,11 +22,11 @@ Without `--registry`, `berth publish` still builds the image and writes the bund
 
 Inside the registry: manifest validation with the same schema `berth dev` uses, the per-name owner token, immutable versions, and the `latest` rule (see [Endpoints](#endpoints)). On the CLI side, `berth init` also vendors the SDK so the new project installs without this repo:
 
-### Making `@earthos-man/sdk` installable outside this monorepo
+### Making `@teraa/sdk` installable outside this monorepo
 
-A scaffolded project has to install `@earthos-man/sdk` without this repo's pnpm workspace. So `berth init` copies a self-contained SDK tarball into the project as `vendor/berth-sdk.tgz` and points `package.json` at it with `"@earthos-man/sdk": "file:./vendor/berth-sdk.tgz"`. It also writes a `pnpm-workspace.yaml` with `allowBuilds: { protobufjs: true }`, so pnpm 10+ runs the SDK dependency's install script without asking.
+A scaffolded project has to install `@teraa/sdk` without this repo's pnpm workspace. So `berth init` copies a self-contained SDK tarball into the project as `vendor/berth-sdk.tgz` and points `package.json` at it with `"@teraa/sdk": "file:./vendor/berth-sdk.tgz"`. It also writes a `pnpm-workspace.yaml` with `allowBuilds: { protobufjs: true }`, so pnpm 10+ runs the SDK dependency's install script without asking.
 
-The tarball, `packages/sdk/dist-external/berth-sdk.tgz`, is built by `pnpm --filter @earthos-man/sdk build`. It bundles the SDK and its manifest types, and depends on `zod`, `protobufjs` and `yaml` from npm. If `berth init` can't find it, it warns and leaves the dependency unchanged.
+The tarball, `packages/sdk/dist-external/berth-sdk.tgz`, is built by `pnpm --filter @teraa/sdk build`. It bundles the SDK and its manifest types, and depends on `zod`, `protobufjs` and `yaml` from npm. If `berth init` can't find it, it warns and leaves the dependency unchanged.
 
 ## Code
 
@@ -35,7 +35,7 @@ The tarball, `packages/sdk/dist-external/berth-sdk.tgz`, is built by `pnpm --fil
 Start a registry:
 
 ```bash
-npm install -g @earthos-man/registry-server
+npm install -g @teraa/registry-server
 berth-registry     # listens on http://127.0.0.1:4873
 ```
 

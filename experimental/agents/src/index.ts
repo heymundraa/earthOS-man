@@ -133,7 +133,7 @@ export type { Tool, ToolInvocationContext, LLMProvider, LLMCallParams, LLMTurn, 
 export { TruncatedResponseError } from "./types.js";
 export { CheckpointReadError } from "./checkpoint.js";
 export {
-  BerthAgentError,
+  TeraaAgentError,
   MaxTurnsExceededError,
   UnknownToolError,
   CheckpointNotFoundError,
@@ -149,5 +149,5 @@ export {
   ToolTimeoutError,
   classifyProviderError,
   isAbortError,
-  type BerthAgentErrorCode,
+  type TeraaAgentErrorCode,
 } from "./errors.js";

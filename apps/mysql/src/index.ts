@@ -1,5 +1,5 @@
-import { defineApp } from "@earthos-man/sdk";
-import { loadManifest } from "@earthos-man/manifest-schema";
+import { defineApp } from "@teraa/sdk";
+import { loadManifest } from "@teraa/manifest-schema";
 import { z } from "zod";
 import mysql from "mysql2/promise";
 import { isAllowed, patternsFrom, type HostPattern } from "./hosts.js";

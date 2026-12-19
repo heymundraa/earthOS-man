@@ -9,8 +9,8 @@
     "test": "node --test dist/*.test.js"
   },
   "dependencies": {
-    "@earthos-man/manifest-schema": "workspace:*",
-    "@earthos-man/sdk": "workspace:*",
+    "@teraa/manifest-schema": "workspace:*",
+    "@teraa/sdk": "workspace:*",
     "mysql2": "^3.24.4",
     "zod": "^4.6.5"
   },

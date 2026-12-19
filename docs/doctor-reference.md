@@ -4,7 +4,7 @@
 
 ## Context
 
-You run `berth doctor` on a machine (yours, or a CI runner) before you trust Berth to enforce there. What it asks about is not your laptop's kernel but the one your apps would run on: the Docker daemon's, which on macOS and Windows lives in a Linux VM. For the [local microVM runtime](local-vm.md) it asks instead whether this host can boot Berth's own kernel. On macOS, `--fix` also reaches out to Homebrew and Colima to set up a VM that enforces.
+You run `berth doctor` on a machine (yours, or a CI runner) before you trust Teraa to enforce there. What it asks about is not your laptop's kernel but the one your apps would run on: the Docker daemon's, which on macOS and Windows lives in a Linux VM. For the [local microVM runtime](local-vm.md) it asks instead whether this host can boot Teraa's own kernel. On macOS, `--fix` also reaches out to Homebrew and Colima to set up a VM that enforces.
 
 ## Containers
 
@@ -15,7 +15,7 @@ The CLI runs on the host and does no kernel checks there. Where the microVM is t
 On macOS and Windows your apps run inside Docker's Linux VM, so the kernel that matters is the VM's, not your laptop's. Every kernel check runs **inside a container**, against the Docker daemon's kernel, and the output starts by naming that kernel:
 
 ```
-Kernel that runs Berth's apps: 6.10.14-linuxkit (Docker Desktop)
+Kernel that runs Teraa's apps: 6.10.14-linuxkit (Docker Desktop)
 Probed in: berth/filesystem:dev-1a2b3c4d
 
   ✔ Docker daemon reachable
@@ -23,7 +23,7 @@ Probed in: berth/filesystem:dev-1a2b3c4d
   ...
   ✘ Landlock enforcement in the container kernel
       the Landlock syscalls are not available in this kernel (Function not implemented)
-      → Berth's filesystem and network capabilities cannot be enforced here. ...
+      → Teraa's filesystem and network capabilities cannot be enforced here. ...
 
 enforcement: NOT ACTIVE (the Landlock syscalls are not available in this kernel (Function not implemented))
 ```
@@ -39,7 +39,7 @@ The checks, the Landlock probe that decides the verdict, the image the probe run
 | Check | `id` | What it means |
 |---|---|---|
 | Docker daemon reachable | `docker` | The daemon answers, with its version, kernel and architecture. Every check below runs in a container, so they depend on this one. A daemon that takes the connection but never replies fails after 10 seconds per call instead of hanging doctor; `BERTH_DOCTOR_TIMEOUT_MS` changes that |
-| Memory for image builds | `memory` | The Docker VM's memory. A `warn` below 4 GB: the first image build compiles Berth's helpers and installs Chromium, and runs out of memory with Colima's default 2 GB. Never affects the verdict |
+| Memory for image builds | `memory` | The Docker VM's memory. A `warn` below 4 GB: the first image build compiles Teraa's helpers and installs Chromium, and runs out of memory with Colima's default 2 GB. Never affects the verdict |
 | Landlock enforcement | `landlock` | The check that decides the verdict. See below |
 | Docker's default seccomp profile | `seccomp` | A `warn` isn't fatal: `agent-init` installs its own seccomp filters regardless. You lose Docker's extra layer |
 | Container runtime for sandboxes | `runtime` | Which runtime sandboxes boot with (`--runtime` or `BERTH_RUNTIME`, else the daemon default) and whether the daemon has it. A requested runtime the daemon lacks is a `fail`, and the kernel probe is skipped |
@@ -52,7 +52,7 @@ Landlock can fall short in three ways:
 
 1. **The syscalls aren't there.** They return `ENOSYS`. Docker Desktop for Mac's kernel is like this.
 2. **The syscalls are there but Landlock isn't active in the kernel.** Every call succeeds and nothing is ever denied.
-3. **Landlock works, but it's too old.** Berth's policy needs Landlock ABI 4 (Linux 6.7+), which adds network rules. On Linux 5.13 to 6.6 file rules are enforced but network rules aren't, and a production image refuses to start. `doctor` reports this as `NOT ACTIVE`, naming the kernel's ABI.
+3. **Landlock works, but it's too old.** Teraa's policy needs Landlock ABI 4 (Linux 6.7+), which adds network rules. On Linux 5.13 to 6.6 file rules are enforced but network rules aren't, and a production image refuses to start. `doctor` reports this as `NOT ACTIVE`, naming the kernel's ABI.
 
 The second is the dangerous one, because everything looks fine. So the probe doesn't ask the kernel what it supports. It builds a Landlock ruleset that grants nothing and tries to write a file. An enforcing kernel refuses the write. The probe then checks the ABI the kernel reported. It needs no special privileges.
 
@@ -64,11 +64,11 @@ With `--runtime runsc`, the probe runs under gVisor, so the kernel being tested 
 
 ### The probe image
 
-The probe needs an image with `python3`, which every Berth app image has. It uses, in order: `--image` if given, a local `berth/*` or `berth-agent/*` image, a local `python*` image, and otherwise it pulls `python:3.13-alpine`. `--image` or `--no-probe` avoid the pull.
+The probe needs an image with `python3`, which every Teraa app image has. It uses, in order: `--image` if given, a local `berth/*` or `berth-agent/*` image, a local `python*` image, and otherwise it pulls `python:3.13-alpine`. `--image` or `--no-probe` avoid the pull.
 
 ### The microVM section
 
-The [local microVM runtime](local-vm.md) brings its own kernel, so the question is different: not whether this host's kernel enforces, but whether this host can boot Berth's. `berth doctor` checks:
+The [local microVM runtime](local-vm.md) brings its own kernel, so the question is different: not whether this host's kernel enforces, but whether this host can boot Teraa's. `berth doctor` checks:
 
 | `id` | Check | Fails when |
 |---|---|---|
@@ -100,7 +100,7 @@ berth doctor --sandbox vm
 | `--json` | Print the report as JSON only, so `berth doctor --json \| jq` works. Schema below |
 | `--fix` | On macOS, set up a Colima VM that enforces, then check again against it. See [`--fix`](#--fix) |
 | `--runtime=<name>` | Check a container runtime, e.g. `runsc` for gVisor, and run the kernel probe under it. Defaults to `BERTH_RUNTIME` |
-| `--image=<image>` | Image to run the kernel probe in. Defaults to a local Berth image |
+| `--image=<image>` | Image to run the kernel probe in. Defaults to a local Teraa image |
 | `--no-probe` | Skip the container probe. The kernel checks then report `unknown` |
 | `--sandbox=<docker\|vm>` | Which sandbox to check for. Defaults to `BERTH_SANDBOX`, then `"sandbox"` in `~/.berth/config.json`, then `vm` on Apple silicon Macs and Linux with KVM and `docker` elsewhere; `--fix` checks `docker`. `docker` runs the container checks and adds the microVM section for information. `vm` checks only the [local microVM runtime](local-vm.md), never contacts Docker, and exits with the VM's verdict. See [The microVM section](#the-microvm-section) |
 
@@ -121,7 +121,7 @@ On macOS, when enforcement isn't active, `--fix`:
 2. Starts the Colima VM with the settings from [mac-enforcement.md](./mac-enforcement.md): `--vm-type vz --mount-type virtiofs --mount "$HOME:w"`, plus 4 CPUs, 8 GB memory and a 60 GB disk.
 3. Runs the same checks again against the Colima socket, and reports success only if that second run observes enforcement.
 
-It then tells you how to keep Berth on Colima: `docker context use colima` once (Berth follows the current Docker context), or `export DOCKER_HOST=...` per shell.
+It then tells you how to keep Teraa on Colima: `docker context use colima` once (Teraa follows the current Docker context), or `export DOCKER_HOST=...` per shell.
 
 | Variable | Default | What it sets |
 |---|---|---|
@@ -193,10 +193,10 @@ How to read it:
 
 Inside the container, `agent-init` also logs what it did. On a kernel that didn't apply the ruleset, that line starts `[agent-init] NOT RESTRICTED` and says the capabilities are recorded but not enforced.
 
-When Berth can't enforce, it runs apps unrestricted with this warning. Set `BERTH_REQUIRE_ENFORCEMENT=1` to refuse to start an app it can't lock down instead. `Computer.boot()` sets it by default.
+When Teraa can't enforce, it runs apps unrestricted with this warning. Set `BERTH_REQUIRE_ENFORCEMENT=1` to refuse to start an app it can't lock down instead. `Computer.boot()` sets it by default.
 
 The checks are [`packages/docker-orchestrator/src/doctor.ts`](../packages/docker-orchestrator/src/doctor.ts); the command, `--fix` and the microVM checks are in [`packages/cli/src/commands/doctor.ts`](../packages/cli/src/commands/doctor.ts), [`packages/cli/src/util/doctor-fix.ts`](../packages/cli/src/util/doctor-fix.ts) and [`packages/cli/src/vm/doctor.ts`](../packages/cli/src/vm/doctor.ts).
 
 ## What a passing verdict tells you
 
-`enforcement: ACTIVE` means a Landlock ruleset binds on this kernel. It doesn't mean a given app's policy is right or that the brokers are scoped as intended. It's a floor, not a proof. What Berth does and doesn't protect against is in [the threat model](./threat-model.md).
+`enforcement: ACTIVE` means a Landlock ruleset binds on this kernel. It doesn't mean a given app's policy is right or that the brokers are scoped as intended. It's a floor, not a proof. What Teraa does and doesn't protect against is in [the threat model](./threat-model.md).

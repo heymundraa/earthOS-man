@@ -704,7 +704,7 @@ the defaults for anything else absent.
 
 ## Appendix B — reference implementation
 
-`@earthos-man/manifest-schema` is the reference implementation of this document, and
+`@teraa/manifest-schema` is the reference implementation of this document, and
 its conformance adapter is
 [`conformance/adapters/berth.mjs`](./conformance/adapters/berth.mjs). Being the
 reference confers no authority: where the implementation and this document

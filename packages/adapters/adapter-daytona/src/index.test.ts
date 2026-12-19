@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import type { BerthManifest } from "@earthos-man/manifest-schema";
+import type { TeraaManifest } from "@teraa/manifest-schema";
 
-const manifest = { name: "x" } as unknown as BerthManifest;
+const manifest = { name: "x" } as unknown as TeraaManifest;
 
 test("upload() calls snapshot.create and returns its name as remoteImageRef", async (t) => {
   const created = { name: "snap-abc" };

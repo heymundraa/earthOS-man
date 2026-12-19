@@ -2,9 +2,9 @@ name: Release
 
 # One-click release: Actions → Release → Run workflow, type a version.
 #
-# What ships is the sandbox: the 12 public @earthos-man/* npm packages and the
-# Python SDK (earthos-sdk), all in lockstep. The agent framework under
-# experimental/ (@earthos-man/agents, the seam-* adapters, berthos-agents) is
+# What ships is the sandbox: the 12 public @teraa/* npm packages and the
+# Python SDK (teraa-sdk), all in lockstep. The agent framework under
+# experimental/ (@teraa/agents, the seam-* adapters, berthos-agents) is
 # experimental and is not released: its npm packages are private. The
 # `prepare` job sets the version everywhere (scripts/set-version.mjs), runs the
 # same build/lint/test gate as every PR, and packs the exact files to publish.
@@ -27,10 +27,10 @@ name: Release
 # One-time setup this workflow depends on but can't do itself:
 #   - GitHub environments "npm" and "pypi": deployment branch main, and a
 #     required reviewer.
-#   - npm: an automation token with publish rights to the @earthos-man scope,
+#   - npm: an automation token with publish rights to the @teraa scope,
 #     stored as the NPM_TOKEN secret.
 #   - PyPI: a trusted publisher (https://docs.pypi.org/trusted-publishers/) on
-#     "earthos-sdk", pointing at this repository, workflow file release.yml,
+#     "teraa-sdk", pointing at this repository, workflow file release.yml,
 #     and environment "pypi". PyPI accepts a "pending" publisher for a project
 #     that does not exist yet.
 on:
@@ -144,7 +144,7 @@ jobs:
       # Install exactly what was packed into an empty project, the way a user
       # would, before anything can be published. Tests run against the
       # workspace; only this catches a package that is broken as shipped
-      # (0.2.1's @earthos-man/sdk ran a postinstall script it didn't include, so
+      # (0.2.1's @teraa/sdk ran a postinstall script it didn't include, so
       # every install of it, and of the CLI, failed).
       - name: Install the packed npm packages from scratch
         run: |
@@ -158,7 +158,7 @@ jobs:
       # production image with `berth test`. That is the first thing a user
       # does after installing, and it needs everything the image build takes
       # from the package (0.2.2 couldn't: the daemon sources it compiles were
-      # never shipped). The app's @earthos-man/* dependencies point at the packed
+      # never shipped). The app's @teraa/* dependencies point at the packed
       # tarballs, since this version isn't on the registry yet.
       - name: Build an app image with the packed packages
         run: |
@@ -167,10 +167,10 @@ jobs:
           cd "$smoke"
           "$berth" init smoke-app --template hello-world || true
           cd smoke-app
-          # The SDK's own @earthos-man/* dependencies aren't on the registry at
+          # The SDK's own @teraa/* dependencies aren't on the registry at
           # this version either, so the app is pointed at their tarballs too.
           for dep in sdk manifest-schema; do
-            npm pkg set "dependencies.@earthos-man/${dep}=file:$(ls "$GITHUB_WORKSPACE"/dist/npm/berthos-${dep}-[0-9]*.tgz)"
+            npm pkg set "dependencies.@teraa/${dep}=file:$(ls "$GITHUB_WORKSPACE"/dist/npm/berthos-${dep}-[0-9]*.tgz)"
           done
           npm install --no-audit --no-fund
           npm run build

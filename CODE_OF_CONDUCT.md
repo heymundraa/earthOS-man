@@ -1,6 +1,6 @@
 # Code of Conduct
 
-Berth is a small, early, solo-maintained project. The bar is simple:
+Teraa is a small, early, solo-maintained project. The bar is simple:
 
 - Be respectful in issues, PRs, and discussions. Disagree about code and ideas, not about people.
 - No harassment, personal attacks, or discriminatory language or behavior, in this repo or in any space connected to it.

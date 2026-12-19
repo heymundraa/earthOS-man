@@ -1,4 +1,4 @@
-import { watchApp, type WatchHandle } from "@earthos-man/docker-orchestrator";
+import { watchApp, type WatchHandle } from "@teraa/docker-orchestrator";
 import { printable, type GuestLogLine } from "./guest-lines.js";
 import { devSandboxName } from "./paths.js";
 import { createServer, connect } from "node:net";

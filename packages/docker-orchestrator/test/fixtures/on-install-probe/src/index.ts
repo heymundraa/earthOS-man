@@ -6,9 +6,9 @@
 //
 // Reads are unrestricted here because the manifest declares no
 // filesystem:read: capability, which leaves read scoping at its open default
-// (see @earthos-man/sdk's generate-capability-policy.ts). That's what lets this app
+// (see @teraa/sdk's generate-capability-policy.ts). That's what lets this app
 // look at /etc without being able to write there.
-import { defineApp } from "@earthos-man/sdk";
+import { defineApp } from "@teraa/sdk";
 import { z } from "zod";
 import { readFile } from "node:fs/promises";
 

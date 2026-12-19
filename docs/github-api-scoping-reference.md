@@ -4,7 +4,7 @@ The GitHub proxy lets an app call only the GitHub API endpoints its manifest dec
 
 ## Context
 
-An app that declares `github:read:<scope>` or `github:write:<scope>` reaches `api.github.com` through the proxy, with its real token. Its outbound grant is the proxy's port, `network:connect:8092`, and if it also declares a host pattern for the [egress broker](./egress-broker-reference.md), that broker refuses `api.github.com`, so the pattern can't bypass the method and path checks. For how this sits among the rest of Berth, see [enforcement](./kernel-enforcement.md#available-capabilities).
+An app that declares `github:read:<scope>` or `github:write:<scope>` reaches `api.github.com` through the proxy, with its real token. Its outbound grant is the proxy's port, `network:connect:8092`, and if it also declares a host pattern for the [egress broker](./egress-broker-reference.md), that broker refuses `api.github.com`, so the pattern can't bypass the method and path checks. For how this sits among the rest of Teraa, see [enforcement](./kernel-enforcement.md#available-capabilities).
 
 ## Containers
 

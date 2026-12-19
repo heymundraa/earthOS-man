@@ -2,7 +2,7 @@
 
 Boot a sandbox from a resident app and let an LLM agent use it. This example boots [`apps/filesystem`](../../../apps/filesystem), turns its exports (`write_file`, `read_file` and the rest) into tools, and asks the agent to write a file and read it back. It is the agent-side counterpart to the [`hello-world`](../../resident-apps/hello-world) resident app.
 
-It uses the experimental agent framework, `@earthos-man/agents`, which isn't published. Run it from a clone.
+It uses the experimental agent framework, `@teraa/agents`, which isn't published. Run it from a clone.
 
 ## Run it
 
@@ -38,7 +38,7 @@ node index-manual.mjs --connect=my-agent   # reconnects in milliseconds
 berth os down my-agent                     # from the repo root, when you're done
 ```
 
-See the [Berth OS reference](../../../docs/berth-os-reference.md).
+See the [Teraa OS reference](../../../docs/berth-os-reference.md).
 
 ## Multi-agent crews
 

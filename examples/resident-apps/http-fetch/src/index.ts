@@ -1,4 +1,4 @@
-import { defineApp, configureEgressProxy } from "@earthos-man/sdk";
+import { defineApp, configureEgressProxy } from "@teraa/sdk";
 import { z } from "zod";
 
 // The one line this app needs for entrypoint.sh's egress broker (started

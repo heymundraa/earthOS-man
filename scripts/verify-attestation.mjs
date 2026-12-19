@@ -2,8 +2,8 @@
 // The standalone attestation verifier.
 //
 // Deliberately depends on nothing but node:crypto and the schema described in
-// docs/attestation-reference.md, so a stranger can check a Berth attestation
-// record without installing Berth: `node verify-attestation.mjs <record.json>`.
+// docs/attestation-reference.md, so a stranger can check a Teraa attestation
+// record without installing Teraa: `node verify-attestation.mjs <record.json>`.
 //
 // What it checks:
 //   1. shape — required fields, sha256 formats, a positive run-record count
@@ -36,7 +36,7 @@ const RFC3339 = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})
 const ENFORCEMENT_STATUSES = new Set(["ACTIVE", "NOT_ENFORCED", "UNDETERMINED"]);
 const PROBE_STATUSES = new Set(["enforcing", "present_not_enforcing", "unsupported", "unknown"]);
 
-/** Stable-key JSON — must byte-match @earthos-man/audit's canonicalize(). */
+/** Stable-key JSON — must byte-match @teraa/audit's canonicalize(). */
 function canonicalize(value) {
   if (value === null || typeof value !== "object") return JSON.stringify(value) ?? "null";
   if (Array.isArray(value)) return `[${value.map(canonicalize).join(",")}]`;

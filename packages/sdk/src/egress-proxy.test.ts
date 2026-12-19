@@ -9,7 +9,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
 import { brotliCompressSync, gzipSync } from "node:zlib";
-import { generateSelfSignedCerts } from "@earthos-man/tls";
+import { generateSelfSignedCerts } from "@teraa/tls";
 import { getGlobalDispatcher, setGlobalDispatcher } from "undici";
 import { configureEgressProxy } from "./egress-proxy.js";
 

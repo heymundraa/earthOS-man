@@ -9,11 +9,11 @@ import type { Tool } from "./types.js";
  * Stands in for a resident-app export: a JSON Schema compiled from a
  * berth.yml IOSpec, and an invoke() that records what it was handed.
  */
-function fakeBerthTool(overrides: Partial<Tool> = {}): Tool & { calls: { input: unknown; signal?: AbortSignal }[] } {
+function fakeTeraaTool(overrides: Partial<Tool> = {}): Tool & { calls: { input: unknown; signal?: AbortSignal }[] } {
   const calls: { input: unknown; signal?: AbortSignal }[] = [];
   return {
     name: "read_file",
-    description: 'Berth resident app export "read_file" (from filesystem\'s berth.yml)',
+    description: 'Teraa resident app export "read_file" (from filesystem\'s berth.yml)',
     inputSchema: {
       type: "object",
       properties: { path: { type: "string" } },
@@ -33,12 +33,12 @@ function fakeBerthTool(overrides: Partial<Tool> = {}): Tool & { calls: { input: 
 // Vercel AI SDK
 // ---------------------------------------------------------------------------
 
-test("a Berth tool drives a real AI SDK generateText loop end to end", async () => {
+test("a Teraa tool drives a real AI SDK generateText loop end to end", async () => {
   // The assertion that matters for this module: a tool defined by a
-  // berth.yml, with no @earthos-man/agents Agent anywhere, executed by someone
+  // berth.yml, with no @teraa/agents Agent anywhere, executed by someone
   // else's loop. Run against the real `ai` package rather than a stub of it,
   // because what's being checked is whether the SDK accepts the shape.
-  const berthTool = fakeBerthTool();
+  const berthTool = fakeTeraaTool();
   let step = 0;
 
   // finishReason is the LanguageModelV3 object ({ unified, raw }), not the
@@ -78,26 +78,26 @@ test("a Berth tool drives a real AI SDK generateText loop end to end", async () 
   assert.deepEqual(berthTool.calls[0]?.input, { path: "/workspace/notes.txt" });
 });
 
-test("the Berth JSON Schema reaches the SDK intact, as a schema rather than an opaque object", async () => {
+test("the Teraa JSON Schema reaches the SDK intact, as a schema rather than an opaque object", async () => {
   // jsonSchema() is how the AI SDK accepts JSON Schema where it otherwise
   // wants Zod. It does NOT add validation — its `validate` hook is undefined
   // unless you supply one — so this asserts the schema survives the trip,
   // not that the SDK polices it. Input validation happens in the resident
   // app, where the capability is. See interop.ts.
-  const berthTool = fakeBerthTool();
+  const berthTool = fakeTeraaTool();
   const tools = (await toAiSdkTools([berthTool])) as Record<
     string,
     { description: string; inputSchema: { jsonSchema: { properties?: Record<string, unknown>; required?: string[] } } }
   >;
 
-  assert.ok(tools.read_file, "tool should be keyed by its Berth name");
+  assert.ok(tools.read_file, "tool should be keyed by its Teraa name");
   assert.match(tools.read_file!.description, /berth\.yml/);
   assert.deepEqual(tools.read_file!.inputSchema.jsonSchema.properties, { path: { type: "string" } });
   assert.deepEqual(tools.read_file!.inputSchema.jsonSchema.required, ["path"]);
 });
 
-test("an AI SDK abort reaches the Berth tool's invoke", async () => {
-  const berthTool = fakeBerthTool();
+test("an AI SDK abort reaches the Teraa tool's invoke", async () => {
+  const berthTool = fakeTeraaTool();
   const tools = (await toAiSdkTools([berthTool])) as Record<
     string,
     { execute: (input: unknown, options: { abortSignal?: AbortSignal }) => Promise<unknown> }
@@ -116,8 +116,8 @@ test("an AI SDK abort reaches the Berth tool's invoke", async () => {
 // LangChain / LangGraph
 // ---------------------------------------------------------------------------
 
-test("a Berth tool becomes a callable LangChain tool", async () => {
-  const berthTool = fakeBerthTool();
+test("a Teraa tool becomes a callable LangChain tool", async () => {
+  const berthTool = fakeTeraaTool();
   const [tool] = (await toLangChainTools([berthTool])) as {
     name: string;
     description: string;
@@ -135,8 +135,8 @@ test("a Berth tool becomes a callable LangChain tool", async () => {
   assert.match(output as string, /hello from a sandbox/);
 });
 
-test("a LangChain tool rejects input the Berth schema forbids", async () => {
-  const berthTool = fakeBerthTool();
+test("a LangChain tool rejects input the Teraa schema forbids", async () => {
+  const berthTool = fakeTeraaTool();
   const [tool] = (await toLangChainTools([berthTool])) as { invoke(input: unknown): Promise<unknown> }[];
 
   await assert.rejects(tool!.invoke({ wrong: "field" }));
@@ -144,7 +144,7 @@ test("a LangChain tool rejects input the Berth schema forbids", async () => {
 });
 
 test("a string-returning tool is passed through unchanged rather than double-encoded", async () => {
-  const berthTool = fakeBerthTool({ invoke: async () => "already a string" });
+  const berthTool = fakeTeraaTool({ invoke: async () => "already a string" });
   const [tool] = (await toLangChainTools([berthTool])) as { invoke(input: unknown): Promise<unknown> }[];
   assert.equal(await tool!.invoke({ path: "/x" }), "already a string");
 });
@@ -154,7 +154,7 @@ test("a string-returning tool is passed through unchanged rather than double-enc
 // ---------------------------------------------------------------------------
 
 test("toToolSpecs exposes the raw schema and a plain call function", async () => {
-  const berthTool = fakeBerthTool();
+  const berthTool = fakeTeraaTool();
   const [spec] = toToolSpecs([berthTool]);
 
   assert.equal(spec!.name, "read_file");
@@ -169,7 +169,7 @@ test("names survive multi-app namespacing untouched", async () => {
   // computerToolsFor() names a tool `<app>__<export>` when a Computer holds
   // more than one app. Rewriting that here would break the mapping
   // governance.ts uses to get from a Tool back to its owning app.
-  const namespaced = fakeBerthTool({ name: "filesystem__read_file" });
+  const namespaced = fakeTeraaTool({ name: "filesystem__read_file" });
   const tools = (await toAiSdkTools([namespaced])) as Record<string, unknown>;
   assert.ok(tools.filesystem__read_file);
 });

@@ -2,7 +2,7 @@
 
 Date: 2026-10-01. Branch `feat/vm-runtime`: `feat/vm-image` with `feat/vm-guest-init` merged in (29c404a), then the integration commits listed at the end. Machine: Apple M4 (10 cores), 16 GB, macOS 27.0, HVF, libkrun 1.19.6.
 
-This is the consolidated state of Berth's microVM runtime. The three earlier write-ups hold the detail behind each part. Where they disagree with this file, this file is current:
+This is the consolidated state of Teraa's microVM runtime. The three earlier write-ups hold the detail behind each part. Where they disagree with this file, this file is current:
 
 - [`microvm-spike.md`](microvm-spike.md): the libkrun spike. berth-vmm, our kernel, agent-init in a VM, the first enforcement checks.
 - [`microvm-image.md`](microvm-image.md): the pinned kernel, the content-addressed erofs rootfs, the state disk, and the libkrun truncation bug.
@@ -15,11 +15,11 @@ Artifacts live in `/Users/ash/berth-wt/vm-runtime-artifacts/` (`$ART`, `BERTH_VM
 
 The microVM runtime is the sandbox the berth CLI boots instead of a Docker container. The CLI starts `berth-vmm` on the Mac, which runs one VM per sandbox on HVF through libkrun 1.19.6, and the apps run inside that VM. It has no network device: the only way out is the egress dialer on the host ([`microvm-egress.md`](microvm-egress.md)).
 
-The kernel, the rootfs and berth-vmm come from a GitHub release that `.github/workflows/vm-artifacts.yml` builds from source, and `berth vm install` checks each file against the pins compiled into berth-vmm (open problem 1). libkrun 1.19.6 is built from source in the same workflow and shipped beside berth-vmm. The runtime runs on macOS (HVF) and on Linux with KVM ([`microvm-linux.md`](microvm-linux.md)). For how this sits among the rest of Berth, see the [README](../../README.md#level-2-containers).
+The kernel, the rootfs and berth-vmm come from a GitHub release that `.github/workflows/vm-artifacts.yml` builds from source, and `berth vm install` checks each file against the pins compiled into berth-vmm (open problem 1). libkrun 1.19.6 is built from source in the same workflow and shipped beside berth-vmm. The runtime runs on macOS (HVF) and on Linux with KVM ([`microvm-linux.md`](microvm-linux.md)). For how this sits among the rest of Teraa, see the [README](../../README.md#level-2-containers).
 
 ### Status
 
-**Since feat/local-vm-runtime, the berth CLI runs this.** `berth vm install`, `berth dev --runtime vm`, `berth mcp --runtime vm`, `berth rpc --runtime vm`, `berth doctor --sandbox vm` and `berth attest` on a VM session. The user-facing page is [`docs/local-vm.md`](../local-vm.md), and the CLI side is described under [The CLI's local-vm runtime](#the-clis-local-vm-runtime) below. **Released in 0.3.0** (2026-10-27) as opt-in, and **the default since 0.3.1** wherever it can run (Apple silicon macOS, Linux with a usable `/dev/kvm`): `resolveSandbox` falls back to `defaultSandbox()` in `packages/cli/src/vm/config.ts`, and a first boot installs berth-vmm and libkrun as well as the kernel and rootfs. In 0.3.0: `npm install -g @earthos-man/cli`, then `berth vm install`, which downloads release `vm-artifacts-8f79e8da-dfb5f6b0` (aarch64) or `vm-artifacts-10d4b54c-af4f3fc0` (x86_64). The Fresh install workflow checked that path from the registry on macOS 15 and Ubuntu 24.04.
+**Since feat/local-vm-runtime, the berth CLI runs this.** `berth vm install`, `berth dev --runtime vm`, `berth mcp --runtime vm`, `berth rpc --runtime vm`, `berth doctor --sandbox vm` and `berth attest` on a VM session. The user-facing page is [`docs/local-vm.md`](../local-vm.md), and the CLI side is described under [The CLI's local-vm runtime](#the-clis-local-vm-runtime) below. **Released in 0.3.0** (2026-10-27) as opt-in, and **the default since 0.3.1** wherever it can run (Apple silicon macOS, Linux with a usable `/dev/kvm`): `resolveSandbox` falls back to `defaultSandbox()` in `packages/cli/src/vm/config.ts`, and a first boot installs berth-vmm and libkrun as well as the kernel and rootfs. In 0.3.0: `npm install -g @teraa/cli`, then `berth vm install`, which downloads release `vm-artifacts-8f79e8da-dfb5f6b0` (aarch64) or `vm-artifacts-10d4b54c-af4f3fc0` (x86_64). The Fresh install workflow checked that path from the registry on macOS 15 and Ubuntu 24.04.
 
 | Goal | Result | Evidence |
 |---|---|---|

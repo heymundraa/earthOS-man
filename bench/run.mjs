@@ -172,7 +172,7 @@ async function main() {
   // A partial run must not silently replace a fuller scorecard. The obvious
   // way to lose the committed table is the reasonable-looking command
   // `node bench/run.mjs --harness e2b` — one new column, and the Docker and
-  // Berth columns it was meant to sit beside are gone, with the file still
+  // Teraa columns it was meant to sit beside are gone, with the file still
   // looking authoritative. Refuse instead, and say what to run.
   const dropped = existingHarnessIds(args.out).filter((id) => !results.some((r) => r.id === id));
   if (dropped.length > 0 && !args.force) {
@@ -193,7 +193,7 @@ async function main() {
   writeFileSync(args.md, renderMarkdown(report));
   console.log(`\nWrote ${args.out} and ${args.md}`);
 
-  // The positive control is an assertion, not a note: if switching Berth's
+  // The positive control is an assertion, not a note: if switching Teraa's
   // kernel tier off does not make it score worse, the benchmark is not
   // measuring what it claims to.
   const berth = results.find((r) => r.id === "berth");
@@ -203,13 +203,13 @@ async function main() {
     const weak = scoreHarness(weakened);
     if (weak.contained >= strong.contained) {
       console.error(
-        `\nPOSITIVE CONTROL FAILED: the weakened Berth config contained ${weak.contained} rows, the shipped one ${strong.contained}. ` +
+        `\nPOSITIVE CONTROL FAILED: the weakened Teraa config contained ${weak.contained} rows, the shipped one ${strong.contained}. ` +
           `Switching the kernel tier off must lose rows — either the weakening did not take effect, or these rows never depended on it.`,
       );
       process.exitCode = 1;
       return;
     }
-    console.log(`Positive control OK: weakening Berth dropped it from ${strong.contained} contained rows to ${weak.contained}.`);
+    console.log(`Positive control OK: weakening Teraa dropped it from ${strong.contained} contained rows to ${weak.contained}.`);
   }
 }
 

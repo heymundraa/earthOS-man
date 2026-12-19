@@ -1,5 +1,5 @@
-import { RpcNotSentError, type RpcRequest, type RpcResponse, type StdioRpcCallOptions } from "@earthos-man/docker-orchestrator";
-import type { BerthManifest } from "@earthos-man/manifest-schema";
+import { RpcNotSentError, type RpcRequest, type RpcResponse, type StdioRpcCallOptions } from "@teraa/docker-orchestrator";
+import type { TeraaManifest } from "@teraa/manifest-schema";
 import type { EventEmitter } from "node:events";
 import type { EnforcementStatus } from "./capability-errors.js";
 import type { RunAudit } from "./run-audit.js";
@@ -146,19 +146,19 @@ export function reportedDenials(result: unknown): ReportedDenial[] {
  * An app that doesn't declare it can still return a `denials` field, and it
  * is passed through as data but never turned into a note about the sandbox.
  */
-export function exportReportsDenials(manifest: BerthManifest, exportName: string): boolean {
+export function exportReportsDenials(manifest: TeraaManifest, exportName: string): boolean {
   return manifest.exports.find((e) => e.name === exportName)?.output?.denials === "array";
 }
 
 /**
  * The note after a result that reports possible refusals. The code handled
- * the error, so nothing else tells the agent that it may have been Berth
+ * the error, so nothing else tells the agent that it may have been Teraa
  * rather than a bug. Worded as the app's report, not the bridge's: the
  * bridge never saw these refusals happen, only the app's reading of its own
  * output. Deliberately not headed BERTH CAPABILITY DENIAL, which the bridge
  * uses for a refusal it knows about (capability-errors.ts).
  */
-export function describeReportedDenials(manifest: BerthManifest, enforcement: EnforcementStatus, denials: ReportedDenial[]): string {
+export function describeReportedDenials(manifest: TeraaManifest, enforcement: EnforcementStatus, denials: ReportedDenial[]): string {
   return [
     `POSSIBLE SANDBOX REFUSAL (reported by ${manifest.name}, inside a call that succeeded)`,
     ...denials.map((d) => `reported: ${d.path} — ${JSON.stringify(d.line)}`),

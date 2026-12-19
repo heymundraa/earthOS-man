@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds the pinned Berth guest kernel Image (kernel/manifest-<arch>.toml) in a pinned
+# Builds the pinned Teraa guest kernel Image (kernel/manifest-<arch>.toml) in a pinned
 # Alpine builder (scripts/common.sh: a libkrun builder VM on macOS, a container
 # on a Linux runner; CI uses this script as is). Nothing is installed on the
 # host: sources are downloaded into $ART/cache and sha256-checked here, the

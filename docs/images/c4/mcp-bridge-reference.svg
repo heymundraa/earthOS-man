@@ -85,7 +85,7 @@
 <text x="150" y="367" text-anchor="middle" dominant-baseline="middle" fill="#ffffff">
 <tspan x="150" font-size="15.5" font-weight="700">Resident app</tspan>
 <tspan x="150" dy="17" font-size="11.5" opacity="0.85">[Container: berth-vmm, agent-init]</tspan>
-<tspan x="150" dy="20" font-size="12.5">The same policy, on Berth's</tspan>
+<tspan x="150" dy="20" font-size="12.5">The same policy, on Teraa's</tspan>
 <tspan x="150" dy="17" font-size="12.5">pinned kernel</tspan>
 </text>
 <rect x="24" y="526" width="16" height="16" rx="4" fill="#438dd5" stroke="#3c7fc0"/>

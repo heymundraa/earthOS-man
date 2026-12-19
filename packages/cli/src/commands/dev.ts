@@ -9,8 +9,8 @@ import {
   declaresTerminalCapability,
   needsBrowserPorts,
   needsTerminalPort,
-} from "@earthos-man/docker-orchestrator";
-import type { BerthManifest } from "@earthos-man/manifest-schema";
+} from "@teraa/docker-orchestrator";
+import type { TeraaManifest } from "@teraa/manifest-schema";
 import { loadManifestOrExit } from "../util/manifest.js";
 import { resolveSandbox } from "../vm/config.js";
 import { runDevVm } from "../vm/dev.js";
@@ -116,7 +116,7 @@ export default class Dev extends Command {
   }
 
   private printDiagnostics(
-    manifests: BerthManifest[],
+    manifests: TeraaManifest[],
     ports: { vnc?: number; novnc?: number; terminal?: number },
     credentials: { terminal?: string; vnc?: string },
   ): void {

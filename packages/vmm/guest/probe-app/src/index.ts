@@ -10,7 +10,7 @@
 //   net       what this app (no network capability) can reach: the egress
 //             broker's port, the broker's dial socket, a TCP connect out, and
 //             whether it was handed BERTH_EGRESS_PROXY_URL
-import { defineApp } from "@earthos-man/sdk";
+import { defineApp } from "@teraa/sdk";
 import { z } from "zod";
 import { execFileSync } from "node:child_process";
 import { readFileSync, statSync } from "node:fs";

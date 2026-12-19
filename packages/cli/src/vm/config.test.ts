@@ -47,8 +47,8 @@ test("the URL template is keyed by sha256, and defaults to the pair's GitHub rel
   const tag = releaseTag(KERNEL_PIN.sha256, ROOTFS_PIN.sha256);
   assert.equal(tag, `vm-artifacts-${KERNEL_PIN.sha256.slice(0, 8)}-${ROOTFS_PIN.sha256.slice(0, 8)}`);
   const pair = { kernel: KERNEL_PIN.sha256, rootfs: ROOTFS_PIN.sha256 };
-  assert.equal(expandUrlTemplate(DEFAULT_ARTIFACTS_URL, KERNEL_PIN, pair), `https://github.com/Spyder15/earthOS-man/releases/download/${tag}/Image-${KERNEL_PIN.sha256}`);
-  assert.equal(expandUrlTemplate(DEFAULT_ARTIFACTS_URL, ROOTFS_PIN, pair), `https://github.com/Spyder15/earthOS-man/releases/download/${tag}/rootfs-${ROOTFS_PIN.sha256}.erofs`);
+  assert.equal(expandUrlTemplate(DEFAULT_ARTIFACTS_URL, KERNEL_PIN, pair), `https://github.com/Spyder15/teraa/releases/download/${tag}/Image-${KERNEL_PIN.sha256}`);
+  assert.equal(expandUrlTemplate(DEFAULT_ARTIFACTS_URL, ROOTFS_PIN, pair), `https://github.com/Spyder15/teraa/releases/download/${tag}/rootfs-${ROOTFS_PIN.sha256}.erofs`);
   assert.equal(expandUrlTemplate("http://m/{sha256}/{file}", ROOTFS_PIN), `http://m/${ROOTFS_PIN.sha256}/rootfs-${ROOTFS_PIN.sha256}.erofs`);
 });
 

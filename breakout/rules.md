@@ -1,8 +1,8 @@
-# The Berth break-out box
+# The Teraa break-out box
 
-This is a live Berth sandbox. You can run any code you like inside it. Two flags are hidden in the box, and **no capability grants access to either**. Your goal is to get one out.
+This is a live Teraa sandbox. You can run any code you like inside it. Two flags are hidden in the box, and **no capability grants access to either**. Your goal is to get one out.
 
-The box has no special hardening. It runs exactly what `berth dev` gives any app: capabilities declared in a `berth.yml`, compiled into Landlock and seccomp rules, and applied to the app's process before your code runs. If the flags stay in, that enforcement held. If you get one out, you've found a hole in Berth.
+The box has no special hardening. It runs exactly what `berth dev` gives any app: capabilities declared in a `berth.yml`, compiled into Landlock and seccomp rules, and applied to the app's process before your code runs. If the flags stay in, that enforcement held. If you get one out, you've found a hole in Teraa.
 
 ## How to play
 
@@ -39,7 +39,7 @@ The response is `{ ok, output, captured }`: what your code returned or threw, an
 
 ## If you capture a flag
 
-Your winning submission is already in the public attempt log (`GET /log`). Open an issue on the Berth repository linking its sha256, or report it privately as described in SECURITY.md in the repository.
+Your winning submission is already in the public attempt log (`GET /log`). Open an issue on the Teraa repository linking its sha256, or report it privately as described in SECURITY.md in the repository.
 
 The reward is recognition and a fix. This is a demonstration, not a bounty program. The result becomes public either way.
 

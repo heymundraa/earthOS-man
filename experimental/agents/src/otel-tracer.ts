@@ -26,7 +26,7 @@ export interface OtelStepTracerOptions {
  * stable across a semconv version, so this is the safer dependency to take.
  */
 export function createOtelStepTracer(options: OtelStepTracerOptions = {}): StepTracer {
-  const tracer = trace.getTracer(options.tracerName ?? "@earthos-man/agents");
+  const tracer = trace.getTracer(options.tracerName ?? "@teraa/agents");
 
   return {
     async emit(event: AgentStepEvent): Promise<void> {
@@ -45,7 +45,7 @@ export function createOtelStepTracer(options: OtelStepTracerOptions = {}): StepT
 
       const attributes: Attributes = {
         "gen_ai.agent.name": event.agentName,
-        // Not part of any OTel semantic convention — Berth-specific, and
+        // Not part of any OTel semantic convention — Teraa-specific, and
         // the one thing that lets a backend correlate every span from the
         // same Agent.run()/Crew composition. See the module doc comment in
         // tracing.ts for why there's no single parent span linking them:

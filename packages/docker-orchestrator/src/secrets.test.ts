@@ -16,7 +16,7 @@ import {
   writePerAppSecretsFiles,
 } from "./secrets.js";
 
-test("isSecretEnvName catches the credentials Berth itself sets", () => {
+test("isSecretEnvName catches the credentials Teraa itself sets", () => {
   for (const name of [
     "BERTH_HTTP_RPC_TOKEN",
     "BERTH_TERMINAL_CREDENTIAL",
@@ -47,7 +47,7 @@ test("isSecretEnvName catches real provider key names, including ones that don't
   }
 });
 
-test("isSecretEnvName leaves Berth's own non-credential env alone", () => {
+test("isSecretEnvName leaves Teraa's own non-credential env alone", () => {
   for (const name of [
     "BERTH_APPS",
     "BERTH_WORKSPACE_ROOT",
@@ -169,7 +169,7 @@ test("writeContainerSecretsFile writes 0600 in a 0700 directory", async () => {
  * The second `berth dev` boot of the same app is the case that matters:
  * writeFile()'s `mode` is ignored entirely for a file that already exists, so
  * a mode set only at creation time would silently decay the moment anything
- * (an editor, a `cp`, an earlier Berth version) left a 0644 file behind.
+ * (an editor, a `cp`, an earlier Teraa version) left a 0644 file behind.
  */
 test("writeContainerSecretsFile re-tightens the mode of a file that already exists", async () => {
   const runDir = await mkdtemp(join(tmpdir(), "berth-secrets-run-"));

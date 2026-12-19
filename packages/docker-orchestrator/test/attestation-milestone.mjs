@@ -2,7 +2,7 @@
 // `berth attest <runId>` emits a per-run record binding the
 // audit-chain head, enforcement AS MEASURED for the boot, the enforced
 // capability-policy hash, boot id, and image digest — and the standalone
-// verifier (scripts/verify-attestation.mjs, no Berth dependency) accepts the
+// verifier (scripts/verify-attestation.mjs, no Teraa dependency) accepts the
 // genuine record and rejects edited ones. Two boots of the same fixture:
 //
 //   Measured boot — whatever this host really is:
@@ -37,8 +37,8 @@ import { mkdtemp, mkdir, readFile, writeFile, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { PassThrough } from "node:stream";
-import { loadManifest } from "@earthos-man/manifest-schema";
-import { createFileAuditSink, readAuditFile, verifyAuditChain, attestationDigest } from "@earthos-man/audit";
+import { loadManifest } from "@teraa/manifest-schema";
+import { createFileAuditSink, readAuditFile, verifyAuditChain, attestationDigest } from "@teraa/audit";
 import Docker from "dockerode";
 import { buildImage, checkoutTag, startContainer, stopContainer, probeKernel } from "../dist/index.js";
 

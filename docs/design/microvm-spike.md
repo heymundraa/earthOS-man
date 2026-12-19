@@ -1,4 +1,4 @@
-# Spike: Berth inside a Berth-owned microVM (libkrun on macOS)
+# Spike: Teraa inside a Teraa-owned microVM (libkrun on macOS)
 
 Date: 2026-09-30. Branch `spike/libkrun-vm`. Machine: Apple M4 (10 cores), 16 GB RAM, macOS 27.0, HVF.
 
@@ -10,7 +10,7 @@ Code lives in `packages/vmm/`. Nothing big is committed. Kernels, root filesyste
 
 ## Context
 
-The spike asks whether Berth's sandbox can run in a microVM we launch ourselves on macOS, in place of a Docker container. There is no CLI yet: you run the build and boot scripts in `packages/vmm/scripts/` by hand. The host is the M4 above, on HVF, with libkrun 1.19.6 and libkrunfw from Homebrew (`/opt/homebrew/opt`). The guest has no network. Only the builder VMs reach the internet, for Alpine packages and the kernel source (problem 8). The baseline it is measured against is the Docker path ([Compared with the Docker baseline](#compared-with-the-docker-baseline)).
+The spike asks whether Teraa's sandbox can run in a microVM we launch ourselves on macOS, in place of a Docker container. There is no CLI yet: you run the build and boot scripts in `packages/vmm/scripts/` by hand. The host is the M4 above, on HVF, with libkrun 1.19.6 and libkrunfw from Homebrew (`/opt/homebrew/opt`). The guest has no network. Only the builder VMs reach the internet, for Alpine packages and the kernel source (problem 8). The baseline it is measured against is the Docker path ([Compared with the Docker baseline](#compared-with-the-docker-baseline)).
 
 ## Containers
 
@@ -71,7 +71,7 @@ Output (in `$ART/kernel/`): `Image` (23.7 MB), `config`, `check.txt` (the per-li
 `scripts/build-rootfs.sh` produces:
 
 - `$ART/rootfs-notes` (77 MB): the Alpine minirootfs, plus `nodejs` (v24.18.1) and `socat` installed in a one-off prep VM with TSI on, `/usr/local/bin/agent-init`, `/usr/local/bin/berth-probe`, `/sbin/berth-init`, the policy compiler bundle at `/opt/berth/sdk-node/generate-capability-policy.mjs`, and a `notes` user (uid/gid 10000). `/etc/resolv.conf` is emptied, since there is no network.
-- `$ART/app-notes` (4.8 MB): `berth.yml` from `apps/notes`, `dist/index.mjs` (the notes app, with `@earthos-man/sdk` and zod bundled in) and `runtime.mjs` (the SDK runtime, bundled). The runtime has to be inside the app directory because the compiled read policy only grants the app's cwd plus the system directories, just as `node_modules/@earthos-man/sdk` sits under the app in the image.
+- `$ART/app-notes` (4.8 MB): `berth.yml` from `apps/notes`, `dist/index.mjs` (the notes app, with `@teraa/sdk` and zod bundled in) and `runtime.mjs` (the SDK runtime, bundled). The runtime has to be inside the app directory because the compiled read policy only grants the app's cwd plus the system directories, just as `node_modules/@teraa/sdk` sits under the app in the image.
 
 The bundles come from `scripts/bundle-notes.mjs`, using the same esbuild options as `bundle-daemons.mjs`, built from this worktree's sources. The worktree has no `node_modules`, so esbuild, yaml and zod are resolved read-only from the main checkout's installed tree (`NODE_MODULES_FROM`, default `~/agentOS`). Nothing was installed.
 

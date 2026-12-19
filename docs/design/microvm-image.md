@@ -131,7 +131,7 @@ The in-builder scripts see `/in` or `/src`, `/out` and `/build` either way, and 
 | `SHA256SUMS` | every asset |
 | GPL-2.0 sources | `linux-6.12.109.tar.xz` and `libkrunfw-5.6.2.tar.gz` (the exact tarballs, sha256-checked against the manifest), `berth-kernel.config`, `kernel-config-<sha256>` (the resolved `.config`), `kernel-build-in-vm.sh`, `kernel-toolchain-<sha256>.txt`, and `SOURCES.md` describing them |
 
-**Fetch.** `berth vm install` takes the pins from berth-vmm (else its own), derives the tag, and downloads `https://github.com/Spyder15/earthOS-man/releases/download/vm-artifacts-{kernel8}-{rootfs8}/{asset}` into `~/.berth/vm`, checking the size as it streams and the sha256 before anything is renamed into place. A mirror is any URL template (`--url`, `BERTH_VM_ARTIFACTS_URL`, `vm.artifactsUrl`), including `file://`. When no berth-vmm is found, it downloads the published one, but only if the CLI pins its sha256 (`VMM_PINS` in `packages/cli/src/vm/pins.ts`). It then clears `com.apple.quarantine` on that verified file. The workflow prints the pin line to add after a build, since a binary CI builds can't be pinned before CI builds it.
+**Fetch.** `berth vm install` takes the pins from berth-vmm (else its own), derives the tag, and downloads `https://github.com/Spyder15/teraa/releases/download/vm-artifacts-{kernel8}-{rootfs8}/{asset}` into `~/.berth/vm`, checking the size as it streams and the sha256 before anything is renamed into place. A mirror is any URL template (`--url`, `BERTH_VM_ARTIFACTS_URL`, `vm.artifactsUrl`), including `file://`. When no berth-vmm is found, it downloads the published one, but only if the CLI pins its sha256 (`VMM_PINS` in `packages/cli/src/vm/pins.ts`). It then clears `com.apple.quarantine` on that verified file. The workflow prints the pin line to add after a build, since a binary CI builds can't be pinned before CI builds it.
 
 **Integrity.** The sha256 pins are the root of trust. They are compiled into berth-vmm and the CLI, which the user already trusts. The CI rebuild is the independent second build that shows the pins come from this source. Sigstore or minisign signing of the release would add provenance on top, but is not done.
 
@@ -197,7 +197,7 @@ We keep the spike's `app` virtio-fs share, mounted read-only at `/app`, instead 
 
 - **`berth dev` edits must show up without a rebuild.** A layer means a mkfs plus a new hash on every save. The share is the Docker bind mount's equivalent.
 - The app is small and read once at start (5 MB of bundles), so virtio-fs's per-access cost is negligible there. That cost is why the *system* tree, which `node` dlopens and reads all over, moved to a block image.
-- The base image stays one shared, cacheable artifact per Berth release instead of one per app.
+- The base image stays one shared, cacheable artifact per Teraa release instead of one per app.
 - The cost is ownership. virtio-fs has no uid mapping, so `/app` shows the host user, **501:20**, inside the guest. It is read-only and world-readable (0644/0755), so the app (10000) can read it and nobody can write it. 501 is not in the guest's passwd. For `berth deploy` or attested runs, a per-app erofs layer (same builder, hashed, owner 0:0) is the better fit: it would be measured like the rootfs, while the share is not.
 
 #### Ownership inside the guest (`MODE=inspect`)

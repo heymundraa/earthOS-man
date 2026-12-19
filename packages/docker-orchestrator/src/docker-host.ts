@@ -4,10 +4,10 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 
 /**
- * Which Docker daemon Berth talks to, resolved the way the `docker` CLI does.
+ * Which Docker daemon Teraa talks to, resolved the way the `docker` CLI does.
  *
  * dockerode only reads DOCKER_HOST and otherwise dials /var/run/docker.sock,
- * so `docker context use colima` used to be invisible to every Berth command:
+ * so `docker context use colima` used to be invisible to every Teraa command:
  * `docker ps` showed Colima while `berth doctor` checked Docker Desktop. On a
  * Mac that is exactly the wrong way round — Colima is the host that enforces
  * Landlock, and Docker Desktop is the one that can't.

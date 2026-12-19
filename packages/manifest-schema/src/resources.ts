@@ -3,7 +3,7 @@
  * sandbox around every app's cgroup needs on top of that.
  *
  * Lives here rather than in either consumer because two of them must agree on
- * it: the policy compilers (@earthos-man/sdk's generate-capability-policy.ts and
+ * it: the policy compilers (@teraa/sdk's generate-capability-policy.ts and
  * its Python mirror, which write one app's limits into its capability policy
  * for entrypoint.sh to apply) and docker-orchestrator (which sizes the
  * container those cgroups sit in). A container cap computed from one set of
@@ -11,10 +11,10 @@
  * reserve to whichever happened to be larger.
  *
  * The values are the cgroup v2 interface files themselves, as the strings
- * written to them. That is deliberate: the same files exist in a Berth-owned
+ * written to them. That is deliberate: the same files exist in a Teraa-owned
  * microVM's guest kernel, so the in-sandbox half never has to be translated
  * again, and a policy file can be read by a person who knows cgroups without
- * knowing Berth.
+ * knowing Teraa.
  */
 
 /** The CFS period every `cpu.max` uses, in microseconds — the kernel's own default. */

@@ -1,11 +1,11 @@
 import { z } from "zod";
 import { zodToJsonSchema } from "zod-to-json-schema";
-import type { ExportSpecType, JsonPrimitiveTypeName } from "@earthos-man/manifest-schema";
+import type { ExportSpecType, JsonPrimitiveTypeName } from "@teraa/manifest-schema";
 import type { ComputerAppSpec } from "./resolve-apps.js";
 import type { Tool } from "./types.js";
 
 /**
- * Same primitive-type switch as @earthos-man/cli's mcp-tools.ts zodFor() — berth.yml's
+ * Same primitive-type switch as @teraa/cli's mcp-tools.ts zodFor() — berth.yml's
  * IOSpec is intentionally flat (no nesting), so this is strictly a
  * schema-shape mapping, not a re-derivation of whatever richer Zod schema the
  * app author wrote in app.export({input: ...}) (that never crosses the RPC
@@ -63,7 +63,7 @@ export function computerToolsFor(
     for (const exportSpec of app.manifest.exports) {
       tools.push({
         name: toolNameFor(app.name, exportSpec.name, namespaced),
-        description: `Berth resident app export "${exportSpec.name}" (from ${app.name}'s berth.yml)`,
+        description: `Teraa resident app export "${exportSpec.name}" (from ${app.name}'s berth.yml)`,
         inputSchema: inputSchemaFor(exportSpec),
         invoke: (input: unknown) => call(app.name, exportSpec.name, input),
       });

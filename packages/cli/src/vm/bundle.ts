@@ -11,8 +11,8 @@ import { vmAppsCache } from "./paths.js";
  * (packages/vmm/scripts/build-apps.sh makes the same layout for the e2e):
  *
  *   berth.yml                 copied
- *   dist/index.mjs            the app, with @earthos-man/sdk, zod and its other dependencies inlined
- *   runtime.mjs               @earthos-man/sdk's resident-app runtime, bundled
+ *   dist/index.mjs            the app, with @teraa/sdk, zod and its other dependencies inlined
+ *   runtime.mjs               @teraa/sdk's resident-app runtime, bundled
  *   proto/context_bus.proto   what the runtime's context-bus client loads
  *
  * The guest has node but no node_modules, so everything is bundled with
@@ -77,12 +77,12 @@ export function loadEsbuild(appDir: string): Esbuild {
 
 export function resolveSdkRuntime(appDir: string): { path: string; from: "project" | "cli" } {
   try {
-    return { path: projectRequire(appDir).resolve("@earthos-man/sdk/runtime"), from: "project" };
+    return { path: projectRequire(appDir).resolve("@teraa/sdk/runtime"), from: "project" };
   } catch {}
   try {
-    return { path: cliRequire.resolve("@earthos-man/sdk/runtime"), from: "cli" };
+    return { path: cliRequire.resolve("@teraa/sdk/runtime"), from: "cli" };
   } catch {}
-  throw new Error("@earthos-man/sdk is not installed in the project or alongside the berth CLI");
+  throw new Error("@teraa/sdk is not installed in the project or alongside the berth CLI");
 }
 
 export function findEntry(appDir: string): string {
@@ -150,7 +150,7 @@ const builtin = (p: string) => p.startsWith("node:") || builtinModules.includes(
 
 /**
  * A bare import esbuild can't resolve from the importing file is retried from
- * the CLI's own directory, where @earthos-man/sdk and zod are dependencies.
+ * the CLI's own directory, where @teraa/sdk and zod are dependencies.
  */
 /** Imports left out of a VM bundle on purpose: the SDK catches their failure to load. */
 const OPTIONAL_EXTERNALS = ["@xenova/transformers"];

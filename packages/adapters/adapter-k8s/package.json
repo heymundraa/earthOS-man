@@ -1,5 +1,5 @@
 {
-  "name": "@earthos-man/adapter-k8s",
+  "name": "@teraa/adapter-k8s",
   "version": "0.3.1",
   "description": "DeployAdapter implementation targeting a Kubernetes cluster",
   "type": "module",
@@ -18,14 +18,14 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Spyder15/earthOS-man.git",
+    "url": "https://github.com/Spyder15/teraa.git",
     "directory": "packages/adapters/adapter-k8s"
   },
-  "homepage": "https://github.com/Spyder15/earthOS-man#readme",
+  "homepage": "https://github.com/Spyder15/teraa#readme",
   "bugs": {
-    "url": "https://github.com/Spyder15/earthOS-man/issues"
+    "url": "https://github.com/Spyder15/teraa/issues"
   },
-  "author": "Berth Contributors",
+  "author": "Teraa Contributors",
   "keywords": [
     "kubernetes",
     "deploy-adapter",
@@ -46,13 +46,13 @@
     "prepublishOnly": "pnpm run build"
   },
   "dependencies": {
-    "@earthos-man/adapter-core": "workspace:*",
-    "@earthos-man/manifest-schema": "workspace:*"
+    "@teraa/adapter-core": "workspace:*",
+    "@teraa/manifest-schema": "workspace:*"
   },
   "devDependencies": {
     "typescript": "^7.0.2",
     "@types/node": "^26.6.2",
-    "@earthos-man/docker-orchestrator": "workspace:*",
+    "@teraa/docker-orchestrator": "workspace:*",
     "dockerode": "^5.0.1"
   },
   "peerDependencies": {

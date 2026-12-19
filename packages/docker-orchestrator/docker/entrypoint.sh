@@ -88,7 +88,7 @@ start_display_stack() {
 #
 # Every failure below warns and continues rather than aborting the boot. A
 # container where identity provisioning failed is exactly as (un)isolated as
-# every Berth container was before this existed: agent-init sees no
+# every Teraa container was before this existed: agent-init sees no
 # BERTH_APP_UID and stays root, which is a known posture rather than a new
 # one. Failing the boot instead would turn a `chown` that a read-only mount
 # refused into a container that won't start.
@@ -142,14 +142,14 @@ provision_app_identity() {
   # .berth only — deliberately NOT the app directory itself. That directory is
   # the developer's own repository under `berth dev`'s bind mount, and
   # chown -R'ing someone's working tree was rejected for that reason. .berth is
-  # different in kind: Berth creates it, it is gitignored, and in a real
+  # different in kind: Teraa creates it, it is gitignored, and in a real
   # `berth dev` it is a Docker-owned named volume (container.ts's
   # appStateVolume) rather than a host directory at all.
   #
   # The cost is unchanged: an app that declares a write path
   # inside a host-owned bind mount cannot write it as a non-root uid. 1.6
   # made that mount read-only, so for `berth dev` the question is now mostly
-  # moot; where it is not, the app gets a truthful EACCES rather than Berth
+  # moot; where it is not, the app gets a truthful EACCES rather than Teraa
   # rewriting ownership on the host to paper over it.
   mkdir -p "$app_dir/.berth"
   chown -R "$id:$id" "$app_dir/.berth" 2>/dev/null \
@@ -175,11 +175,11 @@ provision_app_identity() {
 # both the authorization and the identity, because which socket a connection
 # arrived on is a fact the kernel established at connect(2) and the caller
 # cannot influence. That is Step 4's SO_PEERCRED property, obtained the only
-# way available to a Node server — see @earthos-man/sdk's rpc.ts.
+# way available to a Node server — see @teraa/sdk's rpc.ts.
 #
 # This is the authorized half of cross-app socket access. The unauthorized half —
 # any app reaching any other app's socket because they all sat in a 1777
-# directory — is what Step 3 closes; but @earthos-man/agents' generated agent app
+# directory — is what Step 3 closes; but @teraa/agents' generated agent app
 # genuinely calls its sibling apps' exports (network.ts's callSibling, the
 # agent-as-tool path), so closing it without an opt-in would delete a shipped
 # feature rather than secure it. Declaring the capability is now what buys it,
@@ -234,7 +234,7 @@ grant_invoke_access() {
 # owned by the governor and group-owned by the caller means the caller is the
 # only unprivileged uid that can traverse in, so the governor learns which app
 # is asking from the kernel rather than from the request body.
-# What @earthos-man/sdk's gate reads, per app. Unset (rather than empty) when no
+# What @teraa/sdk's gate reads, per app. Unset (rather than empty) when no
 # governor is loaded, which is the common case and the one where the gate
 # costs nothing: with no BERTH_GOVERNANCE_APP the SDK skips the check
 # entirely. The governor's own exports are exempted here *and* in the SDK —
@@ -358,7 +358,7 @@ export_app_environment() {
 # The one host-owned directory a `berth dev` app still has to write, and all
 # that is left of the host-ownership problem per-app uids created. The
 # workspace root itself is read-only, so this is not
-# the repository — it is `.berth/dev-workspace`, which Berth creates,
+# the repository — it is `.berth/dev-workspace`, which Teraa creates,
 # gitignores, and mounts specifically to hold app data.
 #
 # Option 2 from that blocker: chgrp to the shared group rather than chown to
@@ -367,7 +367,7 @@ export_app_environment() {
 # files created in it stay reachable by the next app.
 #
 # It does mutate ownership on the developer's host, and that is a real cost
-# stated rather than hidden — bounded to one Berth-created, gitignored
+# stated rather than hidden — bounded to one Teraa-created, gitignored
 # directory, which is the trade the design accepted.
 grant_dev_workspace() {
   local dir="${BERTH_WORKSPACE_ROOT:-}"
@@ -529,7 +529,7 @@ app_runtime() {
 
 # base.Dockerfile's CMD, which is what a container started with no command of
 # its own passes here.
-NODE_RUNTIME_CMD="node node_modules/@earthos-man/sdk/dist/runtime.js"
+NODE_RUNTIME_CMD="node node_modules/@teraa/sdk/dist/runtime.js"
 
 # The copy of berth_sdk every image carries: root-owned, written at build
 # time, and nothing an app can write.
@@ -574,7 +574,7 @@ run_python_sdk_tool() {
     "$BERTH_IMAGE_PYTHON_SDK" "berth_sdk.$1"
 }
 
-# The image's own copy of @earthos-man/sdk's root-run tools: the policy compiler
+# The image's own copy of @teraa/sdk's root-run tools: the policy compiler
 # and the lifecycle flags, each bundled into one file with nothing left to
 # import but node's own modules (scripts/bundle-daemons.mjs). Root-owned,
 # written at build time, and nothing an app can write.
@@ -582,8 +582,8 @@ BERTH_IMAGE_NODE_SDK=/opt/berth/sdk-node
 
 # The Node counterpart of run_python_sdk_tool: runs one of those tools as
 # root, before agent-init, by absolute path. They used to run from the app's
-# own node_modules/@earthos-man/sdk, and a bare import there is looked up first in
-# node_modules/@earthos-man/sdk/dist/node_modules, which no image has: an app
+# own node_modules/@teraa/sdk, and a bare import there is looked up first in
+# node_modules/@teraa/sdk/dist/node_modules, which no image has: an app
 # could declare filesystem:write: for it, have it created for itself by
 # precreate_declared_paths, and plant a module there for root to run on the
 # next boot. The bundle imports nothing but node's own modules, so where it
@@ -614,7 +614,7 @@ run_node_sdk_tool() {
 #           └── ...                   memory.swap.max, pids.max
 #
 # Built here, in the sandbox, rather than through Docker's API, because the
-# same files exist in a Berth-owned microVM's guest kernel: the limits are
+# same files exist in a Teraa-owned microVM's guest kernel: the limits are
 # the policy compiler's (cgroupLimits in each app's capability policy), and
 # nothing below knows it is inside a container.
 #
@@ -634,7 +634,7 @@ BERTH_CGROUP_CONTROLLERS=""
 # policy file lists. cgroup.procs and cgroup.subtree_control are not limits,
 # and memory.high stays at the kernel's max on purpose: with no swap, an app
 # past it is throttled indefinitely instead of OOM-killed at memory.max (see
-# appCgroupLimits in @earthos-man/manifest-schema).
+# appCgroupLimits in @teraa/manifest-schema).
 BERTH_CGROUP_LIMIT_FILES="cpu.max cpu.weight memory.max memory.swap.max pids.max"
 
 # JSON string contents: backslashes and double quotes escaped. Everything
@@ -947,7 +947,7 @@ if [ -z "${BERTH_APPS:-}" ]; then
   fi
 
   # Translates berth.yml's capabilities into the JSON policy agent-init reads
-  # (see @earthos-man/sdk's generate-capability-policy.ts for why this lives in
+  # (see @teraa/sdk's generate-capability-policy.ts for why this lives in
   # Node/TypeScript rather than being parsed from YAML in Rust) — mirrored
   # exactly in Python for a `runtime: python` app (same policy JSON shape;
   # agent-init doesn't care which one wrote it).
@@ -981,7 +981,7 @@ if [ -z "${BERTH_APPS:-}" ]; then
     echo "[berth:entrypoint] browser:navigate:*/network:host:* capability declared — starting egress broker on 127.0.0.1:${EGRESS_BROKER_PORT}" >&2
     BERTH_CAPABILITY_POLICY="${BERTH_CAPABILITY_POLICY:-$PWD/.berth/capability-policy.json}" node /usr/local/bin/berth-egress-broker.js &
     # The standardized way any resident app's own code (not just Chromium's
-    # --proxy-server flag) discovers the broker — @earthos-man/sdk's
+    # --proxy-server flag) discovers the broker — @teraa/sdk's
     # configureEgressProxy() reads exactly this. Same name whether this app
     # got here via browser:navigate:* or network:host:*.
     export BERTH_EGRESS_PROXY_URL="http://127.0.0.1:${EGRESS_BROKER_PORT}"
@@ -1037,7 +1037,7 @@ if [ -z "${BERTH_APPS:-}" ]; then
       || echo "[berth:entrypoint] WARNING: mesh-daemon's control socket never appeared — continuing without mesh" >&2
   fi
 
-  # No BERTH_TOKEN_SECRET any more. It backed @earthos-man/sdk's HMAC-signed
+  # No BERTH_TOKEN_SECRET any more. It backed @teraa/sdk's HMAC-signed
   # capability tokens, which were removed: nothing ever
   # verified one, and exporting the signing key into the environment of the
   # very process the tokens were meant to constrain is what made them
@@ -1051,7 +1051,7 @@ if [ -z "${BERTH_APPS:-}" ]; then
 
   echo "[berth:entrypoint] handing off to agent-init for kernel-level capability enforcement" >&2
   if [ "$APP_RUNTIME" = "python" ]; then
-    # PYTHONPATH plays the role for a Python app that node_modules/@earthos-man/sdk
+    # PYTHONPATH plays the role for a Python app that node_modules/@teraa/sdk
     # plays for a TypeScript one — no pip install needed. Set only here, for
     # the app's own process under agent-init, not for the root tools above.
     export PYTHONPATH="$(python_sdk_path)${PYTHONPATH:+:$PYTHONPATH}"
@@ -1102,10 +1102,10 @@ EGRESS_APP_DIR=""
 # assertAtMostOneMeshApp guarantees at most one hit here.
 NEEDS_MESH=0
 MESH_APP_DIR=""
-# The app declaring `governs: true`, if any. @earthos-man/manifest-schema allows at
+# The app declaring `governs: true`, if any. @teraa/manifest-schema allows at
 # most one per Computer and already refuses such a manifest unless it exports
 # evaluate_action, so this loop only has to find the name.
-# What it enables is the gate at @earthos-man/sdk's own RPC dispatch, which is
+# What it enables is the gate at @teraa/sdk's own RPC dispatch, which is
 # the only place `berth rpc`, the HTTP bridge, the TCP listener and a
 # sibling's direct socket call can all be seen from.
 GOVERNANCE_APP=""
@@ -1136,7 +1136,7 @@ fi
 # default known upfront — only the broker process's actual startup happens
 # later, once EGRESS_APP_DIR's capability policy exists) so every app in this
 # container, whichever one declared the capability, inherits the same
-# standardized variable @earthos-man/sdk's configureEgressProxy() reads.
+# standardized variable @teraa/sdk's configureEgressProxy() reads.
 if [ "$NEEDS_EGRESS_BROKER" = "1" ]; then
   export BERTH_EGRESS_PROXY_URL="http://127.0.0.1:${BERTH_EGRESS_BROKER_PORT:-8090}"
 fi
@@ -1191,7 +1191,7 @@ run_app() {
   # only by declaring app:invoke:<name>, which puts it in this app's group;
   # the host relay reaches it as root (docker exec), which is unchanged.
   export BERTH_RPC_SOCKET="/run/berth/${app_name}/rpc.sock"
-  # Who this app is, in its own environment — @earthos-man/sdk's governance gate
+  # Who this app is, in its own environment — @teraa/sdk's governance gate
   # announces actions under this name, and it is set by the orchestrator
   # rather than read from the manifest so it cannot disagree with the identity
   # the peers/ directories were built around.
@@ -1371,7 +1371,7 @@ while IFS=$'\t' read -r APP_NAME APP_DIR; do
   # second app was added). `</dev/null` for every app sidesteps that
   # fragility entirely rather than depending on exactly how fds survive
   # this script's fork/exec chain.
-  run_app "$APP_NAME" "$APP_DIR" node "node_modules/@earthos-man/sdk/dist/runtime.js" </dev/null &
+  run_app "$APP_NAME" "$APP_DIR" node "node_modules/@teraa/sdk/dist/runtime.js" </dev/null &
   PID=$!
 
   if [ "$INDEX" -eq 0 ]; then

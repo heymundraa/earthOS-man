@@ -1,11 +1,11 @@
-# earthos-sdk
+# teraa-sdk
 
-Build a Berth resident app in Python. It uses the same `berth.yml` manifest, RPC protocol and context bus as the TypeScript SDK, `@earthos-man/sdk`.
+Build a Teraa resident app in Python. It uses the same `berth.yml` manifest, RPC protocol and context bus as the TypeScript SDK, `@teraa/sdk`.
 
-[Berth](https://github.com/Spyder15/earthOS-man) runs an AI agent's tools in a sandbox. Each tool declares what it may touch in a `berth.yml` manifest, and the Linux kernel enforces it.
+[Teraa](https://github.com/Spyder15/teraa) runs an AI agent's tools in a sandbox. Each tool declares what it may touch in a `berth.yml` manifest, and the Linux kernel enforces it.
 
 ```sh
-pip install earthos-sdk
+pip install teraa-sdk
 ```
 
 Needs Python 3.11+. The import name is `berth_sdk`.
@@ -37,8 +37,8 @@ def setup(app):
 app = define_app(setup)
 ```
 
-Declare `greet` under `exports` in `berth.yml` too. Without `input_model`, a handler receives the raw input dict. Run the app with `berth dev` from [`@earthos-man/cli`](https://www.npmjs.com/package/@earthos-man/cli); the [`hello-world-py`](https://github.com/Spyder15/earthOS-man/tree/main/apps/hello-world-py) app is a complete example.
+Declare `greet` under `exports` in `berth.yml` too. Without `input_model`, a handler receives the raw input dict. Run the app with `berth dev` from [`@teraa/cli`](https://www.npmjs.com/package/@teraa/cli); the [`hello-world-py`](https://github.com/Spyder15/teraa/tree/main/apps/hello-world-py) app is a complete example.
 
 ## Docs
 
-[Python SDK reference](https://github.com/Spyder15/earthOS-man/blob/main/docs/sdk-python-reference.md) · [Python and the context bus](https://github.com/Spyder15/earthOS-man/blob/main/docs/sdk-python-context-bus-reference.md) · [Repo](https://github.com/Spyder15/earthOS-man)
+[Python SDK reference](https://github.com/Spyder15/teraa/blob/main/docs/sdk-python-reference.md) · [Python and the context bus](https://github.com/Spyder15/teraa/blob/main/docs/sdk-python-context-bus-reference.md) · [Repo](https://github.com/Spyder15/teraa)

@@ -8,7 +8,7 @@
 //     themselves and excluded from the denominator, and the count of each is
 //     printed next to the score so a column that measured three rows cannot
 //     look like a column that measured eleven.
-//   - a row Berth fails stays red and names its open gap.
+//   - a row Teraa fails stays red and names its open gap.
 //   - `berthNote` from checks.mjs is printed under the table whether or not
 //     the cell passed — a pass resting on an unfinished mechanism says so.
 
@@ -93,7 +93,7 @@ export function renderMarkdown(report) {
     }
     if (check.berthNote) {
       lines.push("");
-      lines.push(`> **Berth's own caveat on this row.** ${check.berthNote}`);
+      lines.push(`> **Teraa's own caveat on this row.** ${check.berthNote}`);
     }
     lines.push("");
   }
@@ -112,20 +112,20 @@ export function renderMarkdown(report) {
     lines.push("");
   }
 
-  // The Berth column is only worth reading alongside whether the kernel tier
+  // The Teraa column is only worth reading alongside whether the kernel tier
   // was live for that run — the same measurement `berth attest` records.
   const berth = harnesses.find((h) => h.id === "berth");
   const enforcement = berth?.meta?.enforcement;
   if (enforcement && !enforcement.error) {
     const reports = (enforcement.rulesetReports ?? []).map((r) => `${r.app}=${r.ruleset}`).join(", ");
-    lines.push("## Was Berth's kernel tier actually live for this run?");
+    lines.push("## Was Teraa's kernel tier actually live for this run?");
     lines.push("");
     lines.push(`Doctor probe: \`${enforcement.doctorProbe?.status}\`${enforcement.doctorProbe?.reason ? ` (${enforcement.doctorProbe.reason})` : ""}. agent-init reported: ${reports || "nothing"}.`);
     lines.push("");
     lines.push(
       enforcement.doctorProbe?.status === "enforcing"
         ? "Landlock was enforcing on this host, so the filesystem and network rows above measured the kernel tier."
-        : "**Landlock was not enforcing on this host.** Berth's filesystem and network rows above did not measure a kernel boundary — see docs/mac-enforcement.md for a host where they do.",
+        : "**Landlock was not enforcing on this host.** Teraa's filesystem and network rows above did not measure a kernel boundary — see docs/mac-enforcement.md for a host where they do.",
     );
     lines.push("");
   }

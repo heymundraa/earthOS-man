@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { deriveEnforcementStatus } from "@earthos-man/audit";
+import { deriveEnforcementStatus } from "@teraa/audit";
 import { consoleLines, vmBootEvidence, vmDoctorProbe, vmIsolation, vmPolicyDigests, vmRulesetReports } from "./evidence.js";
 import { KERNEL_SHA256, ROOTFS_SHA256 } from "./pins.js";
 import type { VmRecord } from "./sandbox.js";

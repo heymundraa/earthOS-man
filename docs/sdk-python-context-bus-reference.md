@@ -1,6 +1,6 @@
 # Python SDK: context bus
 
-The Python SDK's context bus client lets a Python resident app publish and subscribe to events from other apps in the same sandbox, including TypeScript apps. It talks to the same daemon as `@earthos-man/sdk`'s [`ContextBusClient`](./sdk-reference.md#contextbusclient). For the rest of the Python SDK, see the [Python SDK reference](./sdk-python-reference.md).
+The Python SDK's context bus client lets a Python resident app publish and subscribe to events from other apps in the same sandbox, including TypeScript apps. It talks to the same daemon as `@teraa/sdk`'s [`ContextBusClient`](./sdk-reference.md#contextbusclient). For the rest of the Python SDK, see the [Python SDK reference](./sdk-python-reference.md).
 
 ## Context
 

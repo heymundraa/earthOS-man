@@ -1,13 +1,13 @@
 import { readFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { parse } from "yaml";
-import { loadManifest, ManifestValidationError, type BerthManifest } from "@earthos-man/manifest-schema";
+import { loadManifest, ManifestValidationError, type TeraaManifest } from "@teraa/manifest-schema";
 
 export interface OsAppSpec {
   name: string;
   /** Absolute host path. */
   appDir: string;
-  manifest: BerthManifest;
+  manifest: TeraaManifest;
 }
 
 interface OsConfigFileShape {
@@ -62,10 +62,10 @@ export async function loadOsConfigFile(configPath: string): Promise<ResolvedOsCo
 
 /**
  * Loads and validates one berth.yml per directory — the flat, no-primary
- * shape `berth os up` needs (unlike @earthos-man/cli's resolveApps(), which is
+ * shape `berth os up` needs (unlike @teraa/cli's resolveApps(), which is
  * asymmetric primary+companions tied to running `berth dev` from inside one
- * specific app's directory). Mirrors @earthos-man/agents' resolveComputerApps()
- * (duplicated rather than imported — pulling in @earthos-man/agents here would
+ * specific app's directory). Mirrors @teraa/agents' resolveComputerApps()
+ * (duplicated rather than imported — pulling in @teraa/agents here would
  * drag its openai/anthropic SDK dependencies into the CLI for a ~15-line
  * helper), but exits on error like the rest of this CLI instead of throwing.
  */
@@ -75,7 +75,7 @@ export async function resolveOsApps(appDirs: string[]): Promise<OsAppSpec[]> {
 
   for (const appDir of appDirs) {
     const absAppDir = resolve(appDir);
-    let manifest: BerthManifest;
+    let manifest: TeraaManifest;
     try {
       manifest = await loadManifest(resolve(absAppDir, "berth.yml"));
     } catch (err) {
@@ -94,12 +94,12 @@ export async function resolveOsApps(appDirs: string[]): Promise<OsAppSpec[]> {
   return apps;
 }
 
-function declaresCapabilityPrefix(manifest: BerthManifest, prefixes: string[]): boolean {
+function declaresCapabilityPrefix(manifest: TeraaManifest, prefixes: string[]): boolean {
   return manifest.capabilities.some((cap) => prefixes.some((prefix) => cap.startsWith(prefix)));
 }
 
 /**
- * Same v1 constraints @earthos-man/cli's multi-app.ts already enforces for `berth
+ * Same v1 constraints @teraa/cli's multi-app.ts already enforces for `berth
  * dev --apps=`/`berth test --apps=` (one Xvfb/VNC display, one ttyd port, one
  * wg0 interface per container) — reimplemented here against OsAppSpec[]
  * rather than sharing multi-app.ts's AppSpec[] (which carries a workspace-

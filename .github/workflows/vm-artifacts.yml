@@ -787,7 +787,7 @@ jobs:
         id: cli
         continue-on-error: true
         run: |
-          pnpm --filter '@earthos-man/cli...' build
+          pnpm --filter '@teraa/cli...' build
           export HOME="$RUNNER_TEMP/h" && mkdir -p "$HOME"
           node packages/cli/test/vm-e2e.mjs --from "$ART" --vmm packages/vmm/target/release/berth-vmm
 
@@ -926,7 +926,7 @@ jobs:
           "
           done
           cat > SOURCES.md <<EOF
-          # Sources for the Berth guest kernel in this release
+          # Sources for the Teraa guest kernel in this release
 
           \`Image-$KERNEL\` is Linux $(get $M linux_version) for $ARCH, licensed under the GNU GPL version 2,
           built by packages/vmm/scripts/build-kernel.sh at commit $GITHUB_SHA of
@@ -937,7 +937,7 @@ jobs:
           |---|---|---|
           | \`$(basename "$linux_url")\` | Linux, from $linux_url | \`$(get $M linux_tarball_sha256)\` |
           | \`libkrunfw-$krunfw_ver.tar.gz\` | libkrunfw v$krunfw_ver (https://github.com/containers/libkrunfw/tree/v$krunfw_ver): its \`patches/\` are applied to the tree, its \`$(get $M base_config)\` is the base config | \`$(get $M libkrunfw_tarball_sha256)\` |
-          | \`berth-kernel.config\` | Berth's config delta, appended to the base config | \`$(get $M config_delta_sha256)\` |
+          | \`berth-kernel.config\` | Teraa's config delta, appended to the base config | \`$(get $M config_delta_sha256)\` |
           | \`kernel-config-$KERNEL\` | the resolved .config | \`$(get $M config_sha256)\` |
           | \`kernel-build-in-vm.sh\` | the build script (patch, merge, olddefconfig, make) | |
           | \`kernel-toolchain-$KERNEL.txt\` | the builder's gcc, binutils and every Alpine package | |
@@ -946,7 +946,7 @@ jobs:
           packages in the toolchain file gives the same sha256.
           EOF
           cat > notes.md <<EOF
-          Artifacts for Berth's local microVM runtime (\`berth vm install\`) on $ARCH hosts, built from
+          Artifacts for Teraa's local microVM runtime (\`berth vm install\`) on $ARCH hosts, built from
           source by .github/workflows/vm-artifacts.yml at $GITHUB_SHA, run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID.
           The kernel and rootfs were rebuilt on GitHub's $ARCH Linux runners and matched the pins in
           packages/vmm/kernel/manifest-$ARCH.toml and rootfs/manifest-$ARCH.toml bit for bit.

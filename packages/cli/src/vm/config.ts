@@ -63,9 +63,9 @@ export function defaultSandbox(host: SandboxHost = thisHost): SandboxRuntime {
  * artifacts directory. Every download is checked against its pin, so a mirror
  * (BERTH_VM_ARTIFACTS_URL, vm.artifactsUrl, --url) needs no trust.
  */
-export const DEFAULT_ARTIFACTS_URL = "https://github.com/Spyder15/earthOS-man/releases/download/vm-artifacts-{kernel8}-{rootfs8}/{asset}";
+export const DEFAULT_ARTIFACTS_URL = "https://github.com/Spyder15/teraa/releases/download/vm-artifacts-{kernel8}-{rootfs8}/{asset}";
 
-export interface BerthConfigFile {
+export interface TeraaConfigFile {
   sandbox?: string;
   vm?: { artifactsUrl?: string; artifactsDir?: string; vmm?: string };
 }
@@ -75,7 +75,7 @@ export function configPath(): string {
 }
 
 /** The config file, or {} when there is none. A file that isn't valid JSON is an error, not a silent default. */
-export function readConfigFile(path = configPath()): BerthConfigFile {
+export function readConfigFile(path = configPath()): TeraaConfigFile {
   let text: string;
   try {
     text = readFileSync(path, "utf8");
@@ -84,7 +84,7 @@ export function readConfigFile(path = configPath()): BerthConfigFile {
   }
   try {
     const parsed = JSON.parse(text) as unknown;
-    return typeof parsed === "object" && parsed !== null && !Array.isArray(parsed) ? (parsed as BerthConfigFile) : {};
+    return typeof parsed === "object" && parsed !== null && !Array.isArray(parsed) ? (parsed as TeraaConfigFile) : {};
   } catch (err) {
     throw new Error(`${path} is not valid JSON: ${err instanceof Error ? err.message : String(err)}`);
   }
@@ -95,17 +95,17 @@ export function parseSandbox(value: string, from: string): SandboxRuntime {
   throw new Error(`${from} is "${value}"; expected docker or vm`);
 }
 
-export function resolveSandbox(flag: string | undefined, env = process.env, file: BerthConfigFile = readConfigFile(), host: SandboxHost = thisHost): SandboxRuntime {
+export function resolveSandbox(flag: string | undefined, env = process.env, file: TeraaConfigFile = readConfigFile(), host: SandboxHost = thisHost): SandboxRuntime {
   if (flag) return parseSandbox(flag, "--runtime");
   if (env.BERTH_SANDBOX) return parseSandbox(env.BERTH_SANDBOX, "BERTH_SANDBOX");
   if (file.sandbox) return parseSandbox(file.sandbox, `"sandbox" in ${configPath()}`);
   return defaultSandbox(host);
 }
 
-export function resolveArtifactsUrl(flag: string | undefined, env = process.env, file: BerthConfigFile = readConfigFile()): string {
+export function resolveArtifactsUrl(flag: string | undefined, env = process.env, file: TeraaConfigFile = readConfigFile()): string {
   return flag ?? env.BERTH_VM_ARTIFACTS_URL ?? file.vm?.artifactsUrl ?? DEFAULT_ARTIFACTS_URL;
 }
 
-export function resolveArtifactsDir(flag: string | undefined, env = process.env, file: BerthConfigFile = readConfigFile()): string | undefined {
+export function resolveArtifactsDir(flag: string | undefined, env = process.env, file: TeraaConfigFile = readConfigFile()): string | undefined {
   return flag ?? (env.BERTH_VMM_ARTIFACTS || undefined) ?? file.vm?.artifactsDir;
 }

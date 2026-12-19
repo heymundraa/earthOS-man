@@ -6,16 +6,16 @@ import { join } from "node:path";
 import { bundleApp } from "./bundle.js";
 
 // A project outside this repo with no node_modules, as `berth init` leaves
-// one before `npm install`: esbuild, @earthos-man/sdk and zod come from the CLI.
+// one before `npm install`: esbuild, @teraa/sdk and zod come from the CLI.
 function project() {
   const dir = mkdtempSync(join(tmpdir(), "berth-bundle-"));
   const app = join(dir, "hello");
   mkdirSync(join(app, "src"), { recursive: true });
-  writeFileSync(join(app, "package.json"), JSON.stringify({ name: "hello", type: "module", dependencies: { "@earthos-man/sdk": "*", zod: "*" } }));
+  writeFileSync(join(app, "package.json"), JSON.stringify({ name: "hello", type: "module", dependencies: { "@teraa/sdk": "*", zod: "*" } }));
   writeFileSync(join(app, "berth.yml"), "name: hello\nversion: 0.1.0\ncapabilities: []\nexports:\n  - name: ping\n    output: { message: string }\n");
   writeFileSync(
     join(app, "src", "index.ts"),
-    `import { defineApp } from "@earthos-man/sdk";\nimport { z } from "zod";\nimport { greeting } from "./greeting.js";\nexport default defineApp((app) => {\n  app.export({ name: "ping", output: z.object({ message: z.string() }), handler: () => ({ message: greeting }) });\n});\n`,
+    `import { defineApp } from "@teraa/sdk";\nimport { z } from "zod";\nimport { greeting } from "./greeting.js";\nexport default defineApp((app) => {\n  app.export({ name: "ping", output: z.object({ message: z.string() }), handler: () => ({ message: greeting }) });\n});\n`,
   );
   writeFileSync(join(app, "src", "greeting.ts"), `export const greeting: string = "pong";\n`);
   return { app, cache: join(dir, "cache") };
@@ -30,7 +30,7 @@ test("bundles an app outside the repo against the CLI's SDK, into the share layo
   for (const f of ["berth.yml", "runtime.mjs", "dist/index.mjs", "proto/context_bus.proto"]) assert.ok(existsSync(join(b.shareDir, f)), f);
   const app = readFileSync(join(b.shareDir, "dist/index.mjs"), "utf8");
   assert.match(app, /pong/);
-  assert.doesNotMatch(app, /from "zod"|from "@earthos-man\/sdk"/, "dependencies are inlined");
+  assert.doesNotMatch(app, /from "zod"|from "@teraa\/sdk"/, "dependencies are inlined");
 });
 
 test("an unchanged app is a cache hit; a changed or added file rebundles", async () => {

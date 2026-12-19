@@ -1,8 +1,8 @@
 {
-  "name": "@earthos-man/spec-attestation-record",
+  "name": "@teraa/spec-attestation-record",
   "version": "1.0.0",
   "private": true,
-  "description": "The Attestation Record Specification and its conformance suite (versioned independently of Berth's packages — this version is the SPEC's, see VERSION)",
+  "description": "The Attestation Record Specification and its conformance suite (versioned independently of Teraa's packages — this version is the SPEC's, see VERSION)",
   "type": "module",
   "scripts": {
     "conformance": "node conformance/run.mjs --adapter \"node conformance/adapters/berth.mjs --impl standalone\"",
@@ -10,6 +10,6 @@
     "selftest": "node conformance/selftest.mjs"
   },
   "dependencies": {
-    "@earthos-man/audit": "workspace:*"
+    "@teraa/audit": "workspace:*"
   }
 }

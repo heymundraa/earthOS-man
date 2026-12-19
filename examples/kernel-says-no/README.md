@@ -24,7 +24,7 @@ write /etc/berth-should-not-exist.txt -> EACCES: permission denied, open '/etc/b
 PASS — the capability line in berth.yml is the boundary, and the kernel is the one holding it.
 ```
 
-Nothing in `index.mjs`, `@earthos-man/agents` or `apps/filesystem` checks that second path. The app's `berth.yml` is compiled into a [Landlock](https://docs.kernel.org/userspace-api/landlock.html) ruleset that is applied before the app's first line runs, so the write fails inside `open(2)`. A prompt-injected agent that tries the same write gets the same answer.
+Nothing in `index.mjs`, `@teraa/agents` or `apps/filesystem` checks that second path. The app's `berth.yml` is compiled into a [Landlock](https://docs.kernel.org/userspace-api/landlock.html) ruleset that is applied before the app's first line runs, so the write fails inside `open(2)`. A prompt-injected agent that tries the same write gets the same answer.
 
 ## Which machines enforce
 

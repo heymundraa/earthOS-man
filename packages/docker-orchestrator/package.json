@@ -1,5 +1,5 @@
 {
-  "name": "@earthos-man/docker-orchestrator",
+  "name": "@teraa/docker-orchestrator",
   "version": "0.3.1",
   "description": "Docker-based Agent OS stand-in: Alpine base image, container lifecycle, hot reload",
   "type": "module",
@@ -20,14 +20,14 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Spyder15/earthOS-man.git",
+    "url": "https://github.com/Spyder15/teraa.git",
     "directory": "packages/docker-orchestrator"
   },
-  "homepage": "https://github.com/Spyder15/earthOS-man#readme",
+  "homepage": "https://github.com/Spyder15/teraa#readme",
   "bugs": {
-    "url": "https://github.com/Spyder15/earthOS-man/issues"
+    "url": "https://github.com/Spyder15/teraa/issues"
   },
-  "author": "Berth Contributors",
+  "author": "Teraa Contributors",
   "keywords": [
     "docker",
     "sandbox",
@@ -49,14 +49,14 @@
     "prepublishOnly": "pnpm run build"
   },
   "dependencies": {
-    "@earthos-man/audit": "workspace:*",
-    "@earthos-man/manifest-schema": "workspace:*",
+    "@teraa/audit": "workspace:*",
+    "@teraa/manifest-schema": "workspace:*",
     "chokidar": "^5.0.0",
     "dockerode": "^5.0.1",
     "tar-fs": "^3.0.6"
   },
   "devDependencies": {
-    "@earthos-man/sdk": "workspace:*",
+    "@teraa/sdk": "workspace:*",
     "typescript": "^7.0.2",
     "@types/node": "^26.6.2",
     "@types/dockerode": "^4.0.1",

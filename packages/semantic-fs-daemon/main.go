@@ -1,4 +1,4 @@
-// Command semantic-fs-daemon mounts Berth's Phase 4 semantic filesystem — a
+// Command semantic-fs-daemon mounts Teraa's Phase 4 semantic filesystem — a
 // FUSE passthrough at BERTH_CONTEXT_MOUNT (default /context), backed by a
 // real directory, with writes tracked in a SQLite metadata index and
 // queryable over a Unix control socket. See docs/semantic-fs-reference.md
@@ -24,7 +24,7 @@ import (
 
 // Gid of the shared `berth` group every resident app joins (base.Dockerfile
 // creates it, entrypoint.sh adds each app's user to it). Overridable so a
-// standalone run outside a Berth image can set BERTH_SHARED_GID=0 and get
+// standalone run outside a Teraa image can set BERTH_SHARED_GID=0 and get
 // today's root-owned behaviour back.
 const defaultSharedGid = 9999
 

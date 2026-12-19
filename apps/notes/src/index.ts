@@ -1,4 +1,4 @@
-import { defineApp, type ContextBusClient } from "@earthos-man/sdk";
+import { defineApp, type ContextBusClient } from "@teraa/sdk";
 import { z } from "zod";
 import { randomUUID } from "node:crypto";
 import { mkdir, open, readFile, rename, unlink } from "node:fs/promises";

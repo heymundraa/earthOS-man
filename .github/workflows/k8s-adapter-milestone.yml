@@ -1,6 +1,6 @@
 name: K8s Adapter Milestone
 
-# Real, running verification of @earthos-man/adapter-k8s against a live (if
+# Real, running verification of @teraa/adapter-k8s against a live (if
 # throwaway) Kubernetes cluster — provisioned via `kind`, which needs no
 # cloud account. See
 # packages/adapters/adapter-k8s/test/k8s-adapter-milestone.mjs.

@@ -1,13 +1,13 @@
 /**
- * Berth as the Claude Agent SDK's sandbox backend.
+ * Teraa as the Claude Agent SDK's sandbox backend.
  *
- * The second vendor seam — and a different shape from every seam Berth has
+ * The second vendor seam — and a different shape from every seam Teraa has
  * shipped so far. `berth mcp`, `toAiSdkTools`, `toLangChainTools`, and the
- * OpenAI Agents adapter all *add* Berth tools to someone else's loop, next to
+ * OpenAI Agents adapter all *add* Teraa tools to someone else's loop, next to
  * whatever that loop already had. This one *replaces* the loop's own execution
  * surface: after `berthSandboxBackend()`, the Claude Agent SDK harness still
  * has Bash, Read, Write, and Edit, but none of them run on the host any more.
- * Every one is an RPC into a Berth sandbox whose blast radius is a manifest the
+ * Every one is an RPC into a Teraa sandbox whose blast radius is a manifest the
  * kernel enforces.
  *
  *   const computer = await Computer.boot({ apps: ["apps/terminal", "apps/filesystem"] });
@@ -54,11 +54,11 @@
  */
 
 /**
- * The shape this adapter needs from a Berth tool. Structurally identical to
- * `@earthos-man/agents`'s `Tool`, restated rather than imported: the agents package
+ * The shape this adapter needs from a Teraa tool. Structurally identical to
+ * `@teraa/agents`'s `Tool`, restated rather than imported: the agents package
  * is frozen, and a seam must not depend on it.
  */
-export interface BerthTool {
+export interface TeraaTool {
   name: string;
   description: string;
   inputSchema: object;
@@ -66,7 +66,7 @@ export interface BerthTool {
 }
 
 /**
- * The shape this adapter needs from a Berth computer: just its tool list.
+ * The shape this adapter needs from a Teraa computer: just its tool list.
  *
  * Deliberately the tool list rather than `Computer.call`, because the name a
  * tool answers to is not stable across boots. `computerToolsFor()` namespaces
@@ -76,8 +76,8 @@ export interface BerthTool {
  * missing app into one clear error at construction time instead of a confusing
  * "no such tool" on the model's first `Bash` call.
  */
-export interface BerthComputerLike {
-  tools: BerthTool[];
+export interface TeraaComputerLike {
+  tools: TeraaTool[];
 }
 
 /**
@@ -94,7 +94,7 @@ type ClaudeAgentSdkModule = {
   tool: typeof SdkTool;
 };
 
-export interface BerthSandboxBackendOptions {
+export interface TeraaSandboxBackendOptions {
   /**
    * Which resident app backs the shell tool. Must export `run_command`
    * (`{ command: string } -> { output: string }`), as `apps/terminal` does.
@@ -127,7 +127,7 @@ export interface BerthSandboxBackendOptions {
 const ALIASED_BUILTINS = ["Bash", "Read", "Write", "Edit"] as const;
 
 /**
- * Builds the `query()` options that put a Berth sandbox behind the Claude Agent
+ * Builds the `query()` options that put a Teraa sandbox behind the Claude Agent
  * SDK's file and shell tools.
  *
  * Spread the result into `options`. It sets `tools`, `mcpServers`,
@@ -142,8 +142,8 @@ const ALIASED_BUILTINS = ["Bash", "Read", "Write", "Edit"] as const;
  * that name.
  */
 export async function berthSandboxBackend(
-  computer: BerthComputerLike,
-  options: BerthSandboxBackendOptions = {},
+  computer: TeraaComputerLike,
+  options: TeraaSandboxBackendOptions = {},
 ): Promise<{
   tools: string[];
   mcpServers: Record<string, unknown>;
@@ -177,8 +177,8 @@ export async function berthSandboxBackend(
  * and not something a test should be pinned to.
  */
 export async function berthSandboxTools(
-  computer: BerthComputerLike,
-  options: BerthSandboxBackendOptions = {},
+  computer: TeraaComputerLike,
+  options: TeraaSandboxBackendOptions = {},
 ) {
   const { tool } = await importClaudeAgentSdk();
   const shellApp = options.shellApp ?? "terminal";
@@ -190,7 +190,7 @@ export async function berthSandboxTools(
    * construction, naming what was available — a backend that half-exists is
    * worse than one that refuses to be built.
    */
-  const resolve = (app: string, exportName: string): BerthTool => {
+  const resolve = (app: string, exportName: string): TeraaTool => {
     const found =
       computer.tools.find((t) => t.name === `${app}__${exportName}`) ??
       computer.tools.find((t) => t.name === exportName);
@@ -212,7 +212,7 @@ export async function berthSandboxTools(
   const fail = (text: string) => ({ content: [{ type: "text" as const, text }], isError: true });
 
   /**
-   * A denial from Berth is a *result*, not a crash: it comes back as an error
+   * A denial from Teraa is a *result*, not a crash: it comes back as an error
    * tool result so the model can read what the kernel refused and adapt, which
    * is the whole point of the labelled-denial work (`docs/kernel-enforcement.md`).
    * Letting the rejection propagate would abort the harness turn and throw away
@@ -222,14 +222,14 @@ export async function berthSandboxTools(
     try {
       return ok(String(await fn()));
     } catch (err) {
-      return fail(`${what} was refused by the Berth sandbox: ${err instanceof Error ? err.message : String(err)}`);
+      return fail(`${what} was refused by the Teraa sandbox: ${err instanceof Error ? err.message : String(err)}`);
     }
   };
 
   const tools = [
     tool(
       "bash",
-      "Run a shell command inside the Berth sandbox. The command's filesystem and network reach is whatever the sandboxed app's berth.yml declares — anything else is refused by the kernel, not by this tool.",
+      "Run a shell command inside the Teraa sandbox. The command's filesystem and network reach is whatever the sandboxed app's berth.yml declares — anything else is refused by the kernel, not by this tool.",
       // `tool()` takes a **Zod raw shape**, not JSON Schema — asserted by the
       // suite against the real package, which rejects a JSON-schema object with
       // "inputSchema must be a Zod schema or raw shape".
@@ -242,7 +242,7 @@ export async function berthSandboxTools(
     ),
     tool(
       "read",
-      "Read a file from inside the Berth sandbox. Reads outside the sandbox's declared read scope are refused by the kernel.",
+      "Read a file from inside the Teraa sandbox. Reads outside the sandbox's declared read scope are refused by the kernel.",
       { path: z.string().describe("Absolute path of the file to read.") },
       async (args) =>
         guard("The read", async () => {
@@ -252,7 +252,7 @@ export async function berthSandboxTools(
     ),
     tool(
       "write",
-      "Write a file inside the Berth sandbox. Writes outside the sandbox's declared write scope are refused by the kernel.",
+      "Write a file inside the Teraa sandbox. Writes outside the sandbox's declared write scope are refused by the kernel.",
       {
         path: z.string().describe("Absolute path of the file to write."),
         content: z.string().describe("Full contents to write."),
@@ -265,7 +265,7 @@ export async function berthSandboxTools(
     ),
     tool(
       "edit",
-      "Replace an exact string in a file inside the Berth sandbox. Composed from read_file + write_file, so it is enforced exactly like a write.",
+      "Replace an exact string in a file inside the Teraa sandbox. Composed from read_file + write_file, so it is enforced exactly like a write.",
       {
         path: z.string().describe("Absolute path of the file to edit."),
         old_string: z.string().describe("Exact text to replace. Must occur exactly once."),
@@ -303,7 +303,7 @@ async function importClaudeAgentSdk(): Promise<ClaudeAgentSdkModule> {
   } catch (err) {
     throw new Error(
       `berthSandboxBackend() needs the "@anthropic-ai/claude-agent-sdk" package, which ` +
-        `@earthos-man/seam-claude-agent-sdk deliberately does not depend on — install it alongside this package ` +
+        `@teraa/seam-claude-agent-sdk deliberately does not depend on — install it alongside this package ` +
         `to use the adapter. (${err instanceof Error ? err.message : String(err)})`,
     );
   }

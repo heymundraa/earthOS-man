@@ -5,7 +5,7 @@ anything itself. It emits real spans through opentelemetry-api's global
 tracer, so whatever OTel SDK + exporter you configure (Langfuse, Phoenix,
 Honeycomb, Datadog, a plain OTel Collector, ...) receives them.
 opentelemetry-api alone has no exporter and does nothing without a real SDK
-registered — wiring one up is on the caller. Mirrors @earthos-man/agents'
+registered — wiring one up is on the caller. Mirrors @teraa/agents'
 otel-tracer.ts field-for-field."""
 
 from __future__ import annotations
@@ -49,7 +49,7 @@ class OtelStepTracer:
         attributes: dict[str, Any] = {
             "gen_ai.operation.name": operation,
             "gen_ai.agent.name": event.agent_name,
-            # Not part of any OTel semantic convention — Berth-specific, and
+            # Not part of any OTel semantic convention — Teraa-specific, and
             # the one thing that lets a backend correlate every span from
             # the same Agent.run()/Crew composition. There's no single
             # parent span linking them: emit() has no signal for when a run

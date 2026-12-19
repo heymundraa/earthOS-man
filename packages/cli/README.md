@@ -1,14 +1,14 @@
-# @earthos-man/cli
+# @teraa/cli
 
 The `berth` command: scaffold, run, test and deploy resident apps, check whether your machine can enforce, and connect apps to any MCP client.
 
-[Berth](https://github.com/Spyder15/earthOS-man) runs an AI agent's tools in a sandbox. Each tool declares what it may touch in a `berth.yml` manifest, and the Linux kernel (Landlock and seccomp) enforces it.
+[Teraa](https://github.com/Spyder15/teraa) runs an AI agent's tools in a sandbox. Each tool declares what it may touch in a `berth.yml` manifest, and the Linux kernel (Landlock and seccomp) enforces it.
 
 ```sh
-npm install -g @earthos-man/cli
+npm install -g @teraa/cli
 ```
 
-Needs Node.js 22.19+. On an Apple silicon Mac or Linux with KVM, that's all: each sandbox is a small VM that boots Berth's own kernel, so enforcement doesn't depend on your machine's, and the first `berth dev` downloads it (about 140 MB, every file checked against its sha256). Intel Macs, Windows and Linux without KVM use Docker instead, and `berth test` and `berth deploy` build a container image, so they need Docker anywhere ([docs](https://github.com/Spyder15/earthOS-man/blob/main/docs/local-vm.md)).
+Needs Node.js 22.19+. On an Apple silicon Mac or Linux with KVM, that's all: each sandbox is a small VM that boots Teraa's own kernel, so enforcement doesn't depend on your machine's, and the first `berth dev` downloads it (about 140 MB, every file checked against its sha256). Intel Macs, Windows and Linux without KVM use Docker instead, and `berth test` and `berth deploy` build a container image, so they need Docker anywhere ([docs](https://github.com/Spyder15/teraa/blob/main/docs/local-vm.md)).
 
 ## Usage
 
@@ -31,7 +31,7 @@ berth mcp --app my-app    # serve its exports as MCP tools over stdio
 | `berth doctor` | Check whether this machine can enforce capabilities |
 | `berth mcp --app <name>` | Expose an app's exports as MCP tools (`--only`, `--warm`, `--no-boot`) |
 | `berth rpc <app> --export <name>` | Call one export directly (`--input` takes JSON) |
-| `berth vm install\|status\|stop\|logs` | Install and manage the local microVM runtime ([docs](https://github.com/Spyder15/earthOS-man/blob/main/docs/local-vm.md)) |
+| `berth vm install\|status\|stop\|logs` | Install and manage the local microVM runtime ([docs](https://github.com/Spyder15/teraa/blob/main/docs/local-vm.md)) |
 | `berth os up\|down\|status` | Keep a sandbox running so code can reconnect to it instantly |
 | `berth attest <runId>` | Produce an attestation record for a run |
 | `berth audit list\|verify` | Show the audit trail, or check its hash chain |
@@ -41,10 +41,10 @@ berth mcp --app my-app    # serve its exports as MCP tools over stdio
 | `berth publish --registry=<url>` | Publish an app to a `berth-registry` |
 | `berth tls init` | Mint a local CA and server certificate |
 
-Run `berth <command> --help` for every flag. Deploying needs the matching adapter installed next to the CLI: `@earthos-man/adapter-e2b`, `@earthos-man/adapter-daytona` or `@earthos-man/adapter-k8s`.
+Run `berth <command> --help` for every flag. Deploying needs the matching adapter installed next to the CLI: `@teraa/adapter-e2b`, `@teraa/adapter-daytona` or `@teraa/adapter-k8s`.
 
 `berth agent run`, `berth crew run` and `berth eval` drive the experimental agent framework, which isn't published. They work from a clone of the repo only.
 
 ## Docs
 
-[Quickstart](https://github.com/Spyder15/earthOS-man/blob/main/docs/quickstart.md) · [MCP quickstart](https://github.com/Spyder15/earthOS-man/blob/main/docs/mcp-quickstart.md) · [Doctor](https://github.com/Spyder15/earthOS-man/blob/main/docs/doctor-reference.md) · [Repo](https://github.com/Spyder15/earthOS-man)
+[Quickstart](https://github.com/Spyder15/teraa/blob/main/docs/quickstart.md) · [MCP quickstart](https://github.com/Spyder15/teraa/blob/main/docs/mcp-quickstart.md) · [Doctor](https://github.com/Spyder15/teraa/blob/main/docs/doctor-reference.md) · [Repo](https://github.com/Spyder15/teraa)

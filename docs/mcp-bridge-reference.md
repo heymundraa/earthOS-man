@@ -2,11 +2,11 @@
 
 `berth mcp --app=<name>` serves one resident app's `berth.yml` exports as [MCP](https://modelcontextprotocol.io) tools over stdio, so an MCP client such as Claude Code, Claude Desktop or Cursor can call them. For client setup and the warm-up step, see [the MCP quickstart](./mcp-quickstart.md).
 
-This page covers Berth as an MCP *server*. For a Berth agent that uses an external MCP server's tools, see `createMcpClientTools()` in the [agents reference](./agents-reference.md#consuming-an-external-mcp-server-createmcpclienttools).
+This page covers Teraa as an MCP *server*. For a Teraa agent that uses an external MCP server's tools, see `createMcpClientTools()` in the [agents reference](./agents-reference.md#consuming-an-external-mcp-server-createmcpclienttools).
 
 ## Context
 
-An MCP client on your machine starts `berth mcp` and calls the tools it lists. Each tool is one export of a resident app, running in a sandbox whose kernel-enforced policy comes from the same `berth.yml`. The bridge records every call in the [audit trail](./audit-reference.md), so [`berth attest`](./attestation-reference.md) can report the session afterwards. For how this sits among the rest of Berth, see the [README](../README.md#plug-in-the-agent-you-already-have).
+An MCP client on your machine starts `berth mcp` and calls the tools it lists. Each tool is one export of a resident app, running in a sandbox whose kernel-enforced policy comes from the same `berth.yml`. The bridge records every call in the [audit trail](./audit-reference.md), so [`berth attest`](./attestation-reference.md) can report the session afterwards. For how this sits among the rest of Teraa, see the [README](../README.md#plug-in-the-agent-you-already-have).
 
 ## Containers
 

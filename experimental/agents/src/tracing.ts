@@ -1,4 +1,4 @@
-import type { Actor, AuditSink } from "@earthos-man/audit";
+import type { Actor, AuditSink } from "@teraa/audit";
 import type { ComputerHandle } from "./computer.js";
 import { findExportTool } from "./checkpoint.js";
 
@@ -143,7 +143,7 @@ export async function readAgentTrace(computer: ComputerHandle, runId: string): P
  * Lists every runId createSemanticFsStepTracer() has ever traced, newest
  * first — closing "no way to list/browse every trace ever recorded" without
  * inventing a second storage concept: it's one query_context call (the same
- * generic Semantic FS search every other Berth-agents primitive already
+ * generic Semantic FS search every other Teraa-agents primitive already
  * reaches through) filtered to paths under agent-traces/, not a new index.
  * Content isn't fetched — call readAgentTrace(runId) for that.
  */

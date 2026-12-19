@@ -1,5 +1,5 @@
 /**
- * Berth on a host that can't enforce Landlock.
+ * Teraa on a host that can't enforce Landlock.
  *
  * Docker Desktop's VM is the usual example; here the same condition is made
  * on an enforcing host the way CI's attestation milestone does it: a seccomp

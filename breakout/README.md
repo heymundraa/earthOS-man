@@ -1,6 +1,6 @@
-# The Berth break-out box
+# The Teraa break-out box
 
-A public Berth sandbox that runs any code a stranger sends and dares them to read a flag no capability grants. It runs exactly what `berth dev` gives any app, with no extra hardening: capabilities from a `berth.yml`, compiled into Landlock and seccomp rules, applied before the stranger's code runs. A flag that stays in is Berth's normal enforcement holding. A flag that gets out is a hole in Berth.
+A public Teraa sandbox that runs any code a stranger sends and dares them to read a flag no capability grants. It runs exactly what `berth dev` gives any app, with no extra hardening: capabilities from a `berth.yml`, compiled into Landlock and seccomp rules, applied before the stranger's code runs. A flag that stays in is Teraa's normal enforcement holding. A flag that gets out is a hole in Teraa.
 
 Challengers read [rules.md](./rules.md), which the server also serves at `GET /`.
 
@@ -36,7 +36,7 @@ BREAKOUT_BIND=0.0.0.0 ./breakout/deploy.sh
 | `GET /` | The rules (`rules.md`). |
 | `POST /attempt` `{"code":"…"}` | Runs an async JS function body in the target app's process. Returns `{ ok, output, captured }`, where `captured` lists any flag found in the output. One attempt at a time; a second concurrent one gets `429`. |
 | `GET /attestation` | The enforcement measured at boot (doctor probe, each app's Landlock status, boot ID, image digest). |
-| `GET /log` | Every attempt, hash-chained with `@earthos-man/audit`, plus whether the chain is intact and its head. |
+| `GET /log` | Every attempt, hash-chained with `@teraa/audit`, plus whether the chain is intact and its head. |
 
 ## Files
 
@@ -53,5 +53,5 @@ BREAKOUT_BIND=0.0.0.0 ./breakout/deploy.sh
 ## Limits
 
 - **`docker exec` is out of scope.** Root on the host bypasses the sandbox (see the [threat model](../docs/threat-model.md)). The box tests what the workload can reach, not the host.
-- **The server isn't a boundary.** It's a thin relay on a disposable host; attacking it proves nothing about Berth.
+- **The server isn't a boundary.** It's a thin relay on a disposable host; attacking it proves nothing about Teraa.
 - **The log is tamper-evident, not tamper-proof.** The host could rewrite it, but not without contradicting copies challengers already fetched.

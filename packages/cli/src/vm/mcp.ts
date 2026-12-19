@@ -1,9 +1,9 @@
 import { mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { tryAcquireFileLock } from "@earthos-man/audit";
+import { tryAcquireFileLock } from "@teraa/audit";
 import { envNotApplied } from "../util/env-args.js";
-import type { BootEvidence, StdioRpcClient } from "@earthos-man/docker-orchestrator";
-import type { BerthManifest } from "@earthos-man/manifest-schema";
+import type { BootEvidence, StdioRpcClient } from "@teraa/docker-orchestrator";
+import type { TeraaManifest } from "@teraa/manifest-schema";
 import type { EnforcementStatus } from "../util/capability-errors.js";
 import type { SandboxSteps } from "../util/mcp-sandbox.js";
 import { vmBootEvidence, vmRulesetReports, consoleLines } from "./evidence.js";
@@ -59,7 +59,7 @@ export function vmSandboxSteps(options: {
   name: string;
   appName: string;
   appDir: string;
-  manifest: BerthManifest;
+  manifest: TeraaManifest;
   readyTimeoutMs: number;
   attachRpc: boolean;
   /** --env/--env-file: onto the secrets disk when this session boots the VM. */

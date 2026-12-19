@@ -10,7 +10,7 @@ berth dev
 berth test
 ```
 
-`berth` is the CLI: `npm install -g @earthos-man/cli`, or `node ../../packages/cli/bin/berth.js` from a clone. Call it with `berth rpc notes --export add_note --input '{"text":"buy milk"}'`. The [quickstart](../../docs/quickstart.md#run-a-resident-app-directly) walks through it as the step after `hello-world`.
+`berth` is the CLI: `npm install -g @teraa/cli`, or `node ../../packages/cli/bin/berth.js` from a clone. Call it with `berth rpc notes --export add_note --input '{"text":"buy milk"}'`. The [quickstart](../../docs/quickstart.md#run-a-resident-app-directly) walks through it as the step after `hello-world`.
 
 ## Capabilities
 

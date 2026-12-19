@@ -1,4 +1,4 @@
-# Berth base rootfs: how it is built and the image the last verified build
+# Teraa base rootfs: how it is built and the image the last verified build
 # produced. The image is content-addressed (rootfs-<image_sha256>.erofs) and
 # berth-vmm refuses an image that doesn't hash to its name. The full input
 # record is rootfs-<sha256>.inputs.json next to the image (and, minus the

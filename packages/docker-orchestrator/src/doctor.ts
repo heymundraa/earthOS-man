@@ -2,7 +2,7 @@ import Docker from "dockerode";
 import { applyDockerContext, describeDockerHost } from "./docker-host.js";
 
 /**
- * Host and kernel preflight for Berth's enforcement claims.
+ * Host and kernel preflight for Teraa's enforcement claims.
  *
  * The question this module answers is narrower than it looks, and the narrowness
  * is the point: *is the kernel that will run this app's processes one that can
@@ -10,7 +10,7 @@ import { applyDockerContext, describeDockerHost } from "./docker-host.js";
  * is running on. On macOS and Windows the app runs inside Docker's Linux VM, so
  * reading the *host's* `/sys/kernel/security/lsm` would answer a question nobody
  * asked — on macOS that file doesn't exist, which says nothing whatsoever about
- * whether Berth can enforce.
+ * whether Teraa can enforce.
  *
  * So every kernel-level check here runs *inside a container*, against the
  * daemon's kernel.
@@ -34,7 +34,7 @@ export interface DoctorCheck {
 export interface DoctorReport {
   /** Schema version for the `--json` output. Bumped on any breaking shape change. */
   schemaVersion: 1;
-  /** True only when the kernel that runs Berth's apps can enforce a Landlock policy. */
+  /** True only when the kernel that runs Teraa's apps can enforce a Landlock policy. */
   enforcementActive: boolean;
   /**
    * Whether the question was actually answered. False when the probe could not
@@ -50,7 +50,7 @@ export interface DoctorReport {
   checks: DoctorCheck[];
   /** Facts about the daemon, for a bug report. Absent when the daemon is unreachable. */
   daemon?: {
-    /** The kernel Berth's apps actually run under — not the CLI host's kernel. */
+    /** The kernel Teraa's apps actually run under — not the CLI host's kernel. */
     kernelVersion: string;
     operatingSystem: string;
     serverVersion: string;
@@ -85,7 +85,7 @@ export interface DoctorReport {
  * for that, and this probe needs no privilege at all: Landlock is unprivileged
  * by design.
  *
- * This probes the kernel, not Berth's policy. It deliberately does not rebuild
+ * This probes the kernel, not Teraa's policy. It deliberately does not rebuild
  * what `agent-init` composes from a manifest — that would be a second
  * implementation to drift. It answers only "would a ruleset bind here".
  */
@@ -165,7 +165,7 @@ print(json.dumps(out))
 `;
 
 /**
- * The Landlock ABI Berth's policy needs to be fully enforced. agent-init always
+ * The Landlock ABI Teraa's policy needs to be fully enforced. agent-init always
  * handles network rights (AccessNet, ABI 4, Linux 6.7), and write rights
  * including truncate (ABI 3). On an older ABI its best-effort ruleset drops what
  * the kernel can't do and reports PartiallyEnforced, which a production image
@@ -175,7 +175,7 @@ print(json.dumps(out))
  */
 export const MIN_LANDLOCK_ABI = 4;
 
-/** True when a probe that enforces did so below the ABI Berth's policy needs. */
+/** True when a probe that enforces did so below the ABI Teraa's policy needs. */
 function belowRequiredAbi(abi: number | null | undefined): abi is number {
   return typeof abi === "number" && abi < MIN_LANDLOCK_ABI;
 }
@@ -230,7 +230,7 @@ async function withTimeout<T>(promise: Promise<T>, ms: number, what: string): Pr
 }
 
 /**
- * Picks an image to run the probe in. It must contain python3, which every Berth
+ * Picks an image to run the probe in. It must contain python3, which every Teraa
  * app image does (`base.Dockerfile` installs it).
  *
  * Preferring an image that is already local matters more than it looks: a
@@ -241,10 +241,10 @@ async function withTimeout<T>(promise: Promise<T>, ms: number, what: string): Pr
 export async function findProbeImage(docker: Docker): Promise<string | undefined> {
   const images = await docker.listImages({});
   const tags = images.flatMap((i) => (i.RepoTags ?? []).filter((t) => t && t !== "<none>:<none>"));
-  // A Berth app image is the safest bet: it is the thing that will actually be
+  // A Teraa app image is the safest bet: it is the thing that will actually be
   // booted, so probing it answers the question about the image in play, not
   // about some other image that happens to be lying around.
-  // Both prefixes Berth tags with: `berth/<app>:dev-<hash>` from `berth dev`, and
+  // Both prefixes Teraa tags with: `berth/<app>:dev-<hash>` from `berth dev`, and
   // `berth-agent/<app>:<ts>` from a Computer/demo boot. Missing the second
   // meant a user who had just run the hero demo still got UNKNOWN.
   return (
@@ -278,7 +278,7 @@ async function pullProbeImage(docker: Docker): Promise<string | undefined> {
  * Runs the kernel probe inside `image`.
  *
  * The container gets the same `Devices` and `CapAdd` that `startContainer()`
- * uses, so the FUSE answer describes a real Berth sandbox rather than a bare
+ * uses, so the FUSE answer describes a real Teraa sandbox rather than a bare
  * `docker run`.
  */
 export async function probeKernel(docker: Docker, image: string, runtime?: string): Promise<LandlockProbeResult> {
@@ -341,7 +341,7 @@ export async function probeKernel(docker: Docker, image: string, runtime?: strin
 
 export interface RunDoctorOptions {
   docker?: Docker;
-  /** Image to run the kernel probe in. Defaults to a local Berth app image. */
+  /** Image to run the kernel probe in. Defaults to a local Teraa app image. */
   image?: string;
   /**
    * Skip the container probe. The report then reports `landlock` and `fuse` as
@@ -441,7 +441,7 @@ export async function runDoctor(options: RunDoctorOptions = {}): Promise<DoctorR
 
   // --- seccomp -----------------------------------------------------------
   // From the daemon rather than a container: this is the daemon's default
-  // profile, which is what a Berth container gets. agent-init installs two
+  // profile, which is what a Teraa container gets. agent-init installs two
   // filters of its own regardless, and those are what the capability
   // drop actually depends on — hence `warn`, not `fail`, when the default is off.
   if (daemon) {
@@ -458,7 +458,7 @@ export async function runDoctor(options: RunDoctorOptions = {}): Promise<DoctorR
           : seccomp.replace("name=seccomp,", ""),
       remedy: seccomp && !unconfined
         ? undefined
-        : "Berth's own seccomp filters (the namespace and datagram-socket denials agent-init installs) do not depend on this, so it is not fatal — but the defence-in-depth Docker would normally add is absent.",
+        : "Teraa's own seccomp filters (the namespace and datagram-socket denials agent-init installs) do not depend on this, so it is not fatal — but the defence-in-depth Docker would normally add is absent.",
     });
   }
 
@@ -515,7 +515,7 @@ export async function runDoctor(options: RunDoctorOptions = {}): Promise<DoctorR
           : `not run — no local image with python3 to probe in, and pulling ${PROBE_FALLBACK_IMAGE} failed (offline?)`;
     const remedy = !dockerReachable || options.skipProbe || runtimeMissing
       ? undefined
-      : `Pull ${PROBE_FALLBACK_IMAGE}, build any Berth app (\`berth dev <app>\` builds one), or pass \`--image <image>\` to probe a specific one.`;
+      : `Pull ${PROBE_FALLBACK_IMAGE}, build any Teraa app (\`berth dev <app>\` builds one), or pass \`--image <image>\` to probe a specific one.`;
     checks.push({ id: "landlock", title: "Landlock enforcement in the container kernel", status: "unknown", detail, remedy });
     checks.push({ id: "fuse", title: "/dev/fuse available to a sandbox", status: "unknown", detail, remedy });
     checks.push({ id: "cgroups", title: CGROUPS_TITLE, status: "unknown", detail, remedy });
@@ -529,7 +529,7 @@ export async function runDoctor(options: RunDoctorOptions = {}): Promise<DoctorR
         "the kernel probe",
       );
       const landlock = landlockCheck(probe, runtime);
-      if (pulledProbeImage) landlock.detail += ` (probed in ${probeImage}, pulled because no local Berth image was found)`;
+      if (pulledProbeImage) landlock.detail += ` (probed in ${probeImage}, pulled because no local Teraa image was found)`;
       checks.push(landlock);
       checks.push({
         id: "fuse",
@@ -596,9 +596,9 @@ function landlockCheck(probe: LandlockProbeResult, runtime?: string): DoctorChec
         return {
           ...base,
           status: "fail",
-          detail: `Landlock enforces here, but at ABI ${probe.abi}; Berth's policy needs ABI ${MIN_LANDLOCK_ABI} (Linux 6.7+), so it is only partly applied: network rules are not, and a production image refuses to start`,
+          detail: `Landlock enforces here, but at ABI ${probe.abi}; Teraa's policy needs ABI ${MIN_LANDLOCK_ABI} (Linux 6.7+), so it is only partly applied: network rules are not, and a production image refuses to start`,
           remedy:
-            "Run Berth on a Linux 6.7+ kernel. `berth dev` still runs here with the rules this kernel supports, but outbound network is not restricted by Landlock. On macOS, `berth doctor --fix` sets up a VM with a new enough kernel.",
+            "Run Teraa on a Linux 6.7+ kernel. `berth dev` still runs here with the rules this kernel supports, but outbound network is not restricted by Landlock. On macOS, `berth doctor --fix` sets up a VM with a new enough kernel.",
         };
       }
       return {
@@ -612,7 +612,7 @@ function landlockCheck(probe: LandlockProbeResult, runtime?: string): DoctorChec
         status: "fail",
         detail: `the Landlock syscalls exist (ABI ${probe.abi ?? "?"}) but a ruleset granting nothing did NOT deny a write — landlock is not in this kernel's active LSM stack`,
         remedy:
-          "This is the dangerous shape: every call Berth makes succeeds and nothing is enforced. Add landlock to the kernel's LSM stack (`lsm=...,landlock` on the kernel command line) or use a host whose kernel has it enabled.",
+          "This is the dangerous shape: every call Teraa makes succeeds and nothing is enforced. Add landlock to the kernel's LSM stack (`lsm=...,landlock` on the kernel command line) or use a host whose kernel has it enabled.",
       };
     case "unsupported":
       return {
@@ -620,7 +620,7 @@ function landlockCheck(probe: LandlockProbeResult, runtime?: string): DoctorChec
         status: "fail",
         detail: `the Landlock syscalls are not available in this kernel${probe.reason ? ` (${probe.reason})` : ""}`,
         remedy:
-          "Berth's filesystem and network capabilities cannot be enforced here. On macOS, Docker Desktop's linuxkit kernel has no Landlock — see docs/mac-enforcement.md for a Lima/Colima recipe with a kernel that does.",
+          "Teraa's filesystem and network capabilities cannot be enforced here. On macOS, Docker Desktop's linuxkit kernel has no Landlock — see docs/mac-enforcement.md for a Lima/Colima recipe with a kernel that does.",
       };
   }
 }
@@ -644,12 +644,12 @@ function cgroupsCheck(cgroup: CgroupProbe | undefined, runtime?: string): Doctor
       : `per-app cgroups are off: ${verdict.reason}. Each app still has the sandbox's container-level caps, but not a limit of its own`,
     remedy: verdict.delegate || !cgroup
       ? undefined
-      : "Run Berth on a host whose cgroup2 hierarchy is mounted with nsdelegate (systemd hosts, Colima and Lima all do), with Docker 28 or later. See docs/resource-limits.md.",
+      : "Run Teraa on a host whose cgroup2 hierarchy is mounted with nsdelegate (systemd hosts, Colima and Lima all do), with Docker 28 or later. See docs/resource-limits.md.",
   };
 }
 
 /**
- * The first image build compiles Berth's Rust and Go helpers and installs
+ * The first image build compiles Teraa's Rust and Go helpers and installs
  * Chromium; with Colima's default 2 GB it runs out of memory partway through.
  * Not an enforcement check, so it never fails the verdict, but it warns before
  * a build that won't finish.
@@ -753,7 +753,7 @@ export function unenforcedBanner(detail: string): string {
 }
 
 /**
- * The banner for a kernel that enforces Landlock, but below the ABI Berth's
+ * The banner for a kernel that enforces Landlock, but below the ABI Teraa's
  * policy needs. Separate from unenforcedBanner() because "nothing is refused"
  * would be false here: undeclared writes are refused, undeclared connections
  * are not.
@@ -849,7 +849,7 @@ export async function warnIfEnforcementInactive(docker: Docker, image: string, r
       bannerPrinted = true;
       console.warn(
         partialEnforcementBanner(
-          `This kernel's Landlock is ABI ${abi}; Berth's policy needs ABI ${MIN_LANDLOCK_ABI} (Linux 6.7+), and a production image will refuse to start here.`,
+          `This kernel's Landlock is ABI ${abi}; Teraa's policy needs ABI ${MIN_LANDLOCK_ABI} (Linux 6.7+), and a production image will refuse to start here.`,
         ),
       );
     } else if (status === "unsupported") {
@@ -865,7 +865,7 @@ export async function warnIfEnforcementInactive(docker: Docker, image: string, r
       bannerPrinted = true;
       console.warn(
         unenforcedBanner(
-          "The Landlock syscalls exist here but a ruleset granting nothing did not deny a write — landlock is not in this kernel's active LSM stack. Every call Berth makes will succeed and none of them will enforce.",
+          "The Landlock syscalls exist here but a ruleset granting nothing did not deny a write — landlock is not in this kernel's active LSM stack. Every call Teraa makes will succeed and none of them will enforce.",
         ),
       );
     }

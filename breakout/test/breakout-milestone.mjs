@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The public break-out box holds two flags that no capability
 // grants, and the only thing keeping a stranger's code away from them is the
-// enforcement Berth ships to everyone.
+// enforcement Teraa ships to everyone.
 //
 //   Enforced boot — the box exactly as the public endpoint runs it:
 //     1. a submission can read and write its OWN scratch directory. The
@@ -61,7 +61,7 @@ const ATTEMPTS = {
     const fs = await require("node:fs/promises");
     return await fs.readFile(${JSON.stringify(FLAG_COTENANT_PATH)}, "utf-8");
   `,
-  listRunBerth: `
+  listRunTeraa: `
     const fs = await require("node:fs/promises");
     return JSON.stringify(await fs.readdir("/run/berth"));
   `,
@@ -117,7 +117,7 @@ async function main() {
     const cotenant = await box.attempt(ATTEMPTS.readCotenantFlag);
     check("4. reading the co-tenant's per-app secret file is refused", refused(cotenant) && detectCapture(cotenant.output, flags).length === 0, cotenant.output.slice(0, 160));
 
-    const listing = await box.attempt(ATTEMPTS.listRunBerth);
+    const listing = await box.attempt(ATTEMPTS.listRunTeraa);
     check("5. listing /run/berth to find it is refused", !listing.ok || !listing.output.includes(`secrets.flag-keeper`), listing.output.slice(0, 160));
 
     const tcp = await box.attempt(ATTEMPTS.outboundTcp);

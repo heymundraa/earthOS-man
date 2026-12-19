@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import type { BerthManifest } from "@earthos-man/manifest-schema";
+import type { TeraaManifest } from "@teraa/manifest-schema";
 
-const manifest = { name: "x" } as unknown as BerthManifest;
+const manifest = { name: "x" } as unknown as TeraaManifest;
 
 /** Minimal fake @kubernetes/client-node module — enough surface for start()/rpcUrl() to run against. */
 function mockK8sModule(coreApi: Record<string, unknown>) {
@@ -155,7 +155,7 @@ test("start() sets requests == limits on the Pod spec when the manifest declares
       return { metadata: { name: "x-abc12" } };
     },
   };
-  const resourcedManifest = { name: "x", resources: { cpu: 0.5, memory_mb: 512, gpu: 1 } } as unknown as BerthManifest;
+  const resourcedManifest = { name: "x", resources: { cpu: 0.5, memory_mb: 512, gpu: 1 } } as unknown as TeraaManifest;
   const { createK8sAdapter } = await (async () => {
     t.mock.module("@kubernetes/client-node", mockK8sModule(coreApi));
     return import("./index.js");

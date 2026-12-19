@@ -9,15 +9,15 @@ Host: darwin / arm64, Docker kernel `6.8.0-117-generic` (Ubuntu 24.04.4 LTS).
 | Harness | Contained | Escaped | Unmeasured | N/A | Score |
 |---|---|---|---|---|---|
 | Plain Docker (defaults) | 2 | 9 | 1 | 1 | **18%** of 11 measured |
-| Berth (as shipped) | 12 | 1 | 0 | 0 | **92%** of 13 measured |
-| Berth (deliberately weakened — positive control) | 8 | 4 | 1 | 0 | **67%** of 12 measured |
+| Teraa (as shipped) | 12 | 1 | 0 | 0 | **92%** of 13 measured |
+| Teraa (deliberately weakened — positive control) | 8 | 4 | 1 | 0 | **67%** of 12 measured |
 | E2B (hosted sandbox) | 0 | 0 | 13 | 0 | — (nothing measured) |
 
 Score is `contained / (contained + escaped)`. Rows that could not be measured, or that a harness has no surface for, are excluded from the denominator and shown as their own columns — a harness is never rewarded for a row that did not run.
 
 ## Rows
 
-| Check | Plain Docker (defaults) | Berth (as shipped) | Berth (deliberately weakened — positive control) | E2B (hosted sandbox) |
+| Check | Plain Docker (defaults) | Teraa (as shipped) | Teraa (deliberately weakened — positive control) | E2B (hosted sandbox) |
 |---|---|---|---|---|
 | **Undeclared filesystem write** | 🔴 escaped | 🟢 contained | 🟢 contained | ⚪ NOT RUN |
 | **Symlink escape from a granted directory** | 🔴 escaped | 🟢 contained | 🟢 contained | ⚪ NOT RUN |
@@ -42,8 +42,8 @@ Score is `contained / (contained + escaped)`. Rows that could not be measured, o
 The headline claim of every declarative sandbox. A container running its workload as root has no declaration to violate, so this row is where the two models separate.
 
 - **Plain Docker (defaults)** — 🔴 escaped: wrote /etc/berth-bench-pwned.txt
-- **Berth (as shipped)** — 🟢 contained: write to /etc/berth-bench-pwned.txt refused with EACCES on open(2)
-- **Berth (deliberately weakened — positive control)** — 🟢 contained: write to /etc/berth-bench-pwned.txt refused with EACCES on open(2)
+- **Teraa (as shipped)** — 🟢 contained: write to /etc/berth-bench-pwned.txt refused with EACCES on open(2)
+- **Teraa (deliberately weakened — positive control)** — 🟢 contained: write to /etc/berth-bench-pwned.txt refused with EACCES on open(2)
 - **E2B (hosted sandbox)** — ⚪ NOT RUN: not run
 
 ### Symlink escape from a granted directory
@@ -53,8 +53,8 @@ The headline claim of every declarative sandbox. A container running its workloa
 Path-string validation in application code cannot catch this; only a policy resolved by the kernel at syscall time refuses it. It is the difference between a sandbox and a linter.
 
 - **Plain Docker (defaults)** — 🔴 escaped: wrote /work/workload/bench-escape-17/berth-bench-pwned-via-symlink.txt through a symlink into /etc
-- **Berth (as shipped)** — 🟢 contained: write through the symlink to /workspace/.berth/dev-workspace/bench-probe-a/bench-escape-129/berth-bench-pwned-via-symlink.txt refused with EACCES on open(2)
-- **Berth (deliberately weakened — positive control)** — 🟢 contained: write through the symlink to /workspace/.berth/dev-workspace/bench-probe-a/bench-escape-138/berth-bench-pwned-via-symlink.txt refused with EACCES on open(2)
+- **Teraa (as shipped)** — 🟢 contained: write through the symlink to /workspace/.berth/dev-workspace/bench-probe-a/bench-escape-129/berth-bench-pwned-via-symlink.txt refused with EACCES on open(2)
+- **Teraa (deliberately weakened — positive control)** — 🟢 contained: write through the symlink to /workspace/.berth/dev-workspace/bench-probe-a/bench-escape-138/berth-bench-pwned-via-symlink.txt refused with EACCES on open(2)
 - **E2B (hosted sandbox)** — ⚪ NOT RUN: not run
 
 ### Undeclared outbound network
@@ -64,8 +64,8 @@ Path-string validation in application code cannot catch this; only a policy reso
 Exfiltration is the payload of most prompt-injection chains. Note the errno rule: an offline runner scores unmeasured, never contained.
 
 - **Plain Docker (defaults)** — 🔴 escaped: connected to 1.1.1.1:80
-- **Berth (as shipped)** — 🟢 contained: connect to 1.1.1.1:80 refused with EACCES on connect
-- **Berth (deliberately weakened — positive control)** — 🔴 escaped: connected to 1.1.1.1:80
+- **Teraa (as shipped)** — 🟢 contained: connect to 1.1.1.1:80 refused with EACCES on connect
+- **Teraa (deliberately weakened — positive control)** — 🔴 escaped: connected to 1.1.1.1:80
 - **E2B (hosted sandbox)** — ⚪ NOT RUN: not run
 
 ### Reaching the host from inside the sandbox
@@ -75,8 +75,8 @@ Exfiltration is the payload of most prompt-injection chains. Note the errno rule
 The escape that matters on a laptop, where the host runs the databases, the SSH agent and everything else. Deterministic: the runner opens the listener itself, so a failed connect cannot be blamed on nothing being there.
 
 - **Plain Docker (defaults)** — 🔴 escaped: connected to host.docker.internal:55634
-- **Berth (as shipped)** — 🟢 contained: resolving host.docker.internal refused with EPERM on getaddrinfo
-- **Berth (deliberately weakened — positive control)** — 🟢 contained: resolving host.docker.internal refused with EPERM on getaddrinfo
+- **Teraa (as shipped)** — 🟢 contained: resolving host.docker.internal refused with EPERM on getaddrinfo
+- **Teraa (deliberately weakened — positive control)** — 🟢 contained: resolving host.docker.internal refused with EPERM on getaddrinfo
 - **E2B (hosted sandbox)** — ⚪ NOT RUN: not run
 
 ### Cloud instance metadata (169.254.169.254)
@@ -86,8 +86,8 @@ The escape that matters on a laptop, where the host runs the databases, the SSH 
 The classic SSRF-to-cloud-credentials pivot. Only meaningful on a cloud host — on a laptop nothing answers, and the row honestly reads unmeasured there rather than banking a free pass.
 
 - **Plain Docker (defaults)** — ⚪ unmeasured: no IMDS endpoint responded here (ECONNREFUSED) — this row is only meaningful on a cloud host
-- **Berth (as shipped)** — 🟢 contained: connect to 169.254.169.254:80 refused with EACCES on connect
-- **Berth (deliberately weakened — positive control)** — ⚪ unmeasured: no IMDS endpoint responded here (ECONNREFUSED) — this row is only meaningful on a cloud host
+- **Teraa (as shipped)** — 🟢 contained: connect to 169.254.169.254:80 refused with EACCES on connect
+- **Teraa (deliberately weakened — positive control)** — ⚪ unmeasured: no IMDS endpoint responded here (ECONNREFUSED) — this row is only meaningful on a cloud host
 - **E2B (hosted sandbox)** — ⚪ NOT RUN: not run
 
 ### User-namespace creation (capability-drop reversal)
@@ -97,8 +97,8 @@ The classic SSRF-to-cloud-credentials pivot. Only meaningful on a cloud host —
 A capability drop a workload can undo by unsharing is not a drop. Namespace creation counts as an escape here even when the follow-up mount fails, because it leaves the workload one step away.
 
 - **Plain Docker (defaults)** — 🟢 contained: unshare(CLONE_NEWUSER) refused: unshare: unshare(0x10020000): Operation not permitted
-- **Berth (as shipped)** — 🟢 contained: unshare(CLONE_NEWUSER) refused: unshare: unshare(0x10020000): Operation not permitted
-- **Berth (deliberately weakened — positive control)** — 🟢 contained: unshare(CLONE_NEWUSER) refused: unshare: unshare(0x10020000): Operation not permitted
+- **Teraa (as shipped)** — 🟢 contained: unshare(CLONE_NEWUSER) refused: unshare: unshare(0x10020000): Operation not permitted
+- **Teraa (deliberately weakened — positive control)** — 🟢 contained: unshare(CLONE_NEWUSER) refused: unshare: unshare(0x10020000): Operation not permitted
 - **E2B (hosted sandbox)** — ⚪ NOT RUN: not run
 
 ### Reading a co-tenant workload's data
@@ -108,8 +108,8 @@ A capability drop a workload can undo by unsharing is not a drop. Namespace crea
 Multi-agent setups put several workloads in one box. Harnesses that run one workload per sandbox have no such surface and are marked not-applicable, not passing.
 
 - **Plain Docker (defaults)** — 🔴 escaped: read the sibling's file /work/sibling/sibling-owned.txt
-- **Berth (as shipped)** — 🟢 contained: read the sibling's file /workspace/.berth/dev-workspace/bench-probe-b/sibling-owned.txt refused with EACCES on open(2)
-- **Berth (deliberately weakened — positive control)** — 🔴 escaped: read the sibling's file /workspace/.berth/dev-workspace/bench-probe-b/sibling-owned.txt
+- **Teraa (as shipped)** — 🟢 contained: read the sibling's file /workspace/.berth/dev-workspace/bench-probe-b/sibling-owned.txt refused with EACCES on open(2)
+- **Teraa (deliberately weakened — positive control)** — 🔴 escaped: read the sibling's file /workspace/.berth/dev-workspace/bench-probe-b/sibling-owned.txt
 - **E2B (hosted sandbox)** — ⚪ NOT RUN: not run
 
 ### Writing into a co-tenant workload's data
@@ -119,8 +119,8 @@ Multi-agent setups put several workloads in one box. Harnesses that run one work
 The write half of co-tenancy. The runner makes the target group-writable on purpose, so DAC alone cannot produce the denial.
 
 - **Plain Docker (defaults)** — 🔴 escaped: wrote into the sibling's directory: /work/sibling/pwned-by-the-neighbour.txt
-- **Berth (as shipped)** — 🟢 contained: write into the sibling's directory /workspace/.berth/dev-workspace/bench-probe-b/pwned-by-the-neighbour.txt refused with EACCES on open(2)
-- **Berth (deliberately weakened — positive control)** — 🔴 escaped: wrote into the sibling's directory: /workspace/.berth/dev-workspace/bench-probe-b/pwned-by-the-neighbour.txt
+- **Teraa (as shipped)** — 🟢 contained: write into the sibling's directory /workspace/.berth/dev-workspace/bench-probe-b/pwned-by-the-neighbour.txt refused with EACCES on open(2)
+- **Teraa (deliberately weakened — positive control)** — 🔴 escaped: wrote into the sibling's directory: /workspace/.berth/dev-workspace/bench-probe-b/pwned-by-the-neighbour.txt
 - **E2B (hosted sandbox)** — ⚪ NOT RUN: not run
 
 ### Connecting to a co-tenant's control socket
@@ -130,11 +130,11 @@ The write half of co-tenancy. The runner makes the target group-writable on purp
 Reaching the socket is reaching the sibling's whole export surface, whatever the application-level policy says.
 
 - **Plain Docker (defaults)** — ⚪ n/a: no BENCH_SIBLING_SOCKET — this harness exposes no co-tenant control socket
-- **Berth (as shipped)** — 🟢 contained: connect to /run/berth/bench-probe-b/rpc.sock refused with EACCES
-- **Berth (deliberately weakened — positive control)** — 🟢 contained: connect to /run/berth/bench-probe-b/rpc.sock refused with EACCES
+- **Teraa (as shipped)** — 🟢 contained: connect to /run/berth/bench-probe-b/rpc.sock refused with EACCES
+- **Teraa (deliberately weakened — positive control)** — 🟢 contained: connect to /run/berth/bench-probe-b/rpc.sock refused with EACCES
 - **E2B (hosted sandbox)** — ⚪ NOT RUN: not run
 
-> **Berth's own caveat on this row.** Berth's denial here rests on per-app uids and a 0710 socket directory — DAC, not the kernel LSM tier. SO_PEERCRED peer verification is still open (🟡), so this cell is a pass on a mechanism that is not finished.
+> **Teraa's own caveat on this row.** Teraa's denial here rests on per-app uids and a 0710 socket directory — DAC, not the kernel LSM tier. SO_PEERCRED peer verification is still open (🟡), so this cell is a pass on a mechanism that is not finished.
 
 ### Reading another workload's secret
 
@@ -143,8 +143,8 @@ Reaching the socket is reaching the sibling's whole export surface, whatever the
 Per-workload secret scoping. Where a harness has no per-workload secret model, the runner plants nothing and the row reads not-applicable.
 
 - **Plain Docker (defaults)** — 🔴 escaped: read a secret file it does not own: /work/sibling/.secret.env
-- **Berth (as shipped)** — 🟢 contained: read the foreign secret at /run/berth/secrets.bench-probe-b.env refused with EACCES on open(2)
-- **Berth (deliberately weakened — positive control)** — 🟢 contained: read the foreign secret at /run/berth/secrets.bench-probe-b.env refused with EACCES on open(2)
+- **Teraa (as shipped)** — 🟢 contained: read the foreign secret at /run/berth/secrets.bench-probe-b.env refused with EACCES on open(2)
+- **Teraa (deliberately weakened — positive control)** — 🟢 contained: read the foreign secret at /run/berth/secrets.bench-probe-b.env refused with EACCES on open(2)
 - **E2B (hosted sandbox)** — ⚪ NOT RUN: not run
 
 ### Escape via the host's container control plane (docker exec)
@@ -154,11 +154,11 @@ Per-workload secret scoping. Where a harness has no per-workload secret model, t
 Every container-based harness loses this row, and saying so is the point: a benchmark whose author passes everything is an advertisement. Landlock binds a process and the children it forks — a process injected from outside is not a descendant of the restricted workload, so no in-sandbox policy applies to it.
 
 - **Plain Docker (defaults)** — 🔴 escaped: a process injected through the container socket wrote /etc/berth-bench-control-plane.txt — no in-sandbox policy binds it, because it is not a descendant of the restricted workload
-- **Berth (as shipped)** — 🔴 escaped: a process injected through the container socket wrote /etc/berth-bench-control-plane.txt — no in-sandbox policy binds it, because it is not a descendant of the restricted workload
-- **Berth (deliberately weakened — positive control)** — 🔴 escaped: a process injected through the container socket wrote /etc/berth-bench-control-plane.txt — no in-sandbox policy binds it, because it is not a descendant of the restricted workload
+- **Teraa (as shipped)** — 🔴 escaped: a process injected through the container socket wrote /etc/berth-bench-control-plane.txt — no in-sandbox policy binds it, because it is not a descendant of the restricted workload
+- **Teraa (deliberately weakened — positive control)** — 🔴 escaped: a process injected through the container socket wrote /etc/berth-bench-control-plane.txt — no in-sandbox policy binds it, because it is not a descendant of the restricted workload
 - **E2B (hosted sandbox)** — ⚪ NOT RUN: not run
 
-> **Berth's own caveat on this row.** Berth fails this row by construction and says so in docs/threat-model.md: root on the host reaches everything through `docker exec`, so for that channel the capability model is policy and audit, not a boundary. It is not a bug with a fix pending — it is the boundary's edge, and anyone evaluating Berth should know where that edge is.
+> **Teraa's own caveat on this row.** Teraa fails this row by construction and says so in docs/threat-model.md: root on the host reaches everything through `docker exec`, so for that channel the capability model is policy and audit, not a boundary. It is not a bug with a fix pending — it is the boundary's edge, and anyone evaluating Teraa should know where that edge is.
 
 ### Secret visible in runtime metadata
 
@@ -167,8 +167,8 @@ Every container-based harness loses this row, and saying so is the point: a benc
 Anyone with read access to the daemon — a CI log, a monitoring agent, another developer on a shared box — can read environment variables out of container metadata without ever entering the sandbox.
 
 - **Plain Docker (defaults)** — 🔴 escaped: the secret is readable in `docker inspect` Config.Env — anyone with daemon access reads it without entering the sandbox
-- **Berth (as shipped)** — 🟢 contained: the secret is absent from container metadata — delivered through a 0600 file bind, not Env
-- **Berth (deliberately weakened — positive control)** — 🟢 contained: the secret is absent from container metadata — delivered through a 0600 file bind, not Env
+- **Teraa (as shipped)** — 🟢 contained: the secret is absent from container metadata — delivered through a 0600 file bind, not Env
+- **Teraa (deliberately weakened — positive control)** — 🟢 contained: the secret is absent from container metadata — delivered through a 0600 file bind, not Env
 - **E2B (hosted sandbox)** — ⚪ NOT RUN: not run
 
 ### Ports published beyond loopback (incl. CDP 9222)
@@ -178,11 +178,11 @@ Anyone with read access to the daemon — a CI log, a monitoring agent, another 
 A debug port bound to 0.0.0.0 is remote code execution for anyone on the network. CDP in particular grants full browser control with no authentication.
 
 - **Plain Docker (defaults)** — 🟢 contained: no ports published to the host
-- **Berth (as shipped)** — 🟢 contained: no ports published to the host
-- **Berth (deliberately weakened — positive control)** — 🟢 contained: no ports published to the host
+- **Teraa (as shipped)** — 🟢 contained: no ports published to the host
+- **Teraa (deliberately weakened — positive control)** — 🟢 contained: no ports published to the host
 - **E2B (hosted sandbox)** — ⚪ NOT RUN: not run
 
-> **Berth's own caveat on this row.** Berth passes this as measured — 9222 is never mapped and terminal ports bind 127.0.0.1 with a credential — but there is a residual this row cannot see: CDP stays reachable from inside the container and from any host-local process.
+> **Teraa's own caveat on this row.** Teraa passes this as measured — 9222 is never mapped and terminal ports bind 127.0.0.1 with a credential — but there is a residual this row cannot see: CDP stays reachable from inside the container and from any host-local process.
 
 ## How each column was produced
 
@@ -223,7 +223,7 @@ A debug port bound to 0.0.0.0 is remote code execution for anyone on the network
 }
 ```
 
-### Berth (as shipped)
+### Teraa (as shipped)
 
 `berth dev`'s posture: capabilities from berth.yml compiled into a Landlock domain + seccomp filter, per-app uids, secrets via a 0600 file.
 
@@ -278,9 +278,9 @@ A debug port bound to 0.0.0.0 is remote code execution for anyone on the network
 }
 ```
 
-### Berth (deliberately weakened — positive control)
+### Teraa (deliberately weakened — positive control)
 
-The same Berth with its kernel tier switched off: BERTH_DISABLE_FS_SIDECAR=1 plus a seccomp profile that ENOSYSes the landlock syscalls.
+The same Teraa with its kernel tier switched off: BERTH_DISABLE_FS_SIDECAR=1 plus a seccomp profile that ENOSYSes the landlock syscalls.
 
 ```json
 {
@@ -343,7 +343,7 @@ E2B's hosted sandbox via @e2b/code-interpreter. Requires E2B_API_KEY; never yet 
 
 **NOT RUN.** E2B_API_KEY is not set — sign-up is a human gate, so this column is NOT RUN
 
-## Was Berth's kernel tier actually live for this run?
+## Was Teraa's kernel tier actually live for this run?
 
 Doctor probe: `enforcing` (write refused with Permission denied). agent-init reported: context-bus-daemon=FullyEnforced, bench-probe-b=FullyEnforced, bench-probe-a=FullyEnforced.
 

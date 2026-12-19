@@ -1,8 +1,8 @@
 {
-  "name": "@earthos-man/seam-claude-agent-sdk",
+  "name": "@teraa/seam-claude-agent-sdk",
   "version": "0.1.0",
   "private": true,
-  "description": "Berth as the Claude Agent SDK's sandbox backend — the harness's Bash/Read/Write/Edit run inside a kernel-enforced manifest",
+  "description": "Teraa as the Claude Agent SDK's sandbox backend — the harness's Bash/Read/Write/Edit run inside a kernel-enforced manifest",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -19,14 +19,14 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Spyder15/earthOS-man.git",
+    "url": "https://github.com/Spyder15/teraa.git",
     "directory": "experimental/seam-claude-agent-sdk"
   },
-  "homepage": "https://github.com/Spyder15/earthOS-man#readme",
+  "homepage": "https://github.com/Spyder15/teraa#readme",
   "bugs": {
-    "url": "https://github.com/Spyder15/earthOS-man/issues"
+    "url": "https://github.com/Spyder15/teraa/issues"
   },
-  "author": "Berth Contributors",
+  "author": "Teraa Contributors",
   "keywords": [
     "claude",
     "claude-agent-sdk",

@@ -4,5 +4,5 @@
   "private": true,
   "type": "module",
   "scripts": { "start": "node index.mjs" },
-  "dependencies": { "@earthos-man/audit": "workspace:*" }
+  "dependencies": { "@teraa/audit": "workspace:*" }
 }

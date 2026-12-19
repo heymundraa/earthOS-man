@@ -2,8 +2,8 @@
 import * as path from "node:path";
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
-import { loadManifest } from "@earthos-man/manifest-schema";
-import type { BerthApp, AppContext } from "./app.js";
+import { loadManifest } from "@teraa/manifest-schema";
+import type { TeraaApp, AppContext } from "./app.js";
 import type { ContextBusClient } from "./context-bus/client.js";
 import { createLocalContextBus } from "./context-bus/local.js";
 import { createUnixSocketContextBus } from "./context-bus/unix-socket.js";
@@ -22,7 +22,7 @@ const SEMANTIC_FS_SOCKET = process.env.BERTH_SEMANTIC_FS_SOCKET ?? "/tmp/berth-s
 
 /**
  * Phase 2's real context bus if the daemon is reachable (see
- * @earthos-man/docker-orchestrator's entrypoint.sh, which starts it before this
+ * @teraa/docker-orchestrator's entrypoint.sh, which starts it before this
  * runtime); falls back to Phase 1's local no-op otherwise, so an app never
  * hard-fails just because it's running outside a sandbox with the daemon
  * (e.g. a bare `node dist/index.js` during a unit test).
@@ -75,7 +75,7 @@ async function main(): Promise<void> {
   const manifest = await loadManifest(MANIFEST_PATH);
 
   console.error(`[berth:runtime] loading app entry ${APP_ENTRY}`);
-  const mod = (await import(pathToFileURL(APP_ENTRY).href)) as { default?: BerthApp };
+  const mod = (await import(pathToFileURL(APP_ENTRY).href)) as { default?: TeraaApp };
   const app = mod.default;
   if (!app) {
     throw new Error(`${APP_ENTRY} must have a default export from defineApp()`);
@@ -98,7 +98,7 @@ async function main(): Promise<void> {
   startRpcServer(app, { socketPath: process.env.BERTH_RPC_SOCKET });
 
   // Only set for an instance deployed to a remote fleet (E2B/Daytona/K8s) via
-  // @earthos-man/agents's bootNetworkedAgent({fleet}) — never by berth dev/os up.
+  // @teraa/agents's bootNetworkedAgent({fleet}) — never by berth dev/os up.
   // BERTH_HTTP_RPC_PORT/TOKEN are container-wide env (see container.ts's
   // env: Object.entries(...) — every app in a multi-app instance gets the
   // same ones), but only ONE app (the synthesized agent-server, in
@@ -134,7 +134,7 @@ async function main(): Promise<void> {
  * Phase 3's capability tokens and Phase 5's registry both need to trust that
  * the manifest accurately describes what the app does.
  */
-function assertExportsMatchManifest(app: BerthApp, declaredExports: string[]): void {
+function assertExportsMatchManifest(app: TeraaApp, declaredExports: string[]): void {
   const codeExports = new Set(app._exports.keys());
   const manifestExports = new Set(declaredExports);
 

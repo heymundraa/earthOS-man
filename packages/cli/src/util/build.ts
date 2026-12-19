@@ -1,5 +1,5 @@
-import { buildImage, checkoutTag } from "@earthos-man/docker-orchestrator";
-import type { BerthManifest } from "@earthos-man/manifest-schema";
+import { buildImage, checkoutTag } from "@teraa/docker-orchestrator";
+import type { TeraaManifest } from "@teraa/manifest-schema";
 import type { AppSpec } from "./multi-app.js";
 import type { OsAppSpec } from "./os-config.js";
 
@@ -9,12 +9,12 @@ import type { OsAppSpec } from "./os-config.js";
  * would otherwise keep moving one tag between their two images, and each
  * start its container from whichever was built last.
  */
-export function devImageTag(manifest: BerthManifest, appDir: string): string {
+export function devImageTag(manifest: TeraaManifest, appDir: string): string {
   return checkoutTag(`berth/${manifest.name}:dev`, appDir);
 }
 
 /** The name `berth publish` and `berth deploy` ship the image under. */
-export function productionImageTag(manifest: BerthManifest): string {
+export function productionImageTag(manifest: TeraaManifest): string {
   return `berth/${manifest.name}:${manifest.version}`;
 }
 
@@ -24,7 +24,7 @@ export function productionImageTag(manifest: BerthManifest): string {
  * checkouts testing the same app and version at once would otherwise each
  * run the other's image.
  */
-export function testImageTag(manifest: BerthManifest, appDir: string): string {
+export function testImageTag(manifest: TeraaManifest, appDir: string): string {
   return checkoutTag(productionImageTag(manifest), appDir);
 }
 
@@ -36,7 +36,7 @@ export function testImageTag(manifest: BerthManifest, appDir: string): string {
  * Omitting them would silently skip a companion's setup step in `berth dev`
  * while it still ran in production.
  */
-export async function buildDevImage(appDir: string, manifest: BerthManifest, companions: AppSpec[] = [], signal?: AbortSignal): Promise<string> {
+export async function buildDevImage(appDir: string, manifest: TeraaManifest, companions: AppSpec[] = [], signal?: AbortSignal): Promise<string> {
   const tag = devImageTag(manifest, appDir);
   await buildImage({
     appDir,
@@ -53,11 +53,11 @@ export async function buildDevImage(appDir: string, manifest: BerthManifest, com
  * Used by `berth test`, `berth publish`, and `berth deploy` — one build path
  * so tests run against what will actually ship. `companions` (from
  * `--apps`) are staged into their own `apps/<name>/` subdirectories — see
- * `@earthos-man/docker-orchestrator`'s `buildImage()`.
+ * `@teraa/docker-orchestrator`'s `buildImage()`.
  */
 export async function buildProductionImage(
   appDir: string,
-  manifest: BerthManifest,
+  manifest: TeraaManifest,
   companions: AppSpec[] = [],
   tag: string = productionImageTag(manifest),
 ): Promise<string> {

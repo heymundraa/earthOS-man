@@ -1,10 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { BerthManifestSchema } from "./schema.js";
+import { TeraaManifestSchema } from "./schema.js";
 import { matchesCapability, parseCapability, capabilityIssue, filesystemScopeIssue, filesystemWriteScopeIssue } from "./capability.js";
 
 test("accepts the PRD's github-assistant manifest", () => {
-  const result = BerthManifestSchema.safeParse({
+  const result = TeraaManifestSchema.safeParse({
     name: "github-assistant",
     version: "1.0.0",
     capabilities: ["github:read:repos", "github:write:issues", "filesystem:read:/workspace", "browser:navigate:*.github.com"],
@@ -19,7 +19,7 @@ test("accepts the PRD's github-assistant manifest", () => {
 });
 
 test("rejects a malformed capability string", () => {
-  const result = BerthManifestSchema.safeParse({
+  const result = TeraaManifestSchema.safeParse({
     name: "bad-app",
     version: "1.0.0",
     capabilities: ["not-a-capability"],
@@ -33,18 +33,18 @@ test("rejects a malformed capability string", () => {
 // multi-line command is legal and stays legal, which the third case pins so a
 // future "harden this" change doesn't quietly break a working manifest.
 test("rejects an empty on_install command", () => {
-  const result = BerthManifestSchema.safeParse({ name: "app", version: "1.0.0", on_install: ["echo ok", "   "] });
+  const result = TeraaManifestSchema.safeParse({ name: "app", version: "1.0.0", on_install: ["echo ok", "   "] });
   assert.equal(result.success, false);
   assert.deepEqual(result.error?.issues[0]?.path, ["on_install", 1]);
 });
 
 test("rejects an on_install command containing a NUL byte", () => {
-  const result = BerthManifestSchema.safeParse({ name: "app", version: "1.0.0", on_install: ["echo \0 oops"] });
+  const result = TeraaManifestSchema.safeParse({ name: "app", version: "1.0.0", on_install: ["echo \0 oops"] });
   assert.equal(result.success, false);
 });
 
 test("accepts a multi-line on_install command", () => {
-  const result = BerthManifestSchema.safeParse({
+  const result = TeraaManifestSchema.safeParse({
     name: "app",
     version: "1.0.0",
     on_install: ["set -x\napk add --no-cache jq"],
@@ -53,23 +53,23 @@ test("accepts a multi-line on_install command", () => {
 });
 
 test("rejects a non-semver version", () => {
-  const result = BerthManifestSchema.safeParse({ name: "app", version: "v1" });
+  const result = TeraaManifestSchema.safeParse({ name: "app", version: "v1" });
   assert.equal(result.success, false);
 });
 
 test("defaults optional arrays to empty", () => {
-  const result = BerthManifestSchema.parse({ name: "app", version: "1.0.0" });
+  const result = TeraaManifestSchema.parse({ name: "app", version: "1.0.0" });
   assert.deepEqual(result.capabilities, []);
   assert.deepEqual(result.exports, []);
 });
 
 test("expose defaults to true for browser/terminal and false for preview when omitted", () => {
-  const result = BerthManifestSchema.parse({ name: "app", version: "1.0.0" });
+  const result = TeraaManifestSchema.parse({ name: "app", version: "1.0.0" });
   assert.deepEqual(result.expose, { browser: true, terminal: true, preview: false });
 });
 
 test("expose lets an author disable just one of browser/terminal", () => {
-  const result = BerthManifestSchema.parse({
+  const result = TeraaManifestSchema.parse({
     name: "app",
     version: "1.0.0",
     expose: { browser: false },
@@ -78,7 +78,7 @@ test("expose lets an author disable just one of browser/terminal", () => {
 });
 
 test("expose lets an author opt in to a deploy-target preview URL", () => {
-  const result = BerthManifestSchema.parse({
+  const result = TeraaManifestSchema.parse({
     name: "app",
     version: "1.0.0",
     expose: { preview: true },
@@ -87,13 +87,13 @@ test("expose lets an author opt in to a deploy-target preview URL", () => {
 });
 
 test("governs defaults to false, governance.exempt defaults to false", () => {
-  const result = BerthManifestSchema.parse({ name: "app", version: "1.0.0" });
+  const result = TeraaManifestSchema.parse({ name: "app", version: "1.0.0" });
   assert.equal(result.governs, false);
   assert.deepEqual(result.governance, { exempt: false });
 });
 
 test("governs: true requires an evaluate_action export", () => {
-  const result = BerthManifestSchema.safeParse({
+  const result = TeraaManifestSchema.safeParse({
     name: "governance-app",
     version: "1.0.0",
     governs: true,
@@ -103,7 +103,7 @@ test("governs: true requires an evaluate_action export", () => {
 });
 
 test("governs: true with evaluate_action export is accepted", () => {
-  const result = BerthManifestSchema.safeParse({
+  const result = TeraaManifestSchema.safeParse({
     name: "governance-app",
     version: "1.0.0",
     governs: true,
@@ -113,7 +113,7 @@ test("governs: true with evaluate_action export is accepted", () => {
 });
 
 test("an app can opt out of governance", () => {
-  const result = BerthManifestSchema.parse({
+  const result = TeraaManifestSchema.parse({
     name: "app",
     version: "1.0.0",
     governance: { exempt: true },
@@ -122,12 +122,12 @@ test("an app can opt out of governance", () => {
 });
 
 test("resources defaults to empty (no limits declared)", () => {
-  const result = BerthManifestSchema.parse({ name: "app", version: "1.0.0" });
+  const result = TeraaManifestSchema.parse({ name: "app", version: "1.0.0" });
   assert.deepEqual(result.resources, {});
 });
 
 test("resources accepts fractional cpu, integer memory_mb and gpu count", () => {
-  const result = BerthManifestSchema.parse({
+  const result = TeraaManifestSchema.parse({
     name: "app",
     version: "1.0.0",
     resources: { cpu: 0.5, memory_mb: 512, gpu: 1 },
@@ -136,9 +136,9 @@ test("resources accepts fractional cpu, integer memory_mb and gpu count", () => 
 });
 
 test("resources rejects a non-positive cpu/memory_mb/gpu", () => {
-  assert.equal(BerthManifestSchema.safeParse({ name: "app", version: "1.0.0", resources: { cpu: 0 } }).success, false);
-  assert.equal(BerthManifestSchema.safeParse({ name: "app", version: "1.0.0", resources: { memory_mb: -1 } }).success, false);
-  assert.equal(BerthManifestSchema.safeParse({ name: "app", version: "1.0.0", resources: { gpu: 1.5 } }).success, false);
+  assert.equal(TeraaManifestSchema.safeParse({ name: "app", version: "1.0.0", resources: { cpu: 0 } }).success, false);
+  assert.equal(TeraaManifestSchema.safeParse({ name: "app", version: "1.0.0", resources: { memory_mb: -1 } }).success, false);
+  assert.equal(TeraaManifestSchema.safeParse({ name: "app", version: "1.0.0", resources: { gpu: 1.5 } }).success, false);
 });
 
 test("matchesCapability handles glob scopes", () => {
@@ -158,7 +158,7 @@ test("parseCapability splits namespace/action/scope", () => {
 // they're validated here, at manifest-load time, where the error can name a
 // line in berth.yml.
 function capabilityResult(capability: string) {
-  return BerthManifestSchema.safeParse({ name: "app", version: "1.0.0", capabilities: [capability] });
+  return TeraaManifestSchema.safeParse({ name: "app", version: "1.0.0", capabilities: [capability] });
 }
 
 test("rejects filesystem:write:/ — the whole container filesystem", () => {
@@ -197,8 +197,8 @@ test("leaves non-filesystem scopes alone — they're hosts, ports and peer names
 });
 
 test("filesystemScopeIssue is exported for callers that validate capabilities outside a manifest", () => {
-  // @earthos-man/sdk's generate-capability-policy.ts uses this on any string
-  // list, not only one that passed through BerthManifestSchema.
+  // @teraa/sdk's generate-capability-policy.ts uses this on any string
+  // list, not only one that passed through TeraaManifestSchema.
   assert.equal(filesystemScopeIssue("/workspace/notes"), undefined);
   assert.ok(filesystemScopeIssue("/etc"));
   assert.ok(capabilityIssue("filesystem:write:/etc"));
@@ -207,7 +207,7 @@ test("filesystemScopeIssue is exported for callers that validate capabilities ou
 
 test("a write grant naming a path inside node_modules is refused, a read grant there is not", () => {
   for (const capability of [
-    "filesystem:write:/app/apps/x/node_modules/@earthos-man/sdk/dist/node_modules",
+    "filesystem:write:/app/apps/x/node_modules/@teraa/sdk/dist/node_modules",
     "filesystem:write:/app/node_modules",
     "filesystem:write:/workspace/node_modules/*",
   ]) {
@@ -221,14 +221,14 @@ test("a write grant naming a path inside node_modules is refused, a read grant t
 });
 
 test("secrets: defaults to empty and accepts valid env var names", () => {
-  const manifest = BerthManifestSchema.parse({ name: "app", version: "1.0.0" });
+  const manifest = TeraaManifestSchema.parse({ name: "app", version: "1.0.0" });
   assert.deepEqual(manifest.secrets, []);
-  const declared = BerthManifestSchema.parse({ name: "app", version: "1.0.0", secrets: ["ANTHROPIC_API_KEY", "_PRIVATE"] });
+  const declared = TeraaManifestSchema.parse({ name: "app", version: "1.0.0", secrets: ["ANTHROPIC_API_KEY", "_PRIVATE"] });
   assert.deepEqual(declared.secrets, ["ANTHROPIC_API_KEY", "_PRIVATE"]);
 });
 
 test("secrets: rejects names the shell cannot export", () => {
   for (const bad of ["1LEADING_DIGIT", "HAS-DASH", "HAS SPACE", ""]) {
-    assert.throws(() => BerthManifestSchema.parse({ name: "app", version: "1.0.0", secrets: [bad] }), `expected "${bad}" to be rejected`);
+    assert.throws(() => TeraaManifestSchema.parse({ name: "app", version: "1.0.0", secrets: [bad] }), `expected "${bad}" to be rejected`);
   }
 });

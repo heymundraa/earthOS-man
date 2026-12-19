@@ -17,7 +17,7 @@ import {
   type RunningSidecar,
 } from "./semantic-fs-sidecar.js";
 import { randomBytes } from "node:crypto";
-import { DAEMON_RESERVE, DEFAULT_APP_PIDS, sandboxResources, type BerthManifest } from "@earthos-man/manifest-schema";
+import { DAEMON_RESERVE, DEFAULT_APP_PIDS, sandboxResources, type TeraaManifest } from "@teraa/manifest-schema";
 
 /**
  * CDP (9222) is deliberately absent. Chromium binds its debugging port to
@@ -31,14 +31,14 @@ import { DAEMON_RESERVE, DEFAULT_APP_PIDS, sandboxResources, type BerthManifest 
  */
 const BROWSER_PORTS = { vnc: "5900", novnc: "6080" } as const;
 const TERMINAL_PORT = "7681";
-/** Container-internal port for @earthos-man/sdk's HTTP RPC bridge — see StartContainerOptions.httpRpc. Same numeric default DEFAULT_FLEET_RPC_PORT (@earthos-man/agents' network.ts) uses for a remote fleet deploy's bridge, for consistency, though the two are independent (this is a container-internal Docker port; that's a value baked into a remote instance's env). */
+/** Container-internal port for @teraa/sdk's HTTP RPC bridge — see StartContainerOptions.httpRpc. Same numeric default DEFAULT_FLEET_RPC_PORT (@teraa/agents' network.ts) uses for a remote fleet deploy's bridge, for consistency, though the two are independent (this is a container-internal Docker port; that's a value baked into a remote instance's env). */
 const HTTP_RPC_CONTAINER_PORT = "7300";
 
-export function declaresBrowserCapability(manifest: BerthManifest): boolean {
+export function declaresBrowserCapability(manifest: TeraaManifest): boolean {
   return manifest.capabilities.some((cap) => cap.startsWith("browser:"));
 }
 
-export function declaresTerminalCapability(manifest: BerthManifest): boolean {
+export function declaresTerminalCapability(manifest: TeraaManifest): boolean {
   return manifest.capabilities.some((cap) => cap.startsWith("terminal:"));
 }
 
@@ -49,32 +49,32 @@ export function declaresTerminalCapability(manifest: BerthManifest): boolean {
  * host-visibility-only choice of whether a human can watch it over noVNC.
  * Defaults to true (today's behavior) via ExposeSpec's own default.
  */
-export function needsBrowserPorts(manifest: BerthManifest): boolean {
+export function needsBrowserPorts(manifest: TeraaManifest): boolean {
   return declaresBrowserCapability(manifest) && manifest.expose.browser;
 }
 
 /** Same reasoning as needsBrowserPorts, for the ttyd terminal port. */
-export function needsTerminalPort(manifest: BerthManifest): boolean {
+export function needsTerminalPort(manifest: TeraaManifest): boolean {
   return declaresTerminalCapability(manifest) && manifest.expose.terminal;
 }
 
 /** See docs/mesh-reference.md. Gates the NET_ADMIN/tun device grant below — never reaches the resident app's own process (agent-init drops the whole capability bounding set before exec-ing into it). */
-function declaresMeshCapability(manifest: BerthManifest): boolean {
+function declaresMeshCapability(manifest: TeraaManifest): boolean {
   return manifest.capabilities.some((cap) => cap.startsWith("network:peer:"));
 }
 
 /**
  * The container-level half of per-app resource limits: the cap around every
  * app's own cgroup, sized as the sum of the apps plus the daemons' reserve
- * (see @earthos-man/manifest-schema's sandboxResources()). Each app's own limit is
+ * (see @teraa/manifest-schema's sandboxResources()). Each app's own limit is
  * applied inside the sandbox by entrypoint.sh, which is also where it would be
- * applied in a Berth-owned microVM's guest; this is only the outer bound, and
+ * applied in a Teraa-owned microVM's guest; this is only the outer bound, and
  * the whole bound when Docker cannot delegate a cgroup subtree to the sandbox.
  *
  * `hostCpus` clamps the CPU cap, since Docker refuses a NanoCpus above the
  * host's count — which a sum reaches much sooner than the max this replaced.
  */
-export function containerResources(manifests: BerthManifest[], hostCpus?: number): { cpu?: number; memoryMb?: number; pids: number; gpu?: number } {
+export function containerResources(manifests: TeraaManifest[], hostCpus?: number): { cpu?: number; memoryMb?: number; pids: number; gpu?: number } {
   const sandbox = sandboxResources(manifests);
   if (sandbox.cpu !== undefined && hostCpus !== undefined && hostCpus > 0) sandbox.cpu = Math.min(sandbox.cpu, hostCpus);
   return sandbox;
@@ -107,14 +107,14 @@ const WRITABLE_CGROUPS_OPT = "writable-cgroups=true";
 export interface StartContainerOptions {
   image: string;
   name: string;
-  manifest: BerthManifest;
+  manifest: TeraaManifest;
   /**
    * Bind-mounts a host directory for dev hot reload, and sets the
    * container's working directory to match. For a standalone app this is
    * just `{ hostPath: appDir, containerPath: "/app" }`. For an app that's a
    * pnpm workspace member, it must be the whole workspace root (not just the
    * app's own directory) — pnpm's `node_modules` uses relative symlinks
-   * (e.g. `@earthos-man/sdk -> ../../../../packages/sdk`) that point outside the
+   * (e.g. `@teraa/sdk -> ../../../../packages/sdk`) that point outside the
    * app's own directory tree, and those symlinks dangle unless the sibling
    * package directories are present at the same relative path inside the
    * container. Omit for test/prod, where a real (non-symlinked) image was
@@ -161,20 +161,20 @@ export interface StartContainerOptions {
    * Omitted (or a single-element array) preserves single-app behavior
    * exactly.
    */
-  apps?: { name: string; workingDir: string; manifest: BerthManifest }[];
+  apps?: { name: string; workingDir: string; manifest: TeraaManifest }[];
   /**
    * Joins this container to a Docker user-defined bridge network (created if
    * it doesn't already exist), rather than the default bridge. Containers on
    * a user-defined network resolve each other by container `name` via
-   * Docker's embedded DNS — this is what lets one Berth computer reach
-   * another by name for agent-to-agent networking (see @earthos-man/agents's
+   * Docker's embedded DNS — this is what lets one Teraa computer reach
+   * another by name for agent-to-agent networking (see @teraa/agents's
    * Crew.networked()). The default bridge network provides no such DNS.
    */
   network?: string;
   /** berth-mesh-coordinator URL for network:peer:* apps — passed through as BERTH_MESH_COORDINATOR_URL. Omitted, mesh-daemon falls back to its own default (see docs/mesh-reference.md). */
   meshCoordinatorUrl?: string;
   /**
-   * Starts @earthos-man/sdk's HTTP RPC bridge (`startHttpRpcServer`, gated by
+   * Starts @teraa/sdk's HTTP RPC bridge (`startHttpRpcServer`, gated by
    * BERTH_HTTP_RPC_PORT/TOKEN/APP env vars already read by runtime.ts's
    * main()) inside the container, and maps its port to the host — the same
    * bridge fleet-computer.ts's HttpBridgeComputer uses for a remote deploy,
@@ -356,7 +356,7 @@ export async function startContainer(options: StartContainerOptions): Promise<Ru
   // caller that deliberately passes exactly one app here, specifically to
   // get entrypoint.sh's multi-app branch (and thus a per-app RPC socket a
   // separate host process can reconnect to via invokeAppExport) even for a
-  // lone app — see @earthos-man/agents' Computer.connect().
+  // lone app — see @teraa/agents' Computer.connect().
   const env = { ...options.env };
   if (options.apps && options.apps.length > 0) {
     env.BERTH_APPS = JSON.stringify(options.apps.map((a) => ({ name: a.name, workingDir: a.workingDir })));
@@ -436,7 +436,7 @@ export async function startContainer(options: StartContainerOptions): Promise<Ru
   //
   // Opt-in, and it stays opt-in: an app that does reach /context (or an agent
   // using checkpointing, sessions, or trace, which are Semantic-FS-backed)
-  // gets @earthos-man/sdk's loud "semantic-fs daemon not reachable" error rather
+  // gets @teraa/sdk's loud "semantic-fs daemon not reachable" error rather
   // than silently wrong results — see runtime.ts's createUnavailableSemanticFs.
   // Defaulting this on would mean deciding for the caller which of those they
   // use, and the failure is remote from the cause, so the caller declares it.
@@ -485,7 +485,7 @@ export async function startContainer(options: StartContainerOptions): Promise<Ru
       // sandbox's no-mount(2) claim rests on. It is always the case on
       // Docker Desktop for Mac, whose file sharing isn't a shared mount.
       // Now the boot takes the BERTH_NO_SEMANTIC_FS=1 posture instead: no
-      // /context, no capability, and @earthos-man/sdk's /context calls throw
+      // /context, no capability, and @teraa/sdk's /context calls throw
       // (createUnavailableSemanticFs) rather than return empty results.
       semanticFsDisabled = true;
       env.BERTH_NO_SEMANTIC_FS = "1";
@@ -547,7 +547,7 @@ export async function startContainer(options: StartContainerOptions): Promise<Ru
   // The 5.5 split. Everything a name marks as a credential — the RPC bearer
   // token and the terminal/VNC passwords generated above, plus whatever the
   // caller passed (a provider API key reaching a networked agent's own
-  // container is the motivating case; see @earthos-man/agents' bootNetworkedAgent)
+  // container is the motivating case; see @teraa/agents' bootNetworkedAgent)
   // — leaves `Env` entirely and travels through a 0600 host file mounted
   // read-only at CONTAINER_SECRETS_PATH, which entrypoint.sh sources before
   // any daemon or app starts. Same process environment for the app either
@@ -861,7 +861,7 @@ export async function stopContainer(
 /**
  * Phase 1's hot-reload mechanism restarts the whole container rather than
  * exec-ing a fresh process inside a live one. On_install hooks are skipped on
- * restart via the marker file (see @earthos-man/sdk's run-lifecycle.ts), so this stays fast —
+ * restart via the marker file (see @teraa/sdk's run-lifecycle.ts), so this stays fast —
  * a finer-grained "restart just the app process" is a later optimization,
  * not required for the Phase 1 workflow to feel responsive.
  *

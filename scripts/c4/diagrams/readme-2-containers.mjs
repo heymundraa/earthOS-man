@@ -2,15 +2,15 @@ export default {
   name: "readme-2-containers",
   w: 1100,
   h: 900,
-  title: "Berth: containers (C4 level 2)",
+  title: "Teraa: containers (C4 level 2)",
   boundaries: [
-    { x: 20, y: 230, w: 820, h: 610, label: "Berth", sub: "[Software System]" },
+    { x: 20, y: 230, w: 820, h: 610, label: "Teraa", sub: "[Software System]" },
     { x: 45, y: 520, w: 520, h: 260, label: "Sandbox", sub: "one per dev session or MCP server" },
   ],
   boxes: [
     { kind: "person", name: "Developer", type: "Person", desc: "Runs berth init, dev, test, deploy", x: 190, y: 60, w: 240, h: 105 },
     { kind: "external", name: "AI agent", type: "Software System", desc: "Any MCP client", x: 500, y: 60, w: 240, h: 105 },
-    { kind: "container", name: "berth CLI", type: "Container: Node.js, @earthos-man/cli", desc: "Every command. The MCP server, and the host side of every sandbox: bundles apps, boots and stops sandboxes", x: 300, y: 270, w: 330, h: 140 },
+    { kind: "container", name: "berth CLI", type: "Container: Node.js, @teraa/cli", desc: "Every command. The MCP server, and the host side of every sandbox: bundles apps, boots and stops sandboxes", x: 300, y: 270, w: 330, h: 140 },
     { kind: "container", name: "Audit trail", type: "Data store: JSONL", desc: "Hash-chained; one record per tool call and boot", x: 40, y: 280, w: 170, h: 135, shape: "db" },
     { kind: "container", name: "Container sandbox", type: "Container: Docker / Colima", desc: "The default. Alpine image; entrypoint.sh starts daemons and apps", x: 65, y: 545, w: 230, h: 160 },
     { kind: "container", name: "microVM sandbox", type: "Container: berth-vmm, Rust + libkrun", desc: "Pinned kernel and rootfs, berth-init as PID 1, no network device. --runtime vm", x: 315, y: 545, w: 230, h: 160 },

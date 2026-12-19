@@ -1,20 +1,20 @@
-# earthOS-man
+# teraa
 
-**Your agent decides what to call. Berth decides what those calls can touch, and the Linux kernel enforces it.**
+**Your agent decides what to call. Teraa decides what those calls can touch, and the Linux kernel enforces it.**
 
-Agents act through tools: a filesystem, a shell, a browser, a code interpreter. Berth runs those tools in a sandbox and gives each one a manifest listing exactly what it may touch. Before the tool's first line of code runs, the manifest is compiled into kernel rules. So when a prompt-injected model tries to write outside its folder, it isn't talked out of it by a system prompt. The write fails with `EACCES`.
+Agents act through tools: a filesystem, a shell, a browser, a code interpreter. Teraa runs those tools in a sandbox and gives each one a manifest listing exactly what it may touch. Before the tool's first line of code runs, the manifest is compiled into kernel rules. So when a prompt-injected model tries to write outside its folder, it isn't talked out of it by a system prompt. The write fails with `EACCES`.
 
-Keep your agent and keep your framework. Berth sits underneath the tools.
+Keep your agent and keep your framework. Teraa sits underneath the tools.
 
 This README is laid out along the [C4 model](https://c4model.com): the [system in its context](#level-1-system-context), the [containers](#level-2-containers) it runs as, the [components](#level-3-components-inside-a-sandbox) inside a sandbox, and the [code](#level-4-code) you write against it. If you only want to see it work, start with the demo.
 
 ## See it in 60 seconds
 
-No API key and no LLM needed: you call the tool directly, the way an agent would. On an Apple silicon Mac or Linux with KVM, there's nothing else to install: each sandbox is a small VM that boots Berth's own kernel.
+No API key and no LLM needed: you call the tool directly, the way an agent would. On an Apple silicon Mac or Linux with KVM, there's nothing else to install: each sandbox is a small VM that boots Teraa's own kernel.
 
 ```bash
-npm install -g @earthos-man/cli
-git clone https://github.com/Spyder15/earthOS-man && cd earthOS-man
+npm install -g @teraa/cli
+git clone https://github.com/Spyder15/teraa && cd teraa
 corepack enable && pnpm install && pnpm build
 
 cd apps/filesystem && berth dev      # first run downloads the VM (about 140 MB, each file checked against its sha256)
@@ -35,17 +35,17 @@ Nothing in the app's code checks the second path. The capability line in `berth.
 
 The VM is up in about half a second. On an Apple M4, the first tool call over MCP takes 0.63 to 0.85 s, and there is no image to build first. `berth doctor` checks that this machine can run it. Details: [the microVM runtime](./docs/local-vm.md), and what it doesn't run yet: [limits](./docs/local-vm.md#limits).
 
-> **Intel Mac, Windows, or Linux without KVM?** Berth runs its sandboxes in Docker there, on a kernel with Landlock: Linux 6.7+ works out of the box, and on an Intel Mac `berth doctor --fix` sets up [Colima](./docs/mac-enforcement.md). `berth test` and `berth deploy` also build a container image, so they need Docker on any machine.
+> **Intel Mac, Windows, or Linux without KVM?** Teraa runs its sandboxes in Docker there, on a kernel with Landlock: Linux 6.7+ works out of the box, and on an Intel Mac `berth doctor --fix` sets up [Colima](./docs/mac-enforcement.md). `berth test` and `berth deploy` also build a container image, so they need Docker on any machine.
 
 More demos, each proving one boundary: a [fully compromised model](./examples/prompt-injection) told to backdoor `/etc`, [attacker-chosen code with no network](./examples/no-egress), and a [tamper-evident audit trail](./examples/audit-trail) catching an edited record. See the [catalog](./examples/README.md).
 
 ## Level 1: System context
 
-Who uses Berth, and what it touches.
+Who uses Teraa, and what it touches.
 
-<p align="center"><img src="./docs/images/c4/readme-1-context.svg" alt="C4 system context: a developer, an AI agent and a reviewer use Berth; Berth has its policy enforced by the host kernel or hypervisor, reaches declared internet hosts through the egress broker and declared GitHub API verbs through the API broker, and deploys apps to E2B, Daytona or Kubernetes." width="100%"></p>
+<p align="center"><img src="./docs/images/c4/readme-1-context.svg" alt="C4 system context: a developer, an AI agent and a reviewer use Teraa; Teraa has its policy enforced by the host kernel or hypervisor, reaches declared internet hosts through the egress broker and declared GitHub API verbs through the API broker, and deploys apps to E2B, Daytona or Kubernetes." width="100%"></p>
 
-Your agent is outside the system boundary on purpose: Berth doesn't run it, prompt it or wrap it. It sees ordinary tools.
+Your agent is outside the system boundary on purpose: Teraa doesn't run it, prompt it or wrap it. It sees ordinary tools.
 
 ### Plug in the agent you already have
 
@@ -54,7 +54,7 @@ Your agent is outside the system boundary on purpose: Berth doesn't run it, prom
 ```bash
 berth mcp --app filesystem --app-dir apps/filesystem --warm   # first run: install the VM and boot once
 
-claude mcp add berth-filesystem -- berth mcp --app filesystem --app-dir /abs/path/earthOS-man/apps/filesystem
+claude mcp add berth-filesystem -- berth mcp --app filesystem --app-dir /abs/path/teraa/apps/filesystem
 ```
 
 Ask your agent to write to `/etc` and it gets back a denial that tells it why, not just an error code:
@@ -73,7 +73,7 @@ Setup for Claude Desktop, Cursor and Colima: [MCP quickstart](./docs/mcp-quickst
 ```ts
 import { openai } from "@ai-sdk/openai";
 import { generateText, stepCountIs } from "ai";
-import { Computer, toAiSdkTools } from "@earthos-man/agents";
+import { Computer, toAiSdkTools } from "@teraa/agents";
 
 const computer = await Computer.boot({ apps: ["apps/filesystem"] });
 const tools = await toAiSdkTools(computer.tools);
@@ -97,7 +97,7 @@ Both adapters are optional peer dependencies. Full example: [`examples/agents/wi
 
 ## Level 2: Containers
 
-Zooming into Berth: the separately running pieces, and how they talk. "Container" here is C4's word for a runnable unit, not only a Docker container.
+Zooming into Teraa: the separately running pieces, and how they talk. "Container" here is C4's word for a runnable unit, not only a Docker container.
 
 <p align="center"><img src="./docs/images/c4/readme-2-containers.svg" alt="C4 containers: the berth CLI takes MCP tool calls from the agent and commands from the developer; it writes the audit trail, talks to apps in a Docker container sandbox over a stdio relay or in a microVM sandbox over vsock, publishes to the registry server, and deploys through adapters to remote sandboxes. A mesh coordinator introduces sandboxes on a WireGuard mesh." width="100%"></p>
 
@@ -164,7 +164,7 @@ exports:
 
 ```ts
 // src/index.ts
-import { defineApp } from "@earthos-man/sdk";
+import { defineApp } from "@teraa/sdk";
 import { z } from "zod";
 
 export default defineApp((app) => {
@@ -202,7 +202,7 @@ The rest is in [Resident apps](./docs/resident-apps.md), the [SDK reference](./d
 
 | | |
 |---|---|
-| [MCP quickstart](./docs/mcp-quickstart.md) | Berth in Claude Code, Claude Desktop or Cursor in five minutes |
+| [MCP quickstart](./docs/mcp-quickstart.md) | Teraa in Claude Code, Claude Desktop or Cursor in five minutes |
 | [Quickstart](./docs/quickstart.md) | Install, run, scaffold, the CLI reference, releasing |
 | [Resident apps](./docs/resident-apps.md) | Building your own tools |
 | [microVM runtime](./docs/local-vm.md) | How sandboxes run in a microVM, and what the VM covers |
@@ -214,7 +214,7 @@ Every subsystem has a reference page in [`docs/`](./docs), and design write-ups 
 
 ## Status
 
-Early, and built by one maintainer, so expect APIs to move before 1.0. The sandbox publishes to npm as `@earthos-man/*` (`npm install -g @earthos-man/cli`) and to PyPI as `earthos-sdk`; the first-party apps, the demos and the experimental agent framework live in this repo. The unrelated `@berth/*` packages on npm belong to a different project.
+Early, and built by one maintainer, so expect APIs to move before 1.0. The sandbox publishes to npm as `@teraa/*` (`npm install -g @teraa/cli`) and to PyPI as `teraa-sdk`; the first-party apps, the demos and the experimental agent framework live in this repo. The unrelated `@berth/*` packages on npm belong to a different project.
 
 Something not working? Run `berth doctor` first; it answers most "it built but nothing was enforced" reports in one line. Then [file a bug](./.github/ISSUE_TEMPLATE/bug_report.md), send [workflow feedback](./.github/ISSUE_TEMPLATE/workflow_feedback.md), or [pitch a resident app](./.github/ISSUE_TEMPLATE/resident_app_proposal.md). [CONTRIBUTING.md](./CONTRIBUTING.md) has the wishlist.
 

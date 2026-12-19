@@ -1,4 +1,4 @@
-import { ALLOWED_FILESYSTEM_SCOPE_PREFIXES, matchesCapability, type BerthManifest } from "@earthos-man/manifest-schema";
+import { ALLOWED_FILESYSTEM_SCOPE_PREFIXES, matchesCapability, type TeraaManifest } from "@teraa/manifest-schema";
 import * as path from "node:path";
 
 /**
@@ -12,7 +12,7 @@ export type EnforcementStatus = "enforced" | "partially-enforced" | "not-enforce
 
 export interface ExplainContext {
   appName: string;
-  manifest: BerthManifest;
+  manifest: TeraaManifest;
   /** Path to berth.yml as the *caller* would edit it — a host path, not the container's. */
   manifestPath: string;
   enforcement: EnforcementStatus;
@@ -78,7 +78,7 @@ function scopeFor(target: string): string {
   return dir.length < prefix.length ? prefix : dir;
 }
 
-function declares(manifest: BerthManifest, requested: string): boolean {
+function declares(manifest: TeraaManifest, requested: string): boolean {
   return manifest.capabilities.some((granted) => matchesCapability(granted, requested));
 }
 
@@ -87,7 +87,7 @@ function declares(manifest: BerthManifest, requested: string): boolean {
  * can act on without a human translating: what was denied, what denied it,
  * which capability line would grant it, and where that line goes. Launch-plan
  * item 1.5 ("docs and error messages must be machine-legible") is specifically
- * about this — the first user of Berth through the MCP bridge is another
+ * about this — the first user of Teraa through the MCP bridge is another
  * agent, and `EACCES: permission denied, open '/etc/x'` tells that agent
  * nothing about berth.yml.
  *
@@ -117,7 +117,7 @@ export function explainAppError(raw: string, ctx: ExplainContext): string {
   if (code === "EROFS") {
     return [
       ...header,
-      `denied-by: the container's VFS, not the capability policy — Berth mounts the workspace root read-only so an app cannot rewrite its own berth.yml or your repository`,
+      `denied-by: the container's VFS, not the capability policy — Teraa mounts the workspace root read-only so an app cannot rewrite its own berth.yml or your repository`,
       `fix: write under the app's data directory instead (BERTH_WORKSPACE_ROOT, which is /workspace/.berth/dev-workspace under \`berth dev\`) or /tmp. Adding a capability line will NOT change this.`,
       `docs: docs/resident-apps.md, docs/kernel-enforcement.md`,
     ].join("\n");

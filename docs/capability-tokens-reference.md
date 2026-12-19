@@ -1,6 +1,6 @@
 # How enforcement works
 
-When a sandbox boots, Berth turns each app's `berth.yml` capabilities into kernel rules and applies them before the app's own code runs. This page explains that step, so you can read the boot log and reason about what an app can and can't do. Which capability is enforced at which level is on [Enforcement](./kernel-enforcement.md#available-capabilities).
+When a sandbox boots, Teraa turns each app's `berth.yml` capabilities into kernel rules and applies them before the app's own code runs. This page explains that step, so you can read the boot log and reason about what an app can and can't do. Which capability is enforced at which level is on [Enforcement](./kernel-enforcement.md#available-capabilities).
 
 ## Context
 
@@ -20,20 +20,20 @@ Inside that boot step: the policy compilation, each rule `agent-init` applies, a
 
 For each app, before its code starts:
 
-1. **Compile the policy.** `generate-capability-policy.js` (in `@earthos-man/sdk`) reads `berth.yml` and writes a JSON policy. It uses `@earthos-man/manifest-schema` to parse capabilities, so there's one grammar. The app can read its policy file but not change it.
+1. **Compile the policy.** `generate-capability-policy.js` (in `@teraa/sdk`) reads `berth.yml` and writes a JSON policy. It uses `@teraa/manifest-schema` to parse capabilities, so there's one grammar. The app can read its policy file but not change it.
 2. **Apply Landlock.** `agent-init`, a small Rust binary, builds a Landlock ruleset from the policy and applies it to itself:
    - writes (write, create, delete, rename, truncate) only under the declared write paths and the app's baseline;
    - reads only under the declared read paths plus a baseline, if the app declared any;
    - outbound TCP only to declared ports, unless the app declared `network:connect:*`;
    - listening only on declared bind ports.
-3. **Drop Linux capabilities.** `CAP_SYS_ADMIN`, `CAP_NET_ADMIN` and `CAP_NET_RAW` are removed from the bounding, inheritable and ambient sets. The container holds the first two for Berth's own daemons; `CAP_NET_RAW` would let an app build TCP from raw packets and skip the port rules. `ping` doesn't work inside a sandbox as a result.
+3. **Drop Linux capabilities.** `CAP_SYS_ADMIN`, `CAP_NET_ADMIN` and `CAP_NET_RAW` are removed from the bounding, inheritable and ambient sets. The container holds the first two for Teraa's own daemons; `CAP_NET_RAW` would let an app build TCP from raw packets and skip the port rules. `ping` doesn't work inside a sandbox as a result.
 4. **Block namespace creation (seccomp), for every app.** `unshare(2)` and `clone(2)` with any `CLONE_NEW*` flag fail with `EPERM`, `setns(2)` fails with `EPERM`, and `clone3(2)` returns `ENOSYS` so libc falls back to `clone(2)`. Without this, creating a user namespace would hand the app back the capabilities step 3 removed.
 5. **Block io_uring and vsock (seccomp), for every app.** `io_uring_setup(2)`, `io_uring_enter(2)` and `io_uring_register(2)` return `ENOSYS`, so runtimes that try io_uring (Node's libuv) fall back to ordinary syscalls. io_uring can create sockets without calling `socket(2)`, which would get around step 6. `socket(2)` for `AF_VSOCK` fails with `EPERM`: Landlock's rules are for TCP only, and in a microVM vsock reaches the host.
 6. **Block every socket but TCP (seccomp), for apps that declared no network capability.** `socket(2)` succeeds only for `AF_INET`/`AF_INET6` TCP, `AF_UNIX` and `AF_NETLINK`. Anything else fails with `EPERM`: UDP, ICMP, raw sockets, SCTP, MPTCP, and any other address family, including `AF_PACKET`. Landlock's network rules cover TCP only, so this is what makes "no network" mean no network.
 7. **Switch to the app's own uid.** Each app runs as uid and gid `10000 + its index` in the sandbox (10000 for a single app), irreversibly. This is what keeps apps sharing a sandbox out of each other's files, sockets and processes.
 8. **Start the app.** `agent-init` `exec()`s the app. Landlock rules and seccomp filters are inherited by every process the app starts and can't be removed.
 
-`requestCapability(appName, capability)` in `@earthos-man/sdk` returns `{ granted: boolean }`: whether the capability matches one the app declared. It doesn't grant anything; the kernel already decided at boot.
+`requestCapability(appName, capability)` in `@teraa/sdk` returns `{ granted: boolean }`: whether the capability matches one the app declared. It doesn't grant anything; the kernel already decided at boot.
 
 ### When the kernel can't enforce
 

@@ -38,7 +38,7 @@ importers:
 
   apps/activity-feed:
     dependencies:
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../packages/sdk
       zod:
@@ -54,7 +54,7 @@ importers:
 
   apps/browser-native:
     dependencies:
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../packages/sdk
       playwright-core:
@@ -73,7 +73,7 @@ importers:
 
   apps/code-editor:
     dependencies:
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../packages/sdk
       zod:
@@ -89,7 +89,7 @@ importers:
 
   apps/code-interpreter:
     dependencies:
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../packages/sdk
       zod:
@@ -105,7 +105,7 @@ importers:
 
   apps/filesystem:
     dependencies:
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../packages/sdk
       zod:
@@ -121,7 +121,7 @@ importers:
 
   apps/git:
     dependencies:
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../packages/sdk
       zod:
@@ -137,7 +137,7 @@ importers:
 
   apps/github-assistant:
     dependencies:
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../packages/sdk
       undici:
@@ -156,10 +156,10 @@ importers:
 
   apps/mysql:
     dependencies:
-      '@earthos-man/manifest-schema':
+      '@teraa/manifest-schema':
         specifier: workspace:*
         version: link:../../packages/manifest-schema
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../packages/sdk
       mysql2:
@@ -178,7 +178,7 @@ importers:
 
   apps/notes:
     dependencies:
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../packages/sdk
       zod:
@@ -194,10 +194,10 @@ importers:
 
   apps/postgres:
     dependencies:
-      '@earthos-man/manifest-schema':
+      '@teraa/manifest-schema':
         specifier: workspace:*
         version: link:../../packages/manifest-schema
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../packages/sdk
       pg:
@@ -225,7 +225,7 @@ importers:
 
   apps/terminal:
     dependencies:
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../packages/sdk
       zod:
@@ -241,10 +241,10 @@ importers:
 
   apps/web-fetch:
     dependencies:
-      '@earthos-man/manifest-schema':
+      '@teraa/manifest-schema':
         specifier: workspace:*
         version: link:../../packages/manifest-schema
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../packages/sdk
       undici:
@@ -263,10 +263,10 @@ importers:
 
   bench:
     dependencies:
-      '@earthos-man/docker-orchestrator':
+      '@teraa/docker-orchestrator':
         specifier: workspace:*
         version: link:../packages/docker-orchestrator
-      '@earthos-man/manifest-schema':
+      '@teraa/manifest-schema':
         specifier: workspace:*
         version: link:../packages/manifest-schema
       dockerode:
@@ -275,7 +275,7 @@ importers:
 
   bench/fixtures/bench-probe-a:
     dependencies:
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../../packages/sdk
       zod:
@@ -284,7 +284,7 @@ importers:
 
   bench/fixtures/bench-probe-b:
     dependencies:
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../../packages/sdk
       zod:
@@ -293,13 +293,13 @@ importers:
 
   breakout:
     dependencies:
-      '@earthos-man/audit':
+      '@teraa/audit':
         specifier: workspace:*
         version: link:../packages/audit
-      '@earthos-man/docker-orchestrator':
+      '@teraa/docker-orchestrator':
         specifier: workspace:*
         version: link:../packages/docker-orchestrator
-      '@earthos-man/manifest-schema':
+      '@teraa/manifest-schema':
         specifier: workspace:*
         version: link:../packages/manifest-schema
       dockerode:
@@ -308,7 +308,7 @@ importers:
 
   breakout/apps/breakout-target:
     dependencies:
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../../packages/sdk
       zod:
@@ -317,7 +317,7 @@ importers:
 
   breakout/apps/flag-keeper:
     dependencies:
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../../packages/sdk
       zod:
@@ -326,7 +326,7 @@ importers:
 
   examples/agents/agent-server:
     dependencies:
-      '@earthos-man/agents':
+      '@teraa/agents':
         specifier: workspace:*
         version: link:../../../experimental/agents
 
@@ -335,10 +335,10 @@ importers:
       '@ai-sdk/openai':
         specifier: ^4.0.73
         version: 4.0.74(zod@4.6.7)
-      '@earthos-man/agents':
+      '@teraa/agents':
         specifier: workspace:*
         version: link:../../../experimental/agents
-      '@earthos-man/audit':
+      '@teraa/audit':
         specifier: workspace:*
         version: link:../../../packages/audit
       '@langchain/core':
@@ -359,7 +359,7 @@ importers:
 
   examples/agents/simple-agent:
     dependencies:
-      '@earthos-man/agents':
+      '@teraa/agents':
         specifier: workspace:*
         version: link:../../../experimental/agents
 
@@ -368,7 +368,7 @@ importers:
       '@ai-sdk/openai':
         specifier: ^4.0.74
         version: 4.0.74(zod@4.6.7)
-      '@earthos-man/agents':
+      '@teraa/agents':
         specifier: workspace:*
         version: link:../../../experimental/agents
       ai:
@@ -377,34 +377,34 @@ importers:
 
   examples/audit-trail:
     dependencies:
-      '@earthos-man/audit':
+      '@teraa/audit':
         specifier: workspace:*
         version: link:../../packages/audit
 
   examples/kernel-says-no:
     dependencies:
-      '@earthos-man/agents':
+      '@teraa/agents':
         specifier: workspace:*
         version: link:../../experimental/agents
 
   examples/no-egress:
     dependencies:
-      '@earthos-man/agents':
+      '@teraa/agents':
         specifier: workspace:*
         version: link:../../experimental/agents
 
   examples/prompt-injection:
     dependencies:
-      '@earthos-man/agents':
+      '@teraa/agents':
         specifier: workspace:*
         version: link:../../experimental/agents
-      '@earthos-man/audit':
+      '@teraa/audit':
         specifier: workspace:*
         version: link:../../packages/audit
 
   examples/resident-apps/e2e-gh-probe:
     dependencies:
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../../packages/sdk
       undici:
@@ -423,7 +423,7 @@ importers:
 
   examples/resident-apps/e2e-net-probe:
     dependencies:
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../../packages/sdk
       zod:
@@ -439,7 +439,7 @@ importers:
 
   examples/resident-apps/e2e-probe:
     dependencies:
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../../packages/sdk
       zod:
@@ -455,7 +455,7 @@ importers:
 
   examples/resident-apps/e2e-vault:
     dependencies:
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../../packages/sdk
       zod:
@@ -471,7 +471,7 @@ importers:
 
   examples/resident-apps/generic-connector:
     dependencies:
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../../packages/sdk
     devDependencies:
@@ -484,7 +484,7 @@ importers:
 
   examples/resident-apps/hello-world:
     dependencies:
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../../packages/sdk
       zod:
@@ -500,7 +500,7 @@ importers:
 
   examples/resident-apps/http-fetch:
     dependencies:
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../../packages/sdk
       zod:
@@ -522,19 +522,19 @@ importers:
       '@anthropic-ai/sdk':
         specifier: ^0.128.0
         version: 0.128.0(zod@4.6.7)
-      '@earthos-man/adapter-core':
+      '@teraa/adapter-core':
         specifier: workspace:*
         version: link:../../packages/adapters/adapter-core
-      '@earthos-man/audit':
+      '@teraa/audit':
         specifier: workspace:*
         version: link:../../packages/audit
-      '@earthos-man/docker-orchestrator':
+      '@teraa/docker-orchestrator':
         specifier: workspace:*
         version: link:../../packages/docker-orchestrator
-      '@earthos-man/manifest-schema':
+      '@teraa/manifest-schema':
         specifier: workspace:*
         version: link:../../packages/manifest-schema
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../packages/sdk
       '@google/genai':
@@ -583,7 +583,7 @@ importers:
 
   experimental/agents/test/fixtures/crash-on-boot:
     dependencies:
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../../../../packages/sdk
       zod:
@@ -599,7 +599,7 @@ importers:
 
   experimental/agents/test/fixtures/governance-gate-tester:
     dependencies:
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../../../../packages/sdk
       zod:
@@ -615,7 +615,7 @@ importers:
 
   experimental/agents/test/fixtures/governance-peer-caller:
     dependencies:
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../../../../packages/sdk
       zod:
@@ -659,7 +659,7 @@ importers:
 
   packages/adapters/adapter-core:
     dependencies:
-      '@earthos-man/manifest-schema':
+      '@teraa/manifest-schema':
         specifier: workspace:*
         version: link:../../manifest-schema
     devDependencies:
@@ -672,10 +672,10 @@ importers:
 
   packages/adapters/adapter-daytona:
     dependencies:
-      '@earthos-man/adapter-core':
+      '@teraa/adapter-core':
         specifier: workspace:*
         version: link:../adapter-core
-      '@earthos-man/manifest-schema':
+      '@teraa/manifest-schema':
         specifier: workspace:*
         version: link:../../manifest-schema
       '@daytonaio/sdk':
@@ -691,10 +691,10 @@ importers:
 
   packages/adapters/adapter-e2b:
     dependencies:
-      '@earthos-man/adapter-core':
+      '@teraa/adapter-core':
         specifier: workspace:*
         version: link:../adapter-core
-      '@earthos-man/manifest-schema':
+      '@teraa/manifest-schema':
         specifier: workspace:*
         version: link:../../manifest-schema
       e2b:
@@ -710,17 +710,17 @@ importers:
 
   packages/adapters/adapter-k8s:
     dependencies:
-      '@earthos-man/adapter-core':
+      '@teraa/adapter-core':
         specifier: workspace:*
         version: link:../adapter-core
-      '@earthos-man/manifest-schema':
+      '@teraa/manifest-schema':
         specifier: workspace:*
         version: link:../../manifest-schema
       '@kubernetes/client-node':
         specifier: ^1.0.0
         version: 1.4.0
     devDependencies:
-      '@earthos-man/docker-orchestrator':
+      '@teraa/docker-orchestrator':
         specifier: workspace:*
         version: link:../../docker-orchestrator
       '@types/node':
@@ -744,19 +744,19 @@ importers:
 
   packages/cli:
     dependencies:
-      '@earthos-man/audit':
+      '@teraa/audit':
         specifier: workspace:*
         version: link:../audit
-      '@earthos-man/docker-orchestrator':
+      '@teraa/docker-orchestrator':
         specifier: workspace:*
         version: link:../docker-orchestrator
-      '@earthos-man/manifest-schema':
+      '@teraa/manifest-schema':
         specifier: workspace:*
         version: link:../manifest-schema
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../sdk
-      '@earthos-man/tls':
+      '@teraa/tls':
         specifier: workspace:*
         version: link:../tls
       '@inquirer/prompts':
@@ -787,22 +787,22 @@ importers:
         specifier: ^3.24.1
         version: 3.25.2(zod@4.6.7)
     devDependencies:
-      '@earthos-man/adapter-core':
+      '@teraa/adapter-core':
         specifier: workspace:*
         version: link:../adapters/adapter-core
-      '@earthos-man/adapter-daytona':
+      '@teraa/adapter-daytona':
         specifier: workspace:*
         version: link:../adapters/adapter-daytona
-      '@earthos-man/adapter-e2b':
+      '@teraa/adapter-e2b':
         specifier: workspace:*
         version: link:../adapters/adapter-e2b
-      '@earthos-man/adapter-k8s':
+      '@teraa/adapter-k8s':
         specifier: workspace:*
         version: link:../adapters/adapter-k8s
-      '@earthos-man/agents':
+      '@teraa/agents':
         specifier: workspace:*
         version: link:../../experimental/agents
-      '@earthos-man/registry-server':
+      '@teraa/registry-server':
         specifier: workspace:*
         version: link:../registry-server
       '@types/dockerode':
@@ -823,10 +823,10 @@ importers:
 
   packages/docker-orchestrator:
     dependencies:
-      '@earthos-man/audit':
+      '@teraa/audit':
         specifier: workspace:*
         version: link:../audit
-      '@earthos-man/manifest-schema':
+      '@teraa/manifest-schema':
         specifier: workspace:*
         version: link:../manifest-schema
       chokidar:
@@ -839,7 +839,7 @@ importers:
         specifier: ^3.0.6
         version: 3.1.3
     devDependencies:
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../sdk
       '@modelcontextprotocol/sdk':
@@ -863,7 +863,7 @@ importers:
 
   packages/docker-orchestrator/test/fixtures/boundary-app-a:
     dependencies:
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../../../sdk
       zod:
@@ -879,7 +879,7 @@ importers:
 
   packages/docker-orchestrator/test/fixtures/boundary-app-b:
     dependencies:
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../../../sdk
       zod:
@@ -895,7 +895,7 @@ importers:
 
   packages/docker-orchestrator/test/fixtures/boundary-app-c:
     dependencies:
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../../../sdk
       zod:
@@ -911,7 +911,7 @@ importers:
 
   packages/docker-orchestrator/test/fixtures/enforcement-probe:
     dependencies:
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../../../sdk
       filesystem:
@@ -930,7 +930,7 @@ importers:
 
   packages/docker-orchestrator/test/fixtures/mesh-echo-browser:
     dependencies:
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../../../sdk
       zod:
@@ -946,7 +946,7 @@ importers:
 
   packages/docker-orchestrator/test/fixtures/mesh-echo-intruder:
     dependencies:
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../../../sdk
       zod:
@@ -962,7 +962,7 @@ importers:
 
   packages/docker-orchestrator/test/fixtures/mesh-echo-planner:
     dependencies:
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../../../sdk
       zod:
@@ -978,7 +978,7 @@ importers:
 
   packages/docker-orchestrator/test/fixtures/on-install-probe:
     dependencies:
-      '@earthos-man/sdk':
+      '@teraa/sdk':
         specifier: workspace:*
         version: link:../../../../sdk
       zod:
@@ -1010,7 +1010,7 @@ importers:
 
   packages/mesh-coordinator:
     dependencies:
-      '@earthos-man/tls':
+      '@teraa/tls':
         specifier: workspace:*
         version: link:../tls
       fastify:
@@ -1026,10 +1026,10 @@ importers:
 
   packages/registry-server:
     dependencies:
-      '@earthos-man/manifest-schema':
+      '@teraa/manifest-schema':
         specifier: workspace:*
         version: link:../manifest-schema
-      '@earthos-man/tls':
+      '@teraa/tls':
         specifier: workspace:*
         version: link:../tls
       '@fastify/multipart':
@@ -1051,7 +1051,7 @@ importers:
 
   packages/sdk:
     dependencies:
-      '@earthos-man/manifest-schema':
+      '@teraa/manifest-schema':
         specifier: workspace:*
         version: link:../manifest-schema
       '@xenova/transformers':
@@ -1067,7 +1067,7 @@ importers:
         specifier: ^4.6.6
         version: 4.6.7
     devDependencies:
-      '@earthos-man/tls':
+      '@teraa/tls':
         specifier: workspace:*
         version: link:../tls
       '@types/node':
@@ -1095,22 +1095,22 @@ importers:
 
   redteam:
     dependencies:
-      '@earthos-man/breakout-box':
+      '@teraa/breakout-box':
         specifier: workspace:*
         version: link:../breakout
-      '@earthos-man/docker-orchestrator':
+      '@teraa/docker-orchestrator':
         specifier: workspace:*
         version: link:../packages/docker-orchestrator
 
   spec/attestation-record:
     dependencies:
-      '@earthos-man/audit':
+      '@teraa/audit':
         specifier: workspace:*
         version: link:../../packages/audit
 
   spec/capability-manifest:
     dependencies:
-      '@earthos-man/manifest-schema':
+      '@teraa/manifest-schema':
         specifier: workspace:*
         version: link:../../packages/manifest-schema
 

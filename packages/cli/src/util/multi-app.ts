@@ -1,5 +1,5 @@
 import { join, relative } from "node:path";
-import { loadManifest, ManifestValidationError, type BerthManifest } from "@earthos-man/manifest-schema";
+import { loadManifest, ManifestValidationError, type TeraaManifest } from "@teraa/manifest-schema";
 import { findWorkspaceRoot } from "./workspace.js";
 
 export interface AppSpec {
@@ -8,7 +8,7 @@ export interface AppSpec {
   appDir: string;
   /** Path relative to the pnpm workspace root, e.g. "apps/code-editor". */
   relPath: string;
-  manifest: BerthManifest;
+  manifest: TeraaManifest;
 }
 
 /**
@@ -24,7 +24,7 @@ export interface AppSpec {
  * directory — see resolveDevBindMount), which is also exactly what lets a
  * companion app's directory be visible inside the same container at all.
  */
-export async function resolveApps(primaryAppDir: string, appsFlag: string | undefined, primaryManifest: BerthManifest): Promise<AppSpec[]> {
+export async function resolveApps(primaryAppDir: string, appsFlag: string | undefined, primaryManifest: TeraaManifest): Promise<AppSpec[]> {
   const primary: AppSpec = { name: primaryManifest.name, appDir: primaryAppDir, relPath: ".", manifest: primaryManifest };
   if (!appsFlag) return [primary];
 
@@ -38,7 +38,7 @@ export async function resolveApps(primaryAppDir: string, appsFlag: string | unde
   const seenNames = new Set([primary.name]);
   for (const relPath of appsFlag.split(",").map((s) => s.trim()).filter(Boolean)) {
     const appDir = join(workspaceRoot, relPath);
-    let manifest: BerthManifest;
+    let manifest: TeraaManifest;
     try {
       manifest = await loadManifest(join(appDir, "berth.yml"));
     } catch (err) {
@@ -60,15 +60,15 @@ export async function resolveApps(primaryAppDir: string, appsFlag: string | unde
   return [primary, ...companions];
 }
 
-function declaresBrowserCapability(manifest: BerthManifest): boolean {
+function declaresBrowserCapability(manifest: TeraaManifest): boolean {
   return manifest.capabilities.some((cap) => cap.startsWith("browser:"));
 }
 
-function declaresTerminalCapability(manifest: BerthManifest): boolean {
+function declaresTerminalCapability(manifest: TeraaManifest): boolean {
   return manifest.capabilities.some((cap) => cap.startsWith("terminal:"));
 }
 
-function declaresMeshCapability(manifest: BerthManifest): boolean {
+function declaresMeshCapability(manifest: TeraaManifest): boolean {
   return manifest.capabilities.some((cap) => cap.startsWith("network:peer:"));
 }
 
@@ -77,7 +77,7 @@ function declaresMeshCapability(manifest: BerthManifest): boolean {
  * (see packages/docker-orchestrator/docker/egress-broker.cjs) — either name
  * triggers entrypoint.sh's egress broker.
  */
-function declaresEgressBrokerCapability(manifest: BerthManifest): boolean {
+function declaresEgressBrokerCapability(manifest: TeraaManifest): boolean {
   return manifest.capabilities.some((cap) => cap.startsWith("browser:navigate:") || cap.startsWith("network:host:"));
 }
 

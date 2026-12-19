@@ -5,7 +5,7 @@
  * it always has: absent `schema_version` is treated as the CURRENT version,
  * not as some ambiguous "version 0" — see validate.ts's readSchemaVersion().
  *
- * Bump this whenever BerthManifestSchema changes in a way that isn't purely
+ * Bump this whenever TeraaManifestSchema changes in a way that isn't purely
  * additive-with-a-default (i.e. whenever an old, valid berth.yml would stop
  * parsing under the new schema without a migration) — see
  * docs/manifest-reference.md for the full compatibility policy. Register the
@@ -25,7 +25,7 @@ type Migration = (raw: RawManifest) => RawManifest;
  * old-to-current transform for every possible pair.
  *
  * No real berth.yml in this repo has ever declared `schema_version: 0` —
- * BerthManifestSchema's shape today IS version 1, unchanged since Phase 1.
+ * TeraaManifestSchema's shape today IS version 1, unchanged since Phase 1.
  * MIGRATIONS[0] exists purely as the reference implementation for the next
  * REAL breaking change to follow, added proactively (see docs/manifest-
  * reference.md) rather than improvised under pressure the first time an
@@ -58,8 +58,8 @@ export function migrateToCurrent(raw: RawManifest, declaredVersion: number): Raw
     if (!migration) {
       throw new Error(
         `no migration registered from schema_version ${v} to ${v + 1} — this berth.yml declares schema_version: ${declaredVersion}, ` +
-          `but this installed @earthos-man/manifest-schema (current version ${CURRENT_SCHEMA_VERSION}) doesn't know how to bring it forward. ` +
-          `Upgrade @earthos-man/manifest-schema, or migrate this berth.yml to schema_version: ${CURRENT_SCHEMA_VERSION} by hand.`,
+          `but this installed @teraa/manifest-schema (current version ${CURRENT_SCHEMA_VERSION}) doesn't know how to bring it forward. ` +
+          `Upgrade @teraa/manifest-schema, or migrate this berth.yml to schema_version: ${CURRENT_SCHEMA_VERSION} by hand.`,
       );
     }
     migrated = migration(migrated);

@@ -5,7 +5,7 @@ name: Attestation Milestone
 # <runId>` emits a per-run record binding the audit-chain head, enforcement
 # as measured for the boot (agent-init's ruleset report + the doctor probe),
 # the enforced capability-policy hash, boot id, and image digest. The
-# standalone verifier (scripts/verify-attestation.mjs, no Berth dependency)
+# standalone verifier (scripts/verify-attestation.mjs, no Teraa dependency)
 # accepts the genuine record and rejects both a hand-edited one and a
 # verdict edit with a recomputed self-hash. A control boot under a seccomp
 # profile that ENOSYSes the landlock syscalls attests NOT_ENFORCED — the

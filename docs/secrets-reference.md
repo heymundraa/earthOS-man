@@ -1,6 +1,6 @@
 # Secrets reference
 
-How API keys and other credentials reach a sandbox, and who can read them. Berth keeps credentials out of the container's configuration, so they don't show up in `docker inspect` or in snapshots, and a secret an app declares reaches only that app.
+How API keys and other credentials reach a sandbox, and who can read them. Teraa keeps credentials out of the container's configuration, so they don't show up in `docker inspect` or in snapshots, and a secret an app declares reaches only that app.
 
 ## Context
 
@@ -12,7 +12,7 @@ In a container, the host side splits the environment before Docker creates the c
 
 ### How it works
 
-Docker's container environment (`Env`) is permanent: anyone who can inspect the container sees it, and it is copied into every `docker commit` and snapshot. So Berth splits the environment it's given before creating the container:
+Docker's container environment (`Env`) is permanent: anyone who can inspect the container sees it, and it is copied into every `docker commit` and snapshot. So Teraa splits the environment it's given before creating the container:
 
 | | Where it goes | In `docker inspect` | In a commit or snapshot |
 |---|---|---|---|
@@ -67,7 +67,7 @@ Pass the values when you boot the sandbox:
 
 - **`berth os up`**: `--env GITHUB_TOKEN` takes the value from your shell's environment (exported earlier, or loaded by a tool such as direnv), so it stays out of shell history and `ps`. `--env-file .env` reads a dotenv file, which suits a secret too; keep the file out of version control. `--env NAME=value` gives a value inline, where it is visible in shell history and `ps`, so use it only for values that aren't secret. Values are never written to the instance's state file, and a parse error names only the line and, at most, the variable name. If the instance is already up, `berth os up` changes nothing and warns that the values weren't applied; run `berth os down` first.
 - **`berth dev` and `berth mcp`**: the same `--env` and `--env-file`, on either runtime. An MCP client's config can then name the variable (`"args": ["mcp", "--app", "github-assistant", "--env", "GITHUB_TOKEN"]`) and pass its value in the server's `env`, so the token is never in the arguments.
-- **From code**: the `env` option of `startContainer()` from `@earthos-man/docker-orchestrator`, or `Computer.boot({ apps, env })` in the experimental agent framework. For example `env: { GITHUB_TOKEN: process.env.GITHUB_TOKEN }`.
+- **From code**: the `env` option of `startContainer()` from `@teraa/docker-orchestrator`, or `Computer.boot({ apps, env })` in the experimental agent framework. For example `env: { GITHUB_TOKEN: process.env.GITHUB_TOKEN }`.
 
 Inside the app, read it as usual: `process.env.GITHUB_TOKEN`.
 
@@ -98,7 +98,7 @@ Snapshots are stored in `~/.berth/snapshots/<app>/<id>/` (directory 0700, `env.j
 ## What this does not protect against
 
 - **Anyone who can reach the Docker socket.** They can `docker exec` into the container as root, or read the host files directly. Docker socket access is root on the host.
-- **Undeclared secrets inside the container.** A credential no app declares under `secrets:` goes into the shared file, which every app in the container can read. Declare it to scope it to one app. Berth's own daemons, which start before any app, can read everything.
+- **Undeclared secrets inside the container.** A credential no app declares under `secrets:` goes into the shared file, which every app in the container can read. Declare it to scope it to one app. Teraa's own daemons, which start before any app, can read everything.
 - **Encryption at rest.** The files are plain text protected by file modes. A host backup, a stolen disk or root can read them.
-- **Remote fleets.** `berth deploy --fleet=...` hands `env` to the provider (E2B, Daytona, or a Kubernetes Pod spec). There it is stored on the provider's terms; on Kubernetes, `kubectl get pod -o yaml` shows it. Berth doesn't create Kubernetes `Secret` objects.
+- **Remote fleets.** `berth deploy --fleet=...` hands `env` to the provider (E2B, Daytona, or a Kubernetes Pod spec). There it is stored on the provider's terms; on Kubernetes, `kubectl get pod -o yaml` shows it. Teraa doesn't create Kubernetes `Secret` objects.
 - **Rotation.** Credentials are delivered at boot. Changing one means restarting the container.

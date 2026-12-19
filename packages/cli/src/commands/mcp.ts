@@ -5,8 +5,8 @@ import { homedir, userInfo } from "node:os";
 import { join, resolve } from "node:path";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { loadManifest } from "@earthos-man/manifest-schema";
-import { createFileAuditSink, defaultAuditPath, tryAcquireFileLock } from "@earthos-man/audit";
+import { loadManifest } from "@teraa/manifest-schema";
+import { createFileAuditSink, defaultAuditPath, tryAcquireFileLock } from "@teraa/audit";
 import {
   createStdioRpcClient,
   gatherBootEvidence,
@@ -15,7 +15,7 @@ import {
   stopContainer,
   stopSemanticFsSidecar,
   type StdioRpcClient,
-} from "@earthos-man/docker-orchestrator";
+} from "@teraa/docker-orchestrator";
 import { mcpToolsFor, parseOnlyExports } from "../util/mcp-tools.js";
 import { bootDevContainer } from "../util/dev-boot.js";
 import { resolveApps } from "../util/multi-app.js";

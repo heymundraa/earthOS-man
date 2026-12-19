@@ -43,7 +43,7 @@ app.onAgentReady(async (ctx) => {
 Export handlers receive only `input`, not `ctx`. To publish from a handler, keep the client from `onAgentReady`:
 
 ```ts
-import type { ContextBusClient } from "@earthos-man/sdk";
+import type { ContextBusClient } from "@teraa/sdk";
 
 let contextBus: ContextBusClient | undefined;
 

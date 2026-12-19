@@ -34,7 +34,7 @@
     {
       "appName": "dependencies",
       "capabilities": [
-        "filesystem:write:/app/apps/dependencies/node_modules/@earthos-man/sdk/dist/node_modules",
+        "filesystem:write:/app/apps/dependencies/node_modules/@teraa/sdk/dist/node_modules",
         "filesystem:write:/app/node_modules",
         "filesystem:write:/workspace/node_modules/*",
         "filesystem:read:/app/node_modules",

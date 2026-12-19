@@ -4,7 +4,7 @@ import { spawn as nodeSpawn, type SpawnOptions } from "node:child_process";
 import { mkdtempSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { deriveEnforcementStatus } from "@earthos-man/audit";
+import { deriveEnforcementStatus } from "@teraa/audit";
 import { VmSandbox } from "./sandbox.js";
 import { enforcementOf, vmEvidence, vmSandboxSteps } from "./mcp.js";
 

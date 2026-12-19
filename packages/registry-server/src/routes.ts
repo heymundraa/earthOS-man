@@ -1,6 +1,6 @@
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import { parse as parseYaml } from "yaml";
-import { validateManifest, ManifestValidationError } from "@earthos-man/manifest-schema";
+import { validateManifest, ManifestValidationError } from "@teraa/manifest-schema";
 import type { RegistryDb, AppRecord } from "./db.js";
 import { BundleExistsError, type BlobStore } from "./storage.js";
 

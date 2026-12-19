@@ -1,14 +1,14 @@
 # Audit trail reference
 
-`@earthos-man/audit` writes a hash-chained log of what happened and who did it: every tool call made through `berth mcp`, every governance verdict and, if you turn it on, every step an agent takes. Use it when you need to answer "what did this agent do, and was it allowed?" after the fact.
+`@teraa/audit` writes a hash-chained log of what happened and who did it: every tool call made through `berth mcp`, every governance verdict and, if you turn it on, every step an agent takes. Use it when you need to answer "what did this agent do, and was it allowed?" after the fact.
 
 ## Context
 
-The trail records what an agent did through Berth: an MCP client's tool calls through `berth mcp`, the governance gate's verdicts, and the agent framework's steps. You read it back afterwards, and [`berth attest`](./attestation-reference.md) builds a checkable record of one run on top of it.
+The trail records what an agent did through Teraa: an MCP client's tool calls through `berth mcp`, the governance gate's verdicts, and the agent framework's steps. You read it back afterwards, and [`berth attest`](./attestation-reference.md) builds a checkable record of one run on top of it.
 
 ## Containers
 
-The writers are `berth mcp` and, in the agent framework, the step tracer and the Computer's governance gate. Each writes through an audit sink from `@earthos-man/audit`, by default to one JSONL file on the host, `~/.berth/audit/audit.jsonl`. Several processes can append to that file at once. `berth audit` and `berth attest` read it.
+The writers are `berth mcp` and, in the agent framework, the step tracer and the Computer's governance gate. Each writes through an audit sink from `@teraa/audit`, by default to one JSONL file on the host, `~/.berth/audit/audit.jsonl`. Several processes can append to that file at once. `berth audit` and `berth attest` read it.
 
 ## Components
 
@@ -81,13 +81,13 @@ Every tool call through [`berth mcp`](./mcp-bridge-reference.md) is recorded und
 [berth:mcp] recording tool calls in ~/.berth/audit/audit.jsonl as run mcp-filesystem-20260928T101500Z-3fa2c1 — attest it with `berth attest mcp-filesystem-20260928T101500Z-3fa2c1`
 ```
 
-This covers any agent that reaches Berth over MCP, including Claude Code, Cursor, and a LangChain or other loop using an MCP adapter. Pick the run id yourself with `--run-id`, write somewhere else with `--audit-file`, or turn it off with `--no-audit`. The bridge also records the sandbox's boot evidence once per session, so the run can be [attested](./attestation-reference.md) after the sandbox has stopped.
+This covers any agent that reaches Teraa over MCP, including Claude Code, Cursor, and a LangChain or other loop using an MCP adapter. Pick the run id yourself with `--run-id`, write somewhere else with `--audit-file`, or turn it off with `--no-audit`. The bridge also records the sandbox's boot evidence once per session, so the run can be [attested](./attestation-reference.md) after the sandbox has stopped.
 
 #### The agent framework
 
 ```ts
-import { createFileAuditSink, defaultAuditPath } from "@earthos-man/audit";
-import { createAgent } from "@earthos-man/agents";
+import { createFileAuditSink, defaultAuditPath } from "@teraa/audit";
+import { createAgent } from "@teraa/agents";
 import { homedir } from "node:os";
 
 const audit = createFileAuditSink({ path: defaultAuditPath(homedir()) });
@@ -99,7 +99,7 @@ const { agent } = await createAgent({
 });
 ```
 
-`audit` on `createAgent` feeds both the step tracer and the Computer's governance gate. For a `Computer` you boot yourself, pass it to the gate: `Computer.boot({ governance: { audit, actor } })`. `@earthos-man/agents` is the experimental agent framework and isn't published; use it from a clone.
+`audit` on `createAgent` feeds both the step tracer and the Computer's governance gate. For a `Computer` you boot yourself, pass it to the gate: `Computer.boot({ governance: { audit, actor } })`. `@teraa/agents` is the experimental agent framework and isn't published; use it from a clone.
 
 The default path is `~/.berth/audit/audit.jsonl`. See [`examples/audit-trail`](../examples/audit-trail) for a runnable demo that edits a record and catches it.
 

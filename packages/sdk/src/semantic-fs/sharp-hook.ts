@@ -11,7 +11,7 @@
  * and an npm install never had it.
  */
 const SHARP_STUB_SOURCE =
-  "export default function sharp() { throw new Error('sharp is stubbed out in @earthos-man/sdk: only text embedding pipelines are supported, not image ones'); }";
+  "export default function sharp() { throw new Error('sharp is stubbed out in @teraa/sdk: only text embedding pipelines are supported, not image ones'); }";
 const SHARP_STUB_URL = `data:text/javascript,${encodeURIComponent(SHARP_STUB_SOURCE)}`;
 
 /**

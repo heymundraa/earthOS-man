@@ -21,7 +21,7 @@ import yaml
 DEFAULT_OS_DIR = Path.home() / ".berth" / "os"
 
 # berth.yml's IOSpec is a flat map of field name -> one of these primitive
-# type names (see @earthos-man/manifest-schema's JsonPrimitiveType) — the same
+# type names (see @teraa/manifest-schema's JsonPrimitiveType) — the same
 # 5-case table experimental/agents/src/tools.ts's zodFor()/inputSchemaFor()
 # mechanically walks to reach JSON Schema, just without zod as an
 # intermediate step, since the source data here is already plain YAML.
@@ -109,7 +109,7 @@ class Computer:
         --http-rpc`), loads the designated bridge app's `berth.yml` directly
         off disk (the state file only ever records `{name, appDir}` pairs,
         not manifest data — same thing TypeScript's own Computer.connect()
-        does, it just re-reads through @earthos-man/manifest-schema instead of
+        does, it just re-reads through @teraa/manifest-schema instead of
         plain YAML), and returns a ComputerHandle exposing that one app's
         exports as Tools reachable over HTTP.
         """
@@ -118,7 +118,7 @@ class Computer:
             state = json.loads(state_path.read_text())
         except FileNotFoundError:
             raise ComputerConnectionError(
-                f'no Berth OS named "{name}" (no state file at {state_path}) — start one first with '
+                f'no Teraa OS named "{name}" (no state file at {state_path}) — start one first with '
                 f"`berth os up {name} --apps=<dir> --http-rpc`"
             ) from None
 
@@ -148,7 +148,7 @@ class Computer:
         tools = [
             _HttpTool(
                 name=export["name"],
-                description=f'Berth resident app export "{export["name"]}" (from {bridge_app_name}\'s berth.yml)',
+                description=f'Teraa resident app export "{export["name"]}" (from {bridge_app_name}\'s berth.yml)',
                 input_schema=_input_schema_for(export.get("input") or {}),
                 client=client,
             )

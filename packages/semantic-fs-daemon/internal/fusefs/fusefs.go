@@ -28,7 +28,7 @@ type FS struct {
 	registry *control.PidRegistry
 	// Shared-group ownership for everything this filesystem creates. See
 	// ownership.go — pass 0 for "leave ownership alone", which is what any
-	// run outside a Berth image gets.
+	// run outside a Teraa image gets.
 	owner *ownership
 }
 

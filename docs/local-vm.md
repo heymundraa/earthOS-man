@@ -1,12 +1,12 @@
 # Local microVM runtime
 
-`berth dev`, `berth mcp` and `berth rpc` run your app in a small virtual machine. The VM boots Berth's own pinned Linux kernel and a read-only base image, so the kernel that enforces your app's capabilities is the same on every machine, with Landlock always built in. No Docker daemon is involved, and no image is built.
+`berth dev`, `berth mcp` and `berth rpc` run your app in a small virtual machine. The VM boots Teraa's own pinned Linux kernel and a read-only base image, so the kernel that enforces your app's capabilities is the same on every machine, with Landlock always built in. No Docker daemon is involved, and no image is built.
 
 Since 0.3.1 it is the default wherever it can run: Apple silicon Macs, and Linux on arm64 or x86_64 with KVM. Elsewhere (Intel Macs, Windows, Linux without `/dev/kvm`) the sandbox is a Docker container, and `--runtime`, `BERTH_SANDBOX` or `"sandbox"` in `~/.berth/config.json` choose either one explicitly. The VM runs Node and Python apps that use the filesystem, `/context`, secrets, declared network hosts, the terminal, the browser and the GitHub broker. See [Limits](#limits) for what it doesn't cover yet. `berth test` and `berth deploy` build a container image, so they use Docker.
 
 | | `--runtime vm` (default where it can run) | `--runtime docker` |
 |---|---|---|
-| Kernel that enforces the policy | Berth's pinned kernel 6.12.109, Landlock built in | the Docker host's (Docker Desktop: no Landlock; Colima: yes) |
+| Kernel that enforces the policy | Teraa's pinned kernel 6.12.109, Landlock built in | the Docker host's (Docker Desktop: no Landlock; Colima: yes) |
 | What runs your app | your bundled app on a read-only share, in a pinned erofs rootfs | an image built from your project |
 | Network | the egress broker in the guest, plus a host-side dialer that enforces the `network:host:` allowlist again on the host. The VM itself has no network device | the egress broker |
 | First `tools/call` after `berth mcp` starts | about 0.7 s | about 1.6 s with a warm image |
@@ -31,7 +31,7 @@ You run the `berth` CLI on your own machine, and it boots a VM for each sandbox.
 
 What happens:
 
-- **Bundling.** The guest has Node but no `node_modules`, so the app is bundled with esbuild: `dist/index.mjs` (your app with `@earthos-man/sdk`, zod and your other dependencies inlined), `runtime.mjs` (the SDK's runtime), `proto/context_bus.proto`, and your `berth.yml`. esbuild and the SDK come from your project if it has them installed, or from the CLI's own dependencies if it doesn't. A `berth init` project works before `npm install`. Bundles are cached by content under `~/.berth/vm/apps`.
+- **Bundling.** The guest has Node but no `node_modules`, so the app is bundled with esbuild: `dist/index.mjs` (your app with `@teraa/sdk`, zod and your other dependencies inlined), `runtime.mjs` (the SDK's runtime), `proto/context_bus.proto`, and your `berth.yml`. esbuild and the SDK come from your project if it has them installed, or from the CLI's own dependencies if it doesn't. A `berth init` project works before `npm install`. Bundles are cached by content under `~/.berth/vm/apps`.
 - **The VM.** One `berth-vmm` process with 2 vCPUs and 512 MiB, no network device, and TSI off. Its run directory, `~/.berth/run/vm/<name>/`, holds the sockets for the control, log and RPC ports, plus `berth-vmm.pid`, `vm.json`, `vmm.log` and `console.log`. berth-vmm runs detached, so `berth mcp`, `berth rpc` and `berth vm` commands find it again by its run directory. If its process is gone or no longer belongs to that run directory, the run directory is treated as stale and cleaned up.
 - **Inside.** `berth-init` is PID 1. It compiles your capability policy, runs your app as its own uid in its own cgroup under agent-init (Landlock, seccomp), and starts the context bus. See [the design notes](design/microvm-runtime.md).
 - **`/workspace`** is on a per-app state disk, `~/.berth/vm/state/<app>.img`. It is created sparse at 1 GiB and kept across reloads and sessions, like the Docker path's named volume.
@@ -71,7 +71,7 @@ By default, from the GitHub release that [`.github/workflows/vm-artifacts.yml`](
 | `~/.berth/vm/bin/berth-vmm` | `berth-vmm-darwin-arm64-<sha>`, `berth-vmm-linux-arm64-<sha>` | `VMM_PINS` in `packages/cli/src/vm/pins.ts` | about 700 KB |
 | `~/.berth/vm/bin/libkrun.1.19.6.dylib`, `libkrun.so.1.19.6` | `libkrun-darwin-arm64-<sha>.dylib`, `libkrun-linux-arm64-<sha>.so` | `LIBKRUN_PINS` in the same file | about 4.7 MB |
 
-That is `https://github.com/Spyder15/earthOS-man/releases/download/vm-artifacts-8f79e8da-dfb5f6b0/`. The x86_64 one is `vm-artifacts-10d4b54c-af4f3fc0`: kernel `10d4b54c0896668a93f9d26d0a701aac4a14ce813f3ed4d3b4d26e50d7b7b8d1` (an ELF `vmlinux`, 27,928,992 B), rootfs `af4f3fc0be1429cf324ffc77157c1c2359c641078675c1d6d0d82b746259ac69` (108,904,448 B), and `berth-vmm-linux-x64-<sha>` with `libkrun-linux-x64-<sha>.so`. CI rebuilds each architecture's kernel and rootfs from source on GitHub's Linux runners of that architecture, and publishes the release only if they match the pins bit for bit. The release also carries `SHA256SUMS`, each rootfs's input record, berth-vmm's build record, and the kernel's GPL sources (the exact linux and libkrunfw tarballs, the config delta, the resolved config and the build script; see `SOURCES.md` there).
+That is `https://github.com/Spyder15/teraa/releases/download/vm-artifacts-8f79e8da-dfb5f6b0/`. The x86_64 one is `vm-artifacts-10d4b54c-af4f3fc0`: kernel `10d4b54c0896668a93f9d26d0a701aac4a14ce813f3ed4d3b4d26e50d7b7b8d1` (an ELF `vmlinux`, 27,928,992 B), rootfs `af4f3fc0be1429cf324ffc77157c1c2359c641078675c1d6d0d82b746259ac69` (108,904,448 B), and `berth-vmm-linux-x64-<sha>` with `libkrun-linux-x64-<sha>.so`. CI rebuilds each architecture's kernel and rootfs from source on GitHub's Linux runners of that architecture, and publishes the release only if they match the pins bit for bit. The release also carries `SHA256SUMS`, each rootfs's input record, berth-vmm's build record, and the kernel's GPL sources (the exact linux and libkrunfw tarballs, the config delta, the resolved config and the build script; see `SOURCES.md` there).
 
 berth-vmm and its libkrun are downloaded only when the CLI pins their sha256 for your platform (macOS arm64, Linux arm64 and Linux x86_64). Every platform is pinned since 0.3.0. A CLI built from a checkout whose pins have no published build yet says so; then build berth-vmm and pass `--vmm`, or download it by hand (below).
 
@@ -88,7 +88,7 @@ A download is checked against the pinned size as it streams, and against the sha
    | `{kernel8}`, `{rootfs8}` | the first 8 hex digits of the kernel and rootfs pins (the release tag); `{kernel}` and `{rootfs}` are the full pins |
    | `{kind}`, `{sha256}`, `{file}` | `kernel`, `rootfs` or `vmm`; the artifact's own pin; its file name in `~/.berth/vm` (`Image`, `rootfs-<sha>.erofs`, `berth-vmm`) |
 
-   The default is `https://github.com/Spyder15/earthOS-man/releases/download/vm-artifacts-{kernel8}-{rootfs8}/{asset}`. Set a mirror with `--url`, `BERTH_VM_ARTIFACTS_URL`, or `vm.artifactsUrl` in `~/.berth/config.json`. `file://` works too, for example `--url 'file:///Volumes/usb/vm-artifacts/{asset}'`. A mirror needs no trust, because every file is checked against the pin.
+   The default is `https://github.com/Spyder15/teraa/releases/download/vm-artifacts-{kernel8}-{rootfs8}/{asset}`. Set a mirror with `--url`, `BERTH_VM_ARTIFACTS_URL`, or `vm.artifactsUrl` in `~/.berth/config.json`. `file://` works too, for example `--url 'file:///Volumes/usb/vm-artifacts/{asset}'`. A mirror needs no trust, because every file is checked against the pin.
 
 `--no-download` copies from `--from` only. `--vmm <path>` copies that berth-vmm to `~/.berth/vm/bin/berth-vmm` instead of downloading one. The signature is part of the binary, so it carries over. Otherwise the CLI looks for berth-vmm in `BERTH_VMM`, then `~/.berth/vm/bin`, then `PATH`, then the checkout's `packages/vmm/target/release`.
 
@@ -98,7 +98,7 @@ If anything isn't installed, `berth dev` installs it the first time it runs, fro
 
 ```bash
 tag=vm-artifacts-8f79e8da-dfb5f6b0
-gh release download "$tag" -R Ash20pk/earthOS-man -p 'Image-*' -p 'rootfs-*.erofs' -p 'berth-vmm-darwin-arm64-*' -p 'libkrun-darwin-arm64-*' -p SHA256SUMS
+gh release download "$tag" -R Ash20pk/teraa -p 'Image-*' -p 'rootfs-*.erofs' -p 'berth-vmm-darwin-arm64-*' -p 'libkrun-darwin-arm64-*' -p SHA256SUMS
 shasum -a 256 -c --ignore-missing SHA256SUMS     # each asset against the list
 shasum -a 256 Image-* rootfs-*.erofs              # and against the pins above, which are also in
                                                   # packages/vmm/{kernel,rootfs}/manifest-<arch>.toml

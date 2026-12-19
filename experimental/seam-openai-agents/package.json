@@ -1,8 +1,8 @@
 {
-  "name": "@earthos-man/seam-openai-agents",
+  "name": "@teraa/seam-openai-agents",
   "version": "0.1.0",
   "private": true,
-  "description": "Berth tools as OpenAI Agents SDK function tools — kernel-enforced capabilities inside a loop you already run",
+  "description": "Teraa tools as OpenAI Agents SDK function tools — kernel-enforced capabilities inside a loop you already run",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -19,14 +19,14 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Spyder15/earthOS-man.git",
+    "url": "https://github.com/Spyder15/teraa.git",
     "directory": "experimental/seam-openai-agents"
   },
-  "homepage": "https://github.com/Spyder15/earthOS-man#readme",
+  "homepage": "https://github.com/Spyder15/teraa#readme",
   "bugs": {
-    "url": "https://github.com/Spyder15/earthOS-man/issues"
+    "url": "https://github.com/Spyder15/teraa/issues"
   },
-  "author": "Berth Contributors",
+  "author": "Teraa Contributors",
   "keywords": [
     "openai",
     "openai-agents",

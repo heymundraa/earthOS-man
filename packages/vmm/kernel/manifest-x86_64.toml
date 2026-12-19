@@ -1,4 +1,4 @@
-# Berth guest kernel pin. berth-vmm embeds this file at compile time and boots
+# Teraa guest kernel pin. berth-vmm embeds this file at compile time and boots
 # a --kernel only if its sha256 equals image_sha256 below; the command line is
 # taken from here too, never from the caller (lsm= or init= on a caller's
 # command line could switch Landlock off). scripts/build-kernel.sh checks every
@@ -57,4 +57,4 @@ cmdline_virtiofs_root = "reboot=k panic=-1 panic_print=0 nomodule console=hvc0 r
 # it against image_sha256, and publishes it with its config, its GPL sources
 # and this manifest as the GitHub release vm-artifacts-<kernel8>-<rootfs8>.
 # `berth vm install` downloads it from there and verifies it, never builds.
-dist_url = "https://github.com/Spyder15/earthOS-man/releases/download/vm-artifacts-{kernel8}-{rootfs8}/Image-{image_sha256}"
+dist_url = "https://github.com/Spyder15/teraa/releases/download/vm-artifacts-{kernel8}-{rootfs8}/Image-{image_sha256}"

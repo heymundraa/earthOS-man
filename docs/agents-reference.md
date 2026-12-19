@@ -1,16 +1,16 @@
 # Agent runtime reference
 
-`@earthos-man/agents` is Berth's agent framework: boot a `Computer` (a sandbox loaded with resident apps), attach an `Agent` to it, and compose agents into crews. Every tool an agent calls is a resident-app export running under that app's kernel-enforced `berth.yml` policy. Bring any LLM provider.
+`@teraa/agents` is Teraa's agent framework: boot a `Computer` (a sandbox loaded with resident apps), attach an `Agent` to it, and compose agents into crews. Every tool an agent calls is a resident-app export running under that app's kernel-enforced `berth.yml` policy. Bring any LLM provider.
 
-> **Experimental, and not published.** The framework lives in [`experimental/`](../experimental/README.md) and is frozen: bug and security fixes only ([why](../CONTRIBUTING.md#the-agents-packages-are-frozen)). It isn't on npm. Use it from a clone of this repo, as a `"@earthos-man/agents": "workspace:*"` dependency. Releases ship the sandbox only. To put your own agent loop on Berth without this framework, use `berth mcp`, the [framework adapters](#using-berth-tools-from-another-framework), or the [HTTP RPC bridge](#reaching-a-computer-from-outside-nodedocker---http-rpc).
+> **Experimental, and not published.** The framework lives in [`experimental/`](../experimental/README.md) and is frozen: bug and security fixes only ([why](../CONTRIBUTING.md#the-agents-packages-are-frozen)). It isn't on npm. Use it from a clone of this repo, as a `"@teraa/agents": "workspace:*"` dependency. Releases ship the sandbox only. To put your own agent loop on Teraa without this framework, use `berth mcp`, the [framework adapters](#using-berth-tools-from-another-framework), or the [HTTP RPC bridge](#reaching-a-computer-from-outside-nodedocker---http-rpc).
 
 ```bash
-git clone https://github.com/Spyder15/earthOS-man && cd earthOS-man
+git clone https://github.com/Spyder15/teraa && cd teraa
 corepack enable && pnpm install && pnpm build
 ```
 
 ```ts
-import { Computer, createAgent, createAnthropicProvider } from "@earthos-man/agents";
+import { Computer, createAgent, createAnthropicProvider } from "@teraa/agents";
 
 const computer = await Computer.boot({ apps: ["apps/filesystem", "./my-custom-app"] });
 const { agent } = await createAgent({ computer, llm: createAnthropicProvider() });
@@ -23,9 +23,9 @@ A Python version of `Agent` and `Crew` connects to a running sandbox: see the [P
 
 ## Context
 
-`@earthos-man/agents` runs inside your own Node.js program. It connects three things: an LLM provider's API, which decides what to do next; a Berth sandbox (a `Computer`), whose resident-app exports are the tools; and, if you add them, tools from outside Berth, such as external MCP servers and A2A agents. Every tool call that reaches the sandbox runs under the app's kernel-enforced `berth.yml` policy.
+`@teraa/agents` runs inside your own Node.js program. It connects three things: an LLM provider's API, which decides what to do next; a Teraa sandbox (a `Computer`), whose resident-app exports are the tools; and, if you add them, tools from outside Teraa, such as external MCP servers and A2A agents. Every tool call that reaches the sandbox runs under the app's kernel-enforced `berth.yml` policy.
 
-Other frameworks can use the same tools through [adapters](#using-berth-tools-from-another-framework), and a Python program reaches a running sandbox over the [HTTP RPC bridge](#reaching-a-computer-from-outside-nodedocker---http-rpc). For how the sandbox sits in the rest of Berth, see the [README](../README.md#level-2-containers) and the [Berth OS reference](./berth-os-reference.md).
+Other frameworks can use the same tools through [adapters](#using-berth-tools-from-another-framework), and a Python program reaches a running sandbox over the [HTTP RPC bridge](#reaching-a-computer-from-outside-nodedocker---http-rpc). For how the sandbox sits in the rest of Teraa, see the [README](../README.md#level-2-containers) and the [Teraa OS reference](./berth-os-reference.md).
 
 ## Containers
 
@@ -128,7 +128,7 @@ await agent.run("write a Python one-liner that prints the first 10 Fibonacci num
 `bootNetworkedAgent()` boots a Computer that runs its own agent loop over its own apps: the agent lives in the sandbox with its tools. `Crew.networked()` gives a host-side manager one tool per peer.
 
 ```ts
-import { Agent, Crew, createOpenAIProvider, bootNetworkedAgent } from "@earthos-man/agents";
+import { Agent, Crew, createOpenAIProvider, bootNetworkedAgent } from "@teraa/agents";
 
 const env = { OPENAI_API_KEY: process.env.OPENAI_API_KEY! };
 const filer = await bootNetworkedAgent({
@@ -165,7 +165,7 @@ For a remote Computer without an agent, use `HttpBridgeComputer.deploy({ adapter
 
 ## Components
 
-Inside `@earthos-man/agents`, in your program: the `Tool` and `LLMProvider` interfaces everything plugs into, the `Agent` loop, the governance gate and guardrails around it, `Crew` for composing agents, and the stores a run writes to (checkpoints, sessions, retrieval, traces), each with a Semantic FS backend in the Computer.
+Inside `@teraa/agents`, in your program: the `Tool` and `LLMProvider` interfaces everything plugs into, the `Agent` loop, the governance gate and guardrails around it, `Crew` for composing agents, and the stores a run writes to (checkpoints, sessions, retrieval, traces), each with a Semantic FS backend in the Computer.
 
 ### `Tool` and `LLMProvider`
 Resident-app exports, MCP tools, A2A peers and other agents (via `asTool()`) are all `Tool`s, so one tool list can mix them.
@@ -247,7 +247,7 @@ const { agent } = await createAgent({ apps: "apps/filesystem", llm });
 `Agent` runs the tool-use loop until the model answers without calling a tool, or `maxTurns` is reached. Construct one directly for options `createAgent()` doesn't forward:
 
 ```ts
-import { Agent, createAnthropicProvider } from "@earthos-man/agents";
+import { Agent, createAnthropicProvider } from "@teraa/agents";
 
 const agent = new Agent({
   llm: createAnthropicProvider(),
@@ -298,7 +298,7 @@ Tokens are estimated as characters ÷ 4 (`estimateTokens()` and `compactMessages
 
 #### Errors
 
-Framework errors extend `BerthAgentError` and carry a stable `code`.
+Framework errors extend `TeraaAgentError` and carry a stable `code`.
 
 | Error | `code` | When |
 |---|---|---|
@@ -326,7 +326,7 @@ For a human in the loop, write a governance app whose `evaluate_action` waits fo
 Guardrails check the agent's input and final answer.
 
 ```ts
-import { createAgent, createAnthropicProvider, createKeywordGuardrail, createLlmGuardrail } from "@earthos-man/agents";
+import { createAgent, createAnthropicProvider, createKeywordGuardrail, createLlmGuardrail } from "@teraa/agents";
 
 const { agent } = await createAgent({
   apps: "apps/filesystem",
@@ -428,7 +428,7 @@ The saved shape is `CrewCheckpoint<S>`: `{ runId, kind, status, completedSteps, 
 A `Session` carries history across separate `run()` calls, such as the turns of a chat.
 
 ```ts
-import { createAgent, createSemanticFsSession } from "@earthos-man/agents";
+import { createAgent, createSemanticFsSession } from "@teraa/agents";
 
 const { agent, computer } = await createAgent({ apps: "apps/filesystem" });
 const session = createSemanticFsSession(computer, "user-42-chat");
@@ -460,7 +460,7 @@ await agent.run("what did we decide about the pricing page?");
 `ingest(computer, source, text, options?)` splits a document and writes and tags each chunk:
 
 ```ts
-import { ingest } from "@earthos-man/agents";
+import { ingest } from "@teraa/agents";
 
 const paths = await ingest(computer, "onboarding-guide", longDocumentText);
 // ingested/onboarding-guide.txt, or ingested/onboarding-guide-0.txt, -1.txt, ... when split
@@ -487,7 +487,7 @@ The final answer is parsed as JSON and validated. On failure the error goes back
 With `trace` set and a `runId` passed, the agent emits one `AgentStepEvent` per LLM turn and per tool call:
 
 ```ts
-import { createAgent, readAgentTrace } from "@earthos-man/agents";
+import { createAgent, readAgentTrace } from "@teraa/agents";
 
 const { agent, computer } = await createAgent({ apps: "apps/filesystem", trace: "full" });
 await agent.run("long task", { runId: "task-42" });
@@ -532,7 +532,7 @@ Computer-backed tracers throw at construction if exports are missing. `combineSt
 
 #### OpenTelemetry
 
-`trace: "otel"` emits spans through `@opentelemetry/api`'s global tracer, so register an OTel SDK and exporter (Langfuse, Phoenix, Honeycomb, Datadog, a Collector) or they go nowhere. Attributes follow the [GenAI semantic conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/) (`gen_ai.operation.name`, `gen_ai.agent.name`, `gen_ai.tool.name`, `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens`) plus `berth.run_id` and `berth.turn`. Scope name defaults to `@earthos-man/agents`. Spans are created when a step finishes, backdated by `durationMs`, with no parent span. For OTel and `"full"` together, pass `combineStepTracers(createOtelStepTracer(), createAgentTracer(computer))`.
+`trace: "otel"` emits spans through `@opentelemetry/api`'s global tracer, so register an OTel SDK and exporter (Langfuse, Phoenix, Honeycomb, Datadog, a Collector) or they go nowhere. Attributes follow the [GenAI semantic conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/) (`gen_ai.operation.name`, `gen_ai.agent.name`, `gen_ai.tool.name`, `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens`) plus `berth.run_id` and `berth.turn`. Scope name defaults to `@teraa/agents`. Spans are created when a step finishes, backdated by `durationMs`, with no parent span. For OTel and `"full"` together, pass `combineStepTracers(createOtelStepTracer(), createAgentTracer(computer))`.
 
 Token usage is per turn. Nothing totals a run or converts tokens to cost.
 
@@ -542,7 +542,7 @@ Token usage is per turn. Nothing totals a run or converts tokens to cost.
 `createAgent()` gets a Computer (uses `computer`, attaches with `connect`, or boots from `apps`), wraps its tools in an `Agent`, and returns `{ agent, computer, mcpServers }`. `runAgent()` does that, runs one task, then stops the Computer and closes MCP connections.
 
 ```ts
-import { runAgent } from "@earthos-man/agents";
+import { runAgent } from "@teraa/agents";
 
 const result = await runAgent({
   apps: "apps/filesystem", // a single string is shorthand for a one-app Computer
@@ -561,7 +561,7 @@ const result = await runAgent({
 | `checkpoint` | `"semantic-fs"` or a [`CheckpointStore`](#checkpointing-and-resuming-a-run). |
 | `trace` | `"full"`, `"otel"` or a [`StepTracer`](#tracing-a-run-agentstep-events-not-a-langsmith-style-tracer). |
 | `tracePayloads` | Put redacted tool arguments and results in trace events. Off by default. |
-| `audit` | An `AuditSink` from `@earthos-man/audit`: steps and governance verdicts in one hash-chained trail ([audit](./audit-reference.md)). Only for a Computer this call boots. |
+| `audit` | An `AuditSink` from `@teraa/audit`: steps and governance verdicts in one hash-chained trail ([audit](./audit-reference.md)). Only for a Computer this call boots. |
 | `actor` | Who trace and audit records are attributed to. Default: the agent. |
 | `retriever` | `"semantic-fs"` or a [`Retriever`](#retrieval-a-search_context-tool-over-semantic-fs-not-a-vector-db-integration). |
 | `mcpServers` | [MCP servers](#consuming-an-external-mcp-server-createmcpclienttools) whose tools to add. |
@@ -570,13 +570,13 @@ const result = await runAgent({
 
 `runAgent()` takes the same options except `computer`, plus `task`, `runId`, `onText`, `responseSchema` and `maxRepairAttempts`. To resume a crashed run, use `createAgent()` and `agent.resume(runId)`. `createAgent()` doesn't forward `timeoutMs`, `toolTimeoutMs` or `context`; construct an [`Agent`](#agent) for those.
 
-### Using Berth tools from another framework
+### Using Teraa tools from another framework
 Keep your own agent loop and convert a Computer's tools:
 
 ```ts
 import { openai } from "@ai-sdk/openai";
 import { generateText, stepCountIs } from "ai";
-import { Computer, toAiSdkTools } from "@earthos-man/agents";
+import { Computer, toAiSdkTools } from "@teraa/agents";
 
 const computer = await Computer.boot({ apps: ["apps/filesystem"] });
 await generateText({
@@ -600,7 +600,7 @@ await computer.stop();
 `createMcpClientTools()` turns any MCP server's tools into `Tool`s. (`berth mcp` is the other direction: [MCP bridge reference](./mcp-bridge-reference.md).)
 
 ```ts
-import { createAgent } from "@earthos-man/agents";
+import { createAgent } from "@teraa/agents";
 
 const { agent, computer, mcpServers } = await createAgent({
   apps: "apps/filesystem",
@@ -631,7 +631,7 @@ Called directly, `createMcpClientTools({ transport, name?, version? })` returns 
 `runEvalSuite(runnable, cases)` runs cases against anything with `run(input): Promise<AgentRunResult>`, such as an `Agent`.
 
 ```ts
-import { runEvalSuite, calledTool, llmJudge, createAnthropicProvider } from "@earthos-man/agents";
+import { runEvalSuite, calledTool, llmJudge, createAnthropicProvider } from "@teraa/agents";
 
 const suite = await runEvalSuite(agent, [
   { name: "searches first", input: "what do the docs say about refunds?", assertions: [calledTool("search_context")] },
@@ -657,7 +657,7 @@ Write your own as `(result) => { pass, message } | Promise<...>`.
 
 ```ts
 // eval/my-suite.ts
-import { createAgent, containsText } from "@earthos-man/agents";
+import { createAgent, containsText } from "@teraa/agents";
 
 export default async function () {
   const { agent, computer } = await createAgent({ apps: "apps/filesystem" });
@@ -683,7 +683,7 @@ With a `computer` returned, each run is saved via `recordEvalRun(computer, suite
 `serveAgent()` puts an agent behind HTTP:
 
 ```ts
-import { createAgent, serveAgent } from "@earthos-man/agents";
+import { createAgent, serveAgent } from "@teraa/agents";
 
 const { agent } = await createAgent({ apps: "apps/filesystem" });
 const { close } = serveAgent(agent, { port: 8787 });
@@ -709,7 +709,7 @@ Runnable example: [`examples/agents/agent-server`](../examples/agents/agent-serv
 **Call an external A2A agent as a tool:**
 
 ```ts
-import { createAgent, createA2aClientTool } from "@earthos-man/agents";
+import { createAgent, createA2aClientTool } from "@teraa/agents";
 
 const remoteTool = await createA2aClientTool("https://some-a2a-agent.example.com/");
 const { agent: base } = await createAgent({ apps: "apps/filesystem" });
@@ -718,7 +718,7 @@ await base.withTools([remoteTool]).run("ask the remote agent for today's weather
 
 `createA2aClientTool(agentCardUrl, { description? })` reads the Agent Card and returns a `{ task }` tool named after the card.
 
-**Serve a Berth agent over A2A:**
+**Serve a Teraa agent over A2A:**
 
 ```ts
 const { close } = serveAgentAsA2a(agent, { port: 41241 });
@@ -777,7 +777,7 @@ agents:
 - **Semantic FS writes aren't atomic.** A crash mid-save can tear a checkpoint (reported as `CheckpointReadError`, not a fresh run), and each trace event rewrites the whole trace file, so concurrent writers to one run id can drop events.
 
 ## Examples and tests
-[`examples/agents/simple-agent`](../examples/agents/simple-agent) is the shape an external project uses: a `workspace:*` dependency on `@earthos-man/agents`.
+[`examples/agents/simple-agent`](../examples/agents/simple-agent) is the shape an external project uses: a `workspace:*` dependency on `@teraa/agents`.
 
 ```bash
 cd examples/agents/simple-agent

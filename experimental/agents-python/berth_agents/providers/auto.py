@@ -1,4 +1,4 @@
-"""Mirrors @earthos-man/agents' providers/auto.ts: env-key auto-detection and a
+"""Mirrors @teraa/agents' providers/auto.ts: env-key auto-detection and a
 plain-data provider config, so a caller doesn't have to know which
 create_x_provider() function to call."""
 

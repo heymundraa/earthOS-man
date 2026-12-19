@@ -2,7 +2,7 @@
 name = "berth-init"
 version = "0.0.1"
 edition = "2021"
-description = "PID 1 for a Berth microVM guest: mounts, per-app cgroups, app supervision and the vsock RPC relay"
+description = "PID 1 for a Teraa microVM guest: mounts, per-app cgroups, app supervision and the vsock RPC relay"
 license = "Apache-2.0"
 publish = false
 

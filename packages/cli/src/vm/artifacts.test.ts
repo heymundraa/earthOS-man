@@ -119,7 +119,7 @@ test("the default template is the GitHub release for the kernel and rootfs pair,
   const f = fixture();
   const [k, r] = f.pins as [ArtifactPin, ArtifactPin];
   const tag = `vm-artifacts-${k.sha256.slice(0, 8)}-${r.sha256.slice(0, 8)}`;
-  const base = `https://github.com/Spyder15/earthOS-man/releases/download/${tag}`;
+  const base = `https://github.com/Spyder15/teraa/releases/download/${tag}`;
   assert.equal(expandUrlTemplate(DEFAULT_ARTIFACTS_URL, k, releasePair(f.pins)), `${base}/Image-${k.sha256}`);
   assert.equal(expandUrlTemplate(DEFAULT_ARTIFACTS_URL, r, releasePair(f.pins)), `${base}/rootfs-${r.sha256}.erofs`);
   // berth-vmm sits in the release of the pair it was built for.
@@ -138,7 +138,7 @@ test("installs from a local HTTP server shaped like a GitHub release, following 
     [`/cdn/${k.asset}`, f.kernel],
     [`/cdn/${r.asset}`, f.rootfs],
   ]);
-  const prefix = `/Ash20pk/earthOS-man/releases/download/${tag}/`;
+  const prefix = `/Ash20pk/teraa/releases/download/${tag}/`;
   const { url, server, hits } = await serve((path) => {
     // github.com answers a release download with a 302 to its asset CDN.
     if (path.startsWith(prefix)) return { status: 302, location: `/cdn/${path.slice(prefix.length)}` };
@@ -146,7 +146,7 @@ test("installs from a local HTTP server shaped like a GitHub release, following 
     return body ? { status: 200, body, length: body.length } : { status: 404 };
   });
   try {
-    const results = await installArtifacts({ root: f.dest, urlTemplate: `${url}/Ash20pk/earthOS-man/releases/download/vm-artifacts-{kernel8}-{rootfs8}/{asset}`, pins: f.pins });
+    const results = await installArtifacts({ root: f.dest, urlTemplate: `${url}/Ash20pk/teraa/releases/download/vm-artifacts-{kernel8}-{rootfs8}/{asset}`, pins: f.pins });
     assert.deepEqual(results.map((x) => x.source), ["downloaded", "downloaded"]);
     assert.deepEqual(hits, [`${prefix}${k.asset}`, `/cdn/${k.asset}`, `${prefix}${r.asset}`, `/cdn/${r.asset}`]);
     assert.deepEqual((await checkArtifacts(f.dest, f.pins)).map((x) => x.status), ["verified", "verified"]);

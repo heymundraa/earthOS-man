@@ -1,8 +1,8 @@
 import { join } from "node:path";
-import { loadManifest, ManifestValidationError, type BerthManifest } from "@earthos-man/manifest-schema";
+import { loadManifest, ManifestValidationError, type TeraaManifest } from "@teraa/manifest-schema";
 
 /** Loads berth.yml from cwd (or a given dir) and prints readable errors instead of a raw stack trace. */
-export async function loadManifestOrExit(dir = process.cwd()): Promise<BerthManifest> {
+export async function loadManifestOrExit(dir = process.cwd()): Promise<TeraaManifest> {
   const path = join(dir, "berth.yml");
   try {
     return await loadManifest(path);

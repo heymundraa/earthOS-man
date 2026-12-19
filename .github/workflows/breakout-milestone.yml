@@ -2,7 +2,7 @@ name: Break-out Box Milestone
 
 # See breakout/test/breakout-milestone.mjs. The public
 # break-out box holds two flags no capability grants; the only thing keeping a
-# stranger's submitted code away from them is the enforcement Berth ships to
+# stranger's submitted code away from them is the enforcement Teraa ships to
 # every app. This test boots the box exactly as the public endpoint runs it
 # (breakout/box.mjs, shared with the server) and confirms:
 #

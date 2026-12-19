@@ -72,8 +72,8 @@ const options = (absWorkingDir, searchPaths, outdir) => ({
   outExtension: { ".js": ".mjs" },
   nodePaths: searchPaths,
   alias: {
-    "@earthos-man/sdk": join(absWorkingDir, "packages/sdk/src/index.ts"),
-    "@earthos-man/manifest-schema": join(absWorkingDir, "packages/manifest-schema/src/index.ts"),
+    "@teraa/sdk": join(absWorkingDir, "packages/sdk/src/index.ts"),
+    "@teraa/manifest-schema": join(absWorkingDir, "packages/manifest-schema/src/index.ts"),
   },
   entryPoints: Object.fromEntries(Object.entries(entryPoints).map(([k, v]) => [k, join(absWorkingDir, v)])),
   banner: { js: 'import { createRequire as __berthCreateRequire } from "node:module"; const require = __berthCreateRequire(import.meta.url);' },

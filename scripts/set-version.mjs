@@ -8,7 +8,7 @@
 //   node scripts/set-version.mjs 0.2.0            # write
 //   node scripts/set-version.mjs 0.2.0 --check    # exit 1 unless already at 0.2.0
 //
-// Internal @earthos-man/* dependencies use the workspace: protocol, which
+// Internal @teraa/* dependencies use the workspace: protocol, which
 // `pnpm publish` rewrites to the published version, so they need no edit here.
 
 import { readFileSync, writeFileSync } from "node:fs";

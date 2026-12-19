@@ -1,8 +1,8 @@
 # `agent-server`
 
-Serve an agent over HTTP. [`server.mjs`](./server.mjs) boots a sandbox with [`apps/filesystem`](../../../apps/filesystem) and an agent once at startup, then hands the agent to `serveAgent()` from `@earthos-man/agents`. The `/chat` endpoint speaks the Vercel AI SDK's `useChat` protocol, so you can point `useChat`'s `api` option at `http://localhost:8787/chat` with no glue code.
+Serve an agent over HTTP. [`server.mjs`](./server.mjs) boots a sandbox with [`apps/filesystem`](../../../apps/filesystem) and an agent once at startup, then hands the agent to `serveAgent()` from `@teraa/agents`. The `/chat` endpoint speaks the Vercel AI SDK's `useChat` protocol, so you can point `useChat`'s `api` option at `http://localhost:8787/chat` with no glue code.
 
-It uses the experimental agent framework, `@earthos-man/agents`, which isn't published. Run it from a clone.
+It uses the experimental agent framework, `@teraa/agents`, which isn't published. Run it from a clone.
 
 ## Run it
 
@@ -62,4 +62,4 @@ BERTH_OS_CONNECT=my-agent pnpm start   # connects in milliseconds
 berth os down my-agent                 # from the repo root, when you're done
 ```
 
-Ctrl+C always calls `computer.stop()`, which does nothing when `BERTH_OS_CONNECT` is set, so the server never tears down a shared instance. See the [Berth OS reference](../../../docs/berth-os-reference.md).
+Ctrl+C always calls `computer.stop()`, which does nothing when `BERTH_OS_CONNECT` is set, so the server never tears down a shared instance. See the [Teraa OS reference](../../../docs/berth-os-reference.md).

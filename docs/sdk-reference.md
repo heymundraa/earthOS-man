@@ -1,15 +1,15 @@
-# @earthos-man/sdk reference
+# @teraa/sdk reference
 
-`@earthos-man/sdk` is the TypeScript library a resident app is written with. It runs inside the sandbox: it defines your exports, runs your startup hooks, connects you to the context bus and the semantic filesystem, and serves your exports to whoever calls them.
+`@teraa/sdk` is the TypeScript library a resident app is written with. It runs inside the sandbox: it defines your exports, runs your startup hooks, connects you to the context bus and the semantic filesystem, and serves your exports to whoever calls them.
 
 ```bash
-npm install @earthos-man/sdk zod
+npm install @teraa/sdk zod
 ```
 
 `berth init` sets this up for you. For the Python SDK, see [sdk-python-reference.md](./sdk-python-reference.md).
 
 ```ts
-import { defineApp } from "@earthos-man/sdk";
+import { defineApp } from "@teraa/sdk";
 import { z } from "zod";
 
 export default defineApp((app) => {
@@ -27,11 +27,11 @@ export default defineApp((app) => {
 
 ## Context
 
-Your app's code runs inside a Berth sandbox, on top of this library. Callers reach your exports from outside: the host through `berth rpc` and `berth mcp`, or your own client over HTTP when the sandbox is deployed to a remote fleet. Inside the sandbox, the SDK connects your app to the context bus and the semantic filesystem, routes its `fetch()` through the egress proxy, lets sibling apps call it, and checks each call with a governing app if one is loaded. For how this sits among the rest of Berth, see the [README](../README.md#level-3-components-inside-a-sandbox).
+Your app's code runs inside a Teraa sandbox, on top of this library. Callers reach your exports from outside: the host through `berth rpc` and `berth mcp`, or your own client over HTTP when the sandbox is deployed to a remote fleet. Inside the sandbox, the SDK connects your app to the context bus and the semantic filesystem, routes its `fetch()` through the egress proxy, lets sibling apps call it, and checks each call with a governing app if one is loaded. For how this sits among the rest of Teraa, see the [README](../README.md#level-3-components-inside-a-sandbox).
 
 ## Containers
 
-<p align="center"><img src="./images/c4/sdk-reference.svg" alt="@earthos-man/sdk containers: inside the sandbox, your app's Node.js process is called over stdio by the host CLI (berth rpc, berth mcp) and over HTTP with a bearer token by a remote client. It reaches the context bus daemon and the semantic filesystem daemon over Unix sockets, asks a governing app's evaluate_action first, sends fetch() through the egress proxy on port 8090, and is called by sibling apps through their own peers socket." width="100%"></p>
+<p align="center"><img src="./images/c4/sdk-reference.svg" alt="@teraa/sdk containers: inside the sandbox, your app's Node.js process is called over stdio by the host CLI (berth rpc, berth mcp) and over HTTP with a bearer token by a remote client. It reaches the context bus daemon and the semantic filesystem daemon over Unix sockets, asks a governing app's evaluate_action first, sends fetch() through the egress proxy on port 8090, and is called by sibling apps through their own peers socket." width="100%"></p>
 
 Your app is one Node.js process in the sandbox. The context bus daemon ([`packages/context-bus-daemon`](../packages/context-bus-daemon)) and the semantic filesystem daemon ([`packages/semantic-fs-daemon`](../packages/semantic-fs-daemon)) are separate processes the sandbox starts before your app, reached over the Unix sockets in [Environment variables](#environment-variables). The ways callers reach your exports are below.
 
@@ -83,7 +83,7 @@ Inside your process, the SDK's runtime ([`packages/sdk/src/runtime.ts`](../packa
 
 ### How an app boots
 
-1. Berth loads and validates `berth.yml`.
+1. Teraa loads and validates `berth.yml`.
 2. It imports your built entry file, `dist/index.js`, and reads its default export.
 3. It checks your exports against `berth.yml`'s `exports:` list and stops with an error if they differ.
 4. It connects to the context bus and semantic filesystem.
@@ -97,7 +97,7 @@ By the time your code runs, the kernel policy compiled from your capabilities is
 ### `defineApp(setup)`
 
 ```ts
-function defineApp(setup: (app: BerthApp) => void): BerthApp;
+function defineApp(setup: (app: TeraaApp) => void): TeraaApp;
 ```
 
 Calls `setup` with an app object you register exports and hooks on, and returns it. Your entry file must `export default` the result.
@@ -136,7 +136,7 @@ app.onAgentReady(fn: (ctx: AppContext) => Promise<void> | void): void;
 interface AppContext {
   contextBus: ContextBusClient;
   semanticFs: SemanticFsClient;
-  manifest: BerthManifest; // your parsed, validated berth.yml
+  manifest: TeraaManifest; // your parsed, validated berth.yml
 }
 ```
 
@@ -206,7 +206,7 @@ function requestCapability(appName: string, capability: string): Promise<{ grant
 ```
 
 ```ts
-import { requestCapability } from "@earthos-man/sdk";
+import { requestCapability } from "@teraa/sdk";
 
 const { granted } = await requestCapability("my-app", "filesystem:write:/workspace/reports");
 if (!granted) throw new Error("declare filesystem:write:/workspace in berth.yml");
@@ -217,7 +217,7 @@ Reports whether a capability is covered by what your app declared, using the sam
 ### `configureEgressProxy()`
 
 ```ts
-import { configureEgressProxy } from "@earthos-man/sdk";
+import { configureEgressProxy } from "@teraa/sdk";
 
 configureEgressProxy(); // once, at module load
 ```
@@ -235,7 +235,7 @@ A few consequences of that swap:
 For an app that is only "call this REST endpoint with these parameters", describe the API instead of writing handlers. Each operation becomes an export.
 
 ```ts
-import { defineConnectorApp } from "@earthos-man/sdk";
+import { defineConnectorApp } from "@teraa/sdk";
 
 export default defineConnectorApp({
   baseUrl: "https://api.example.com",
@@ -317,7 +317,7 @@ It scopes by hostname only. To restrict which methods and paths an API token can
 
 ### Environment variables
 
-Set by Berth inside the sandbox. You rarely need to change them.
+Set by Teraa inside the sandbox. You rarely need to change them.
 
 | Variable | Default | Meaning |
 |---|---|---|

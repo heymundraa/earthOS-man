@@ -1,11 +1,11 @@
-# @earthos-man/registry-server
+# @teraa/registry-server
 
 A small, self-hosted registry for sharing resident apps inside a team or on a closed network. `berth publish` uploads an app to it, and `berth init --registry` starts a new project from one.
 
-[Berth](https://github.com/Spyder15/earthOS-man) runs an AI agent's tools in a sandbox. Each tool declares what it may touch in a `berth.yml` manifest, and the Linux kernel enforces it.
+[Teraa](https://github.com/Spyder15/teraa) runs an AI agent's tools in a sandbox. Each tool declares what it may touch in a `berth.yml` manifest, and the Linux kernel enforces it.
 
 ```sh
-npm install -g @earthos-man/registry-server
+npm install -g @teraa/registry-server
 ```
 
 ## Usage
@@ -34,4 +34,4 @@ To embed it, `createRegistryServer({ dataDir, tls?, logger? })` returns a Fastif
 
 ## Docs
 
-[App registry reference](https://github.com/Spyder15/earthOS-man/blob/main/docs/app-registry-reference.md) · [TLS](https://github.com/Spyder15/earthOS-man/blob/main/docs/tls-reference.md) · [Repo](https://github.com/Spyder15/earthOS-man)
+[App registry reference](https://github.com/Spyder15/teraa/blob/main/docs/app-registry-reference.md) · [TLS](https://github.com/Spyder15/teraa/blob/main/docs/tls-reference.md) · [Repo](https://github.com/Spyder15/teraa)

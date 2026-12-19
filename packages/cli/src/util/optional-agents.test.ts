@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { loadAgents, resetAgentsCache, isModuleNotFound, describeMissingFramework } from "./optional-agents.js";
 
 /**
- * The point of the seam is that `@earthos-man/cli` does not depend on
- * `@earthos-man/agents` at runtime. In this workspace it IS installed (a
+ * The point of the seam is that `@teraa/cli` does not depend on
+ * `@teraa/agents` at runtime. In this workspace it IS installed (a
  * devDependency, for typechecking the three commands that use it), so the
  * happy path is testable directly and the missing-package path is tested by
  * driving the same error handling the loader has.
@@ -28,7 +28,7 @@ test("loadAgents caches, so three lazy call sites in one command load once", asy
 });
 
 /**
- * The failure that matters: a published `@earthos-man/cli` without the optional peer
+ * The failure that matters: a published `@teraa/cli` without the optional peer
  * installed must say what to install, not emit a module-resolution trace.
  * These call the loader's own exported classification and message, not a copy
  * of them, so drift between the two cannot pass.
@@ -51,7 +51,7 @@ test("the missing-framework message names the command, the install, and why", ()
   const msg = describeMissingFramework("agent run");
   assert.match(msg, /berth agent run/, "someone sees this after typing a command — it should name that command");
   assert.match(msg, /not published to npm/, "it must not send anyone to install a package that isn't there");
-  assert.match(msg, /github\.com\/Ash20pk\/earthOS-man/, "the fix must say where the framework does live");
+  assert.match(msg, /github\.com\/Ash20pk\/teraa/, "the fix must say where the framework does live");
   assert.match(msg, /does not depend on it/, "it should explain why it is not already there, or it reads as a packaging bug");
   assert.ok(!/ERR_MODULE_NOT_FOUND/.test(msg), "the errno is noise to someone who just needs to install a package");
 });

@@ -1,12 +1,12 @@
 # Security Policy
 
-Berth's core pitch is enforcing agent permission boundaries at the kernel level (Landlock), so vulnerabilities here matter more than in a typical early-stage repo. Please report them privately, not as a public issue.
+Teraa's core pitch is enforcing agent permission boundaries at the kernel level (Landlock), so vulnerabilities here matter more than in a typical early-stage repo. Please report them privately, not as a public issue.
 
-**Read [docs/threat-model.md](./docs/threat-model.md) first.** It says who Berth protects against, which layer (kernel, proxy or host) enforces each protection, and what Berth trusts. A bypass of the kernel or proxy layer is a vulnerability.
+**Read [docs/threat-model.md](./docs/threat-model.md) first.** It says who Teraa protects against, which layer (kernel, proxy or host) enforces each protection, and what Teraa trusts. A bypass of the kernel or proxy layer is a vulnerability.
 
 ## Reporting a vulnerability
 
-Use [GitHub's private vulnerability reporting](https://github.com/Spyder15/earthOS-man/security/advisories/new) for this repo. If that's not available to you, open a private message to [@Ash20pk](https://github.com/Ash20pk) instead of a public issue.
+Use [GitHub's private vulnerability reporting](https://github.com/Spyder15/teraa/security/advisories/new) for this repo. If that's not available to you, open a private message to [@Ash20pk](https://github.com/Ash20pk) instead of a public issue.
 
 Include what you can:
 - The capability or component involved (e.g. `agent-init`/Landlock, the egress broker, the GitHub API broker)

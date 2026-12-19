@@ -2,11 +2,11 @@
 
 One sandbox can run several resident apps side by side. Each app keeps its own process, its own uid and its own kernel policy, so sharing a container never means sharing permissions. Use it when apps need to work together: through the [context bus](./context-bus-reference.md), through files in [`/context`](./semantic-fs-reference.md), or by calling each other's exports.
 
-This page assumes you know what a [Berth OS](./berth-os-reference.md) and a [resident app](./resident-apps.md) are.
+This page assumes you know what a [Teraa OS](./berth-os-reference.md) and a [resident app](./resident-apps.md) are.
 
 ## Context
 
-You start a multi-app sandbox from the CLI (`berth dev`, `berth test`, `berth deploy`, `berth os up`) by naming a primary app and its companions. Inside, the apps reach each other through the context bus, the semantic filesystem at `/context`, and each other's exports. The host, and anything driving it such as `berth rpc` or `Computer.connect()`, reaches each app's exports from outside. For how this sits among the rest of Berth, see the [README](../README.md#level-3-components-inside-a-sandbox).
+You start a multi-app sandbox from the CLI (`berth dev`, `berth test`, `berth deploy`, `berth os up`) by naming a primary app and its companions. Inside, the apps reach each other through the context bus, the semantic filesystem at `/context`, and each other's exports. The host, and anything driving it such as `berth rpc` or `Computer.connect()`, reaches each app's exports from outside. For how this sits among the rest of Teraa, see the [README](../README.md#level-3-components-inside-a-sandbox).
 
 ## Containers
 

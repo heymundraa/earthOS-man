@@ -6,7 +6,7 @@ export default {
   boundaries: [],
   boxes: [
     { kind: "container", name: "entrypoint.sh", type: "Container: shell, as root", desc: "Or berth-init in a microVM. Prepares each app before it starts", x: 40, y: 60, w: 260, h: 125 },
-    { kind: "container", name: "Policy compiler", type: "Container: Node.js, @earthos-man/sdk", desc: "generate-capability-policy: reads berth.yml", x: 420, y: 60, w: 260, h: 125 },
+    { kind: "container", name: "Policy compiler", type: "Container: Node.js, @teraa/sdk", desc: "generate-capability-policy: reads berth.yml", x: 420, y: 60, w: 260, h: 125 },
     { kind: "container", name: "Policy file", type: "Data store: JSON", desc: "One per app. The app can read it, not change it", x: 800, y: 60, w: 240, h: 125, shape: "db" },
     { kind: "container", name: "agent-init", type: "Container: Rust binary", desc: "Applies the rules to itself, then switches to the app's uid", x: 40, y: 330, w: 260, h: 125 },
     { kind: "external", name: "Kernel", type: "Landlock + seccomp", desc: "Holds the ruleset and filters for the life of the process tree", x: 460, y: 330, w: 260, h: 125 },

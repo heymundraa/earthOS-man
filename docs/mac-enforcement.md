@@ -1,8 +1,8 @@
 # Enforcement on macOS
 
-On a Mac, Berth's apps run on the kernel of the Linux VM your Docker daemon lives in, not on macOS. Docker Desktop's VM has no Landlock, so nothing is enforced. Colima's default VM has it. This page sets up Colima so the kernel refuses an undeclared write.
+On a Mac, Teraa's apps run on the kernel of the Linux VM your Docker daemon lives in, not on macOS. Docker Desktop's VM has no Landlock, so nothing is enforced. Colima's default VM has it. This page sets up Colima so the kernel refuses an undeclared write.
 
-> **On an Apple silicon Mac you don't need this page.** Since 0.3.1, Berth runs each sandbox in its own [microVM](./local-vm.md) there, on a kernel that always enforces, with no Docker. This page is for Intel Macs, and for `berth test` and `berth deploy`, which build a container image.
+> **On an Apple silicon Mac you don't need this page.** Since 0.3.1, Teraa runs each sandbox in its own [microVM](./local-vm.md) there, on a kernel that always enforces, with no Docker. This page is for Intel Macs, and for `berth test` and `berth deploy`, which build a container image.
 
 ## Context
 
@@ -22,7 +22,7 @@ No custom kernel is needed.
 
 ## Components
 
-What makes a VM's kernel usable is one property: `landlock` in its active LSM list, at Landlock ABI 4 (Linux 6.7+) for network rules ([doctor reference](./doctor-reference.md#how-the-landlock-check-works)). The rest of the setup is VM size, the hypervisor, the file share and which daemon Berth talks to, each covered in [Step by step](#step-by-step).
+What makes a VM's kernel usable is one property: `landlock` in its active LSM list, at Landlock ABI 4 (Linux 6.7+) for network rules ([doctor reference](./doctor-reference.md#how-the-landlock-check-works)). The rest of the setup is VM size, the hypervisor, the file share and which daemon Teraa talks to, each covered in [Step by step](#step-by-step).
 
 ## Code
 
@@ -70,13 +70,13 @@ colima start \
 - **`--mount-type virtiofs`**: required by `vz`, and faster than sshfs for the bind mount `berth dev` uses.
 - **`--mount "$HOME:w"`**: Colima mounts your home directory read-only by default. Without `:w`, writes fail with `EROFS`, which is easy to mistake for an enforcement denial. Only your home directory is shared with the VM, so keep projects under it: `berth dev` and `berth mcp` bind-mount the project, and one elsewhere (in `/tmp`, say) shows up empty in the sandbox, failing with `no berth.yml found`. `berth test` copies files into the image instead, so it works from anywhere.
 
-#### 3. Point Berth at Colima
+#### 3. Point Teraa at Colima
 
 ```bash
 docker context use colima
 ```
 
-`colima start` usually does this for you. Berth picks the daemon the way the `docker` CLI does: `DOCKER_HOST`, then `DOCKER_CONTEXT`, then the current context in `~/.docker/config.json`. To pin it for one shell instead, export `DOCKER_HOST`, which wins over any context:
+`colima start` usually does this for you. Teraa picks the daemon the way the `docker` CLI does: `DOCKER_HOST`, then `DOCKER_CONTEXT`, then the current context in `~/.docker/config.json`. To pin it for one shell instead, export `DOCKER_HOST`, which wins over any context:
 
 ```bash
 export DOCKER_HOST="unix://$HOME/.colima/default/docker.sock"
@@ -91,7 +91,7 @@ berth doctor
 On a working setup every check passes and the command exits 0:
 
 ```
-Kernel that runs Berth's apps: 6.8.0-117-generic (Ubuntu 24.04.4 LTS)
+Kernel that runs Teraa's apps: 6.8.0-117-generic (Ubuntu 24.04.4 LTS)
 Probed in: python:3.12-slim
 
   ✔ Docker daemon reachable
@@ -106,9 +106,9 @@ Probed in: python:3.12-slim
 enforcement: ACTIVE
 ```
 
-If the kernel line says `linuxkit`, Berth is still talking to Docker Desktop. The daemon line says which setting chose the socket (for example `via unix:///Users/you/.colima/default/docker.sock (current Docker context "colima")`); go back to step 3.
+If the kernel line says `linuxkit`, Teraa is still talking to Docker Desktop. The daemon line says which setting chose the socket (for example `via unix:///Users/you/.colima/default/docker.sock (current Docker context "colima")`); go back to step 3.
 
-Doctor runs its probe in a local image that has `python3` (any Berth app image works). If you haven't built one yet it pulls `python:3.13-alpine`; `--image` picks a different one. The `--json` output and every verdict are in the [doctor reference](./doctor-reference.md).
+Doctor runs its probe in a local image that has `python3` (any Teraa app image works). If you haven't built one yet it pulls `python:3.13-alpine`; `--image` picks a different one. The `--json` output and every verdict are in the [doctor reference](./doctor-reference.md).
 
 To test the full boundary against a real app, not just the kernel:
 
@@ -127,7 +127,7 @@ docker context use desktop-linux
 colima stop                 # or `colima delete` to reclaim the disk
 ```
 
-Nothing Berth writes is Colima-specific, so you can switch back and forth. On Docker Desktop you're back to `enforcement: NOT ACTIVE`.
+Nothing Teraa writes is Colima-specific, so you can switch back and forth. On Docker Desktop you're back to `enforcement: NOT ACTIVE`.
 
 ## Other VMs
 
@@ -135,4 +135,4 @@ Colima is a wrapper over [Lima](https://lima-vm.io). Plain Lima with `template:/
 
 ## Limits
 
-- Your home directory is mounted writable into the VM (step 2). The boundary between the VM and macOS is Docker's, not Berth's.
+- Your home directory is mounted writable into the VM (step 2). The boundary between the VM and macOS is Docker's, not Teraa's.

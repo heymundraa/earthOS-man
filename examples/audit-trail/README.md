@@ -1,6 +1,6 @@
 # `audit-trail`
 
-Berth's audit trail is hash-chained JSONL: each record commits to the one before it, so anyone can recompute the chain without trusting the process that wrote it. This demo shows what that catches and what it doesn't. It needs no Docker, no kernel features and no API key.
+Teraa's audit trail is hash-chained JSONL: each record commits to the one before it, so anyone can recompute the chain without trusting the process that wrote it. This demo shows what that catches and what it doesn't. It needs no Docker, no kernel features and no API key.
 
 ## Run it
 

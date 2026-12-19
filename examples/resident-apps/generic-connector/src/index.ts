@@ -1,4 +1,4 @@
-import { defineConnectorApp } from "@earthos-man/sdk";
+import { defineConnectorApp } from "@teraa/sdk";
 
 // JSONPLACEHOLDER_BASE_URL lets index.test.ts point this at a real local
 // server instead of the live internet — same override pattern

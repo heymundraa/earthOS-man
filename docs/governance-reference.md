@@ -1,16 +1,16 @@
 # Governance gate reference
 
-A governance app is a resident app that sits in front of every other app's tool calls and decides whether each one may run. Use it to plug in your own policy: a rules engine, a classifier, or a human approval step. Berth provides the hook and calls it; the policy is yours. Berth ships no governance app of its own.
+A governance app is a resident app that sits in front of every other app's tool calls and decides whether each one may run. Use it to plug in your own policy: a rules engine, a classifier, or a human approval step. Teraa provides the hook and calls it; the policy is yours. Teraa ships no governance app of its own.
 
 ## Context
 
-The governance app sits between the callers of tools (an agent, `berth rpc` and `berth mcp`, the HTTP RPC bridge, a sibling app) and the resident apps that serve them. Berth asks it about each call; the policy behind its answer is yours.
+The governance app sits between the callers of tools (an agent, `berth rpc` and `berth mcp`, the HTTP RPC bridge, a sibling app) and the resident apps that serve them. Teraa asks it about each call; the policy behind its answer is yours.
 
 ## Containers
 
-Two gates ask the governance app for a verdict: one in the agent framework's Computer, and one in `@earthos-man/sdk`'s RPC dispatch, which every way into a resident app passes through.
+Two gates ask the governance app for a verdict: one in the agent framework's Computer, and one in `@teraa/sdk`'s RPC dispatch, which every way into a resident app passes through.
 
-### Why this lives in `@earthos-man/agents`, not the kernel
+### Why this lives in `@teraa/agents`, not the kernel
 
 Landlock applies a fixed ruleset once at boot. It has no per-call hook to ask an outside app for a verdict, so a gate like this can't be built at the kernel level (see [capability tokens](./capability-tokens-reference.md)).
 
@@ -18,8 +18,8 @@ Instead, there are two gates, each where a different set of calls passes through
 
 | Gate | Lives in | Covers |
 |---|---|---|
-| Computer dispatch | `@earthos-man/agents` | An agent's tool calls, `computer.call`, the retriever, MCP tools, delegated agents |
-| RPC dispatch | `@earthos-man/sdk` | Every way into a resident app: `berth rpc` and `berth mcp`, the HTTP RPC bridge, the TCP listener, a sibling app's socket |
+| Computer dispatch | `@teraa/agents` | An agent's tool calls, `computer.call`, the retriever, MCP tools, delegated agents |
+| RPC dispatch | `@teraa/sdk` | Every way into a resident app: `berth rpc` and `berth mcp`, the HTTP RPC bridge, the TCP listener, a sibling app's socket |
 
 A call from an agent to a resident app passes both gates, so **your governor is asked twice for each agent tool call**. De-duplicate on your side if your own log cares. Both are kept: the Computer gate gives the agent a typed `GovernanceDeniedError`, and the SDK gate is what covers callers that never touch a Computer.
 
@@ -93,7 +93,7 @@ const computer = await Computer.boot({
 });
 ```
 
-Every other app's calls now go through `my-governance-app`'s `evaluate_action` first. No other wiring is needed. `Computer` is part of the experimental agent framework (`@earthos-man/agents`), which isn't published; use it from a clone.
+Every other app's calls now go through `my-governance-app`'s `evaluate_action` first. No other wiring is needed. `Computer` is part of the experimental agent framework (`@teraa/agents`), which isn't published; use it from a clone.
 
 Rules:
 
@@ -109,7 +109,7 @@ governance:
 
 ### The `evaluate_action` contract
 
-This is the one interface Berth fixes. Everything else (your verdict vocabulary, policy source, approval flow, your own logging) is up to your app.
+This is the one interface Teraa fixes. Everything else (your verdict vocabulary, policy source, approval flow, your own logging) is up to your app.
 
 **Input:** `{ app, export, input, caller? }`
 

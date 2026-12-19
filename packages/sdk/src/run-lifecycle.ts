@@ -8,11 +8,11 @@
 // from "needs a display": network:host:* apps need the broker but never
 // Xvfb, and this is what makes the broker a capability any resident app can
 // opt into, not something wired specifically for browser-native's Chromium
-// launch flag. Lives inside @earthos-man/sdk (not a loose script copied from
-// docker-orchestrator) specifically so it can import @earthos-man/manifest-schema
+// launch flag. Lives inside @teraa/sdk (not a loose script copied from
+// docker-orchestrator) specifically so it can import @teraa/manifest-schema
 // through normal package resolution — pnpm's per-package node_modules only
-// resolves declared dependencies, and @earthos-man/sdk already declares
-// @earthos-man/manifest-schema as one.
+// resolves declared dependencies, and @teraa/sdk already declares
+// @teraa/manifest-schema as one.
 //
 // It used to have a third job: executing the manifest's on_install commands
 // (once, tracked by a marker file). That ran as uid 0 with CAP_SYS_ADMIN and
@@ -21,7 +21,7 @@
 // this one. Any berth.yml was therefore arbitrary root code execution inside
 // the sandbox meant to constrain it. on_install now runs
 // as a Docker build layer instead, for both the dev and production targets —
-// see @earthos-man/docker-orchestrator's stageOnInstallScript() and
+// see @teraa/docker-orchestrator's stageOnInstallScript() and
 // docker/run-on-install.sh. Nothing executes it at container boot any more,
 // which is also why the install-marker file is gone: there is no longer a
 // boot-time action to run at most once.
@@ -31,7 +31,7 @@
 // inside the app's own already-Landlocked process, under its declared
 // capabilities.
 import { join } from "node:path";
-import { loadManifest } from "@earthos-man/manifest-schema";
+import { loadManifest } from "@teraa/manifest-schema";
 
 // Relative to process.cwd() (the container's WorkingDir), not a hardcoded
 // /app — the app's working directory varies depending on whether it's a

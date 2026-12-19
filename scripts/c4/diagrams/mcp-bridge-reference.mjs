@@ -12,7 +12,7 @@ export default {
     { kind: "container", name: "berth mcp", type: "Container: Node.js, on the host", desc: "One export, one tool. Boots or attaches to the sandbox, explains denials", x: 420, y: 60, w: 240, h: 125 },
     { kind: "container", name: "Audit trail", type: "Container: ~/.berth/audit/audit.jsonl", desc: "Each call: allowed, denied or failed, tagged with the run id", x: 830, y: 60, w: 230, h: 125, shape: "db" },
     { kind: "container", name: "Resident app", type: "Container: under agent-init", desc: "Landlock and seccomp policy from its berth.yml", x: 420, y: 330, w: 240, h: 125 },
-    { kind: "container", name: "Resident app", type: "Container: berth-vmm, agent-init", desc: "The same policy, on Berth's pinned kernel", x: 40, y: 330, w: 220, h: 125 },
+    { kind: "container", name: "Resident app", type: "Container: berth-vmm, agent-init", desc: "The same policy, on Teraa's pinned kernel", x: 40, y: 330, w: 220, h: 125 },
   ],
   edges: [
     { pts: [[260, 122], [418, 122]], label: "tools/call\n[MCP over stdio]", at: [339, 122] },

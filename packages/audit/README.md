@@ -1,17 +1,17 @@
-# @earthos-man/audit
+# @teraa/audit
 
 Hash-chained audit records: write them to a file, verify the chain, redact payloads, and verify attestation records.
 
-[Berth](https://github.com/Spyder15/earthOS-man) runs an AI agent's tools in a sandbox. Each tool declares what it may touch in a `berth.yml` manifest, and the Linux kernel enforces it.
+[Teraa](https://github.com/Spyder15/teraa) runs an AI agent's tools in a sandbox. Each tool declares what it may touch in a `berth.yml` manifest, and the Linux kernel enforces it.
 
 ```sh
-npm install @earthos-man/audit
+npm install @teraa/audit
 ```
 
 ## Usage
 
 ```ts
-import { createFileAuditSink, readAuditFile, verifyAuditChain, agentActor } from "@earthos-man/audit";
+import { createFileAuditSink, readAuditFile, verifyAuditChain, agentActor } from "@teraa/audit";
 
 const sink = createFileAuditSink({ path: "audit.jsonl" });
 await sink.record({
@@ -34,4 +34,4 @@ Also exported: `redact()`, `verifyAuditSegments()` for rotated files, memory and
 
 ## Docs
 
-[Audit reference](https://github.com/Spyder15/earthOS-man/blob/main/docs/audit-reference.md) · [Attestation reference](https://github.com/Spyder15/earthOS-man/blob/main/docs/attestation-reference.md) · [Repo](https://github.com/Spyder15/earthOS-man)
+[Audit reference](https://github.com/Spyder15/teraa/blob/main/docs/audit-reference.md) · [Attestation reference](https://github.com/Spyder15/teraa/blob/main/docs/attestation-reference.md) · [Repo](https://github.com/Spyder15/teraa)

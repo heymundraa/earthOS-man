@@ -1,5 +1,5 @@
 /**
- * Mirrors @earthos-man/manifest-schema's capability.ts globToRegExp exactly (same
+ * Mirrors @teraa/manifest-schema's capability.ts globToRegExp exactly (same
  * `*` -> `.*` translation) — deliberately reimplemented rather than
  * depended-on: peer names aren't necessarily berth app names, and this
  * package shouldn't need to understand the full `namespace:action:scope`

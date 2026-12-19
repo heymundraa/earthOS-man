@@ -1,4 +1,4 @@
-"""Mirrors @earthos-man/manifest-schema's schema.ts/capability.ts — the manifest
+"""Mirrors @teraa/manifest-schema's schema.ts/capability.ts — the manifest
 shape and capability-string grammar are plain data (YAML + a
 namespace:action:scope string), not TypeScript-specific, so a Python
 implementation validates the exact same shape rather than porting any code.
@@ -61,7 +61,7 @@ class ResourcesSpec(BaseModel):
         return _positive_number(v, integer=True)
 
 
-class BerthManifest(BaseModel):
+class TeraaManifest(BaseModel):
     name: str
     version: str
     description: str = ""
@@ -91,7 +91,7 @@ class BerthManifest(BaseModel):
         for cap in v:
             if not is_capability_string(cap):
                 raise ValueError(f"capability must be 'namespace:action:scope', got {cap!r}")
-            # The same semantic check BerthManifestSchema's superRefine makes:
+            # The same semantic check TeraaManifestSchema's superRefine makes:
             # a filesystem: scope becomes a real path created as root.
             issue = capability_issue(cap)
             if issue:
@@ -105,10 +105,10 @@ def is_capability_string(capability: object) -> bool:
     return isinstance(capability, str) and CAPABILITY_RE.fullmatch(capability) is not None
 
 
-def load_manifest(path: str) -> BerthManifest:
+def load_manifest(path: str) -> TeraaManifest:
     with open(path, "r", encoding="utf-8") as f:
         raw = yaml.safe_load(f) or {}
-    return BerthManifest.model_validate(raw)
+    return TeraaManifest.model_validate(raw)
 
 
 class ParsedCapability:
@@ -141,7 +141,7 @@ def matches_capability(granted: str, requested: str) -> bool:
     return bool(_glob_to_regex(g.scope).match(r.scope))
 
 
-# Mirrors ALLOWED_FILESYSTEM_SCOPE_PREFIXES in @earthos-man/manifest-schema's
+# Mirrors ALLOWED_FILESYSTEM_SCOPE_PREFIXES in @teraa/manifest-schema's
 # capability.ts — the only path prefixes a filesystem:read:/filesystem:write:
 # capability may name. Every declared write path is created as root before
 # enforcement (precreate_declared_paths in entrypoint.sh, and agent-init), so
@@ -205,7 +205,7 @@ def capability_issue(capability: str) -> Optional[str]:
     return None
 
 
-# Mirrors @earthos-man/manifest-schema's resources.ts: the cgroup v2 files one app's
+# Mirrors @teraa/manifest-schema's resources.ts: the cgroup v2 files one app's
 # `resources:` becomes, as the strings entrypoint.sh writes. Integer arithmetic
 # with the same half-up rounding as the TypeScript, so the two compilers write
 # identical policies (tests/test_policy_parity.py).

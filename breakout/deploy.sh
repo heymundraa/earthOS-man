@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# One-command deploy for the Berth break-out box.
+# One-command deploy for the Teraa break-out box.
 #
-# The box protects its flags with exactly the enforcement Berth ships, so it is
+# The box protects its flags with exactly the enforcement Teraa ships, so it is
 # only honest to run it where that enforcement is real: a Linux host whose
 # kernel has Landlock in its active LSM stack. On such a host this script
 # builds the image, boots the box, and serves the public endpoint. On a host
@@ -23,7 +23,7 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_ROOT"
 
-echo "== Berth break-out box: preflight =="
+echo "== Teraa break-out box: preflight =="
 if ! command -v docker >/dev/null 2>&1; then
   echo "docker not found — the box needs a Docker daemon whose kernel enforces Landlock." >&2
   exit 1

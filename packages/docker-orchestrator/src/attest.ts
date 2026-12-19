@@ -1,6 +1,6 @@
 import Docker from "dockerode";
 import { PassThrough } from "node:stream";
-import type { BootIsolation, DoctorProbeResult, PolicyDigest, RulesetReport } from "@earthos-man/audit";
+import type { BootIsolation, DoctorProbeResult, PolicyDigest, RulesetReport } from "@teraa/audit";
 import { enforcementStatusForBoot } from "./doctor.js";
 
 /**
@@ -222,7 +222,7 @@ export async function gatherBootEvidence(docker: Docker, containerName: string, 
   const logs = demuxLogBuffer(Buffer.from(logBuffer));
   const bootId = parseBootId(logs);
   if (!bootId) {
-    throw new Error(`container "${containerName}" never logged a boot id — is this a Berth sandbox?`);
+    throw new Error(`container "${containerName}" never logged a boot id — is this a Teraa sandbox?`);
   }
 
   const rulesetReports = parseRulesetReports(logs, bootId);
